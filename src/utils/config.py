@@ -1,9 +1,11 @@
 import os
+
 import mysql.connector
 from dotenv import load_dotenv
 
 # Charge automatiquement les variables du fichier .env
 load_dotenv()
+
 
 def get_spotify_credentials() -> tuple[str, str]:
     """
@@ -22,6 +24,7 @@ def get_spotify_credentials() -> tuple[str, str]:
         )
 
     return client_id, client_secret
+
 
 def get_db_config() -> dict:
     """

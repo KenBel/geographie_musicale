@@ -1,4 +1,5 @@
 import streamlit as st
+
 from src.utils.db import run_query
 
 # Configuration de la page
@@ -24,7 +25,8 @@ st.markdown("""
 
 # --- TITRE ---
 st.markdown('<p class="big-title">🌍 Géographie Musicale — Tableau de Bord</p>', unsafe_allow_html=True)
-st.markdown('<p class="sub-title">Analyse mondiale des tendances musicales via Apple Music + Spotify</p>', unsafe_allow_html=True)
+st.markdown('<p class="sub-title">Analyse mondiale des tendances musicales via Apple Music + Spotify</p>',
+            unsafe_allow_html=True)
 
 st.write("---")
 
@@ -32,12 +34,11 @@ st.write("---")
 col1, col2, col3, col4 = st.columns(4)
 
 df_stats = run_query("""
-    SELECT
-        (SELECT COUNT(*) FROM dim_track) AS nb_tracks,
-        (SELECT COUNT(*) FROM dim_artist) AS nb_artists,
-        (SELECT COUNT(*) FROM dim_country) AS nb_countries,
-        (SELECT AVG(popularity) FROM dim_track WHERE popularity IS NOT NULL) AS avg_popularity
-""")
+                     SELECT (SELECT COUNT(*) FROM dim_track)                                     AS nb_tracks,
+                            (SELECT COUNT(*) FROM dim_artist)                                    AS nb_artists,
+                            (SELECT COUNT(*) FROM dim_country)                                   AS nb_countries,
+                            (SELECT AVG(popularity) FROM dim_track WHERE popularity IS NOT NULL) AS avg_popularity
+                     """)
 
 if not df_stats.empty:
     stats = df_stats.iloc[0]
