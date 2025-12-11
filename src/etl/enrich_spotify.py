@@ -23,8 +23,8 @@ def create_spotify_client() -> spotipy.Spotify:
 
     return spotipy.Spotify(
         auth_manager=auth_manager,
-        requests_timeout=10,   # Timeout max API
-        retries=3              # Réessaye automatiquement
+        requests_timeout=10,  # Timeout max API
+        retries=3  # Réessaye automatiquement
     )
 
 
@@ -139,12 +139,11 @@ def cache_to_dataframe(cache: Dict[str, Any]) -> pd.DataFrame:
 # 5) Pipeline global
 # ------------------------------------------------------------
 def enrich_spotify_pipeline(
-    input_file: str = "data/processed/unique_tracks_to_enrich.csv",
-    output_file: str = "data/processed/enriched_tracks.csv",
-    cache_file: str = "data/interim/spotify_cache.json",
-    max_tracks: int | None = None,
+        input_file: str = "data/processed/unique_tracks_to_enrich.csv",
+        output_file: str = "data/processed/enriched_tracks.csv",
+        cache_file: str = "data/interim/spotify_cache.json",
+        max_tracks: int | None = None,
 ) -> None:
-
     print("📥 Chargement des titres uniques...")
     df_tracks = pd.read_csv(input_file)
     titles = df_tracks["artist_title"].dropna().unique().tolist()

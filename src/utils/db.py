@@ -1,8 +1,7 @@
-import mysql.connector
-import pandas as pd
 import numpy as np  # ← IMPORTANT
-
+import pandas as pd
 from mysql.connector import Error
+
 from src.utils.config import get_db_connection
 
 
