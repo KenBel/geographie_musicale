@@ -3,7 +3,6 @@
 
 pandas==2.3.3
 numpy==2.3.5
-mysql-connector-python==9.5.0
 python-dotenv==1.2.1
 spotipy==2.25.2
 streamlit==1.52.1
