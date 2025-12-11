@@ -9,7 +9,11 @@ st.title("📈 Viralité & Hits")
 # ---------------------------------------------------------
 # 1. Sélection du titre (track)
 # ---------------------------------------------------------
-tracks = run_query("SELECT track_id, title FROM dim_track ORDER BY title ASC;")
+@st.cache_data(ttl=3600)
+def get_tracks():
+    return run_query("SELECT track_id, title FROM dim_track ORDER BY title ASC")
+
+tracks = get_tracks()
 
 track_selected = st.selectbox(
     "🎵 Sélectionnez un titre :",
@@ -24,7 +28,9 @@ st.write(f"Vous analysez : **{track_name}**")
 # ---------------------------------------------------------
 # 2. Données principales du titre (toutes dates, tous pays)
 # ---------------------------------------------------------
-df = run_query("""
+@st.cache_data(ttl=3600)
+def get_track_data(track_id):
+    return run_query("""
                SELECT fc.country_id,
                       dc.country_name,
                       dc.country_code,
@@ -32,10 +38,12 @@ df = run_query("""
                       fc.streams,
                       fc.chart_rank
                FROM fact_chart fc
-                        JOIN dim_country dc ON dc.country_id = fc.country_id
+                        INNER JOIN dim_country dc ON dc.country_id = fc.country_id
                WHERE fc.track_id = %s
-               ORDER BY fc.chart_date ASC;
+               ORDER BY fc.chart_date ASC
                """, params=(track_id,))
+
+df = get_track_data(track_id)
 
 if df.empty:
     st.error("Aucune donnée trouvée pour ce titre.")
@@ -53,7 +61,7 @@ fig_streams = px.line(
     title=f"Évolution des streams — {track_name}",
     labels={"chart_date": "Date", "streams": "Streams"}
 )
-st.plotly_chart(fig_streams, use_container_width=True)
+st.plotly_chart(fig_streams, width='stretch')
 
 # ---------------------------------------------------------
 # 4. Graphique – Classement dans les charts
@@ -67,7 +75,7 @@ fig_rank = px.line(
     title=f"Classement dans les charts — {track_name}",
 )
 fig_rank.update_yaxes(autorange="reversed")  # 1 = meilleur classement
-st.plotly_chart(fig_rank, use_container_width=True)
+st.plotly_chart(fig_rank, width='stretch')
 
 # ---------------------------------------------------------
 # 5. Carte : diffusion géographique
@@ -108,7 +116,7 @@ else:
         color_continuous_scale="Viridis",
         title=f"Carte des streams par pays — {track_name}",
     )
-    st.plotly_chart(fig_map, use_container_width=True)
+    st.plotly_chart(fig_map, width='stretch')
 
 # ---------------------------------------------------------
 # 6. Animation géographique
@@ -127,4 +135,4 @@ fig_anim = px.choropleth(
     title=f"Diffusion dans le temps — {track_name}",
 )
 
-st.plotly_chart(fig_anim, use_container_width=True)
+st.plotly_chart(fig_anim, width='stretch')
