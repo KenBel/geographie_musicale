@@ -5,192 +5,121 @@ def create_tables():
     conn = get_db_connection()
     cur = conn.cursor()
 
-    # Dim Country
-    cur.execute("""
-                CREATE TABLE IF NOT EXISTS dim_country
-                (
-                    country_id
-                    INT
-                    AUTO_INCREMENT
-                    PRIMARY
-                    KEY,
-                    country_code
-                    VARCHAR
-                (
-                    2
-                ) NOT NULL UNIQUE,
-                    country_name VARCHAR
-                (
-                    100
-                )
-                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-                """)
+    try:
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS dim_country (
+                country_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                country_code VARCHAR(2) NOT NULL UNIQUE,
+                country_name VARCHAR(100)
+            )
+        """)
 
-    # Dim Artist
-    cur.execute("""
-                CREATE TABLE IF NOT EXISTS dim_artist
-                (
-                    artist_id
-                    INT
-                    AUTO_INCREMENT
-                    PRIMARY
-                    KEY,
-                    artist_name
-                    VARCHAR
-                (
-                    255
-                ) NOT NULL,
-                    UNIQUE KEY uq_artist_name
-                (
-                    artist_name
-                )
-                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-                """)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS dim_artist (
+                artist_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                artist_name VARCHAR(255) NOT NULL UNIQUE
+            )
+        """)
 
-    # Dim Track
-    cur.execute("""
-                CREATE TABLE IF NOT EXISTS dim_track
-                (
-                    track_id
-                    INT
-                    AUTO_INCREMENT
-                    PRIMARY
-                    KEY,
-                    artist_id
-                    INT
-                    NOT
-                    NULL,
-                    title
-                    VARCHAR
-                (
-                    255
-                ) NOT NULL,
-                    spotify_id VARCHAR
-                (
-                    50
-                ),
-                    popularity INT,
-                    image_url TEXT,
-                    preview_url TEXT,
-                    CONSTRAINT fk_track_artist
-                    FOREIGN KEY
-                (
-                    artist_id
-                ) REFERENCES dim_artist
-                (
-                    artist_id
-                )
-                    ON DELETE RESTRICT
-                    ON UPDATE CASCADE,
-                    UNIQUE KEY uq_track_artist_title
-                (
-                    artist_id,
-                    title
-                )
-                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-                """)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS dim_track (
+                track_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                artist_id INTEGER NOT NULL,
+                title VARCHAR(255) NOT NULL,
+                spotify_id VARCHAR(50),
+                popularity INTEGER,
+                image_url TEXT,
+                preview_url TEXT,
+                FOREIGN KEY (artist_id) REFERENCES dim_artist(artist_id) ON DELETE RESTRICT ON UPDATE CASCADE,
+                UNIQUE(artist_id, title)
+            )
+        """)
 
-    # Dim Genre
-    cur.execute("""
-                CREATE TABLE IF NOT EXISTS dim_genre
-                (
-                    genre_id
-                    INT
-                    AUTO_INCREMENT
-                    PRIMARY
-                    KEY,
-                    name
-                    VARCHAR
-                (
-                    100
-                ) NOT NULL UNIQUE
-                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-                """)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS dim_genre (
+                genre_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name VARCHAR(100) NOT NULL UNIQUE
+            )
+        """)
 
-    # Track-Genre (N-N)
-    cur.execute("""
-                CREATE TABLE IF NOT EXISTS track_genre
-                (
-                    track_id
-                    INT
-                    NOT
-                    NULL,
-                    genre_id
-                    INT
-                    NOT
-                    NULL,
-                    PRIMARY
-                    KEY
-                (
-                    track_id,
-                    genre_id
-                ),
-                    CONSTRAINT fk_tg_track
-                    FOREIGN KEY
-                (
-                    track_id
-                ) REFERENCES dim_track
-                (
-                    track_id
-                )
-                    ON DELETE CASCADE
-                    ON UPDATE CASCADE,
-                    CONSTRAINT fk_tg_genre
-                    FOREIGN KEY
-                (
-                    genre_id
-                ) REFERENCES dim_genre
-                (
-                    genre_id
-                )
-                    ON DELETE CASCADE
-                    ON UPDATE CASCADE
-                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-                """)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS track_genre (
+                track_id INTEGER NOT NULL,
+                genre_id INTEGER NOT NULL,
+                PRIMARY KEY (track_id, genre_id),
+                FOREIGN KEY (track_id) REFERENCES dim_track(track_id) ON DELETE CASCADE ON UPDATE CASCADE,
+                FOREIGN KEY (genre_id) REFERENCES dim_genre(genre_id) ON DELETE CASCADE ON UPDATE CASCADE
+            )
+        """)
 
-    # Fact Chart
-    cur.execute("""
-                CREATE TABLE IF NOT EXISTS fact_chart
-                (
-                    id
-                    INT
-                    AUTO_INCREMENT
-                    PRIMARY
-                    KEY,
-                    track_id
-                    INT,
-                    country_id
-                    INT,
-                    chart_date
-                    DATE,
-                    chart_rank
-                    INT,
-                    streams
-                    BIGINT,
-                    CONSTRAINT
-                    fk_fact_track
-                    FOREIGN
-                    KEY
-                (
-                    track_id
-                ) REFERENCES dim_track
-                (
-                    track_id
-                ),
-                    CONSTRAINT fk_fact_country FOREIGN KEY
-                (
-                    country_id
-                ) REFERENCES dim_country
-                (
-                    country_id
-                )
-                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-                """)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS fact_chart (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                track_id INTEGER,
+                country_id INTEGER,
+                chart_date DATE,
+                chart_rank INTEGER,
+                streams INTEGER,
+                FOREIGN KEY (track_id) REFERENCES dim_track(track_id) ON DELETE CASCADE ON UPDATE CASCADE,
+                FOREIGN KEY (country_id) REFERENCES dim_country(country_id) ON DELETE CASCADE ON UPDATE CASCADE
+            )
+        """)
 
-    conn.commit()
-    cur.close()
-    conn.close()
-    print("✅ Tables créées avec succès.")
+        cur.execute("""
+            CREATE INDEX IF NOT EXISTS idx_fact_chart_track 
+            ON fact_chart(track_id)
+        """)
+
+        cur.execute("""
+            CREATE INDEX IF NOT EXISTS idx_fact_chart_country 
+            ON fact_chart(country_id)
+        """)
+
+        cur.execute("""
+            CREATE INDEX IF NOT EXISTS idx_fact_chart_date 
+            ON fact_chart(chart_date)
+        """)
+
+        cur.execute("""
+            CREATE INDEX IF NOT EXISTS idx_track_genre_track 
+            ON track_genre(track_id)
+        """)
+
+        cur.execute("""
+            CREATE INDEX IF NOT EXISTS idx_track_genre_genre 
+            ON track_genre(genre_id)
+        """)
+
+        cur.execute("""
+            CREATE INDEX IF NOT EXISTS idx_dim_track_artist 
+            ON dim_track(artist_id)
+        """)
+
+        # Additional indexes for genre queries optimization
+        cur.execute("""
+            CREATE INDEX IF NOT EXISTS idx_fact_chart_track_country 
+            ON fact_chart(track_id, country_id)
+        """)
+
+        cur.execute("""
+            CREATE INDEX IF NOT EXISTS idx_dim_genre_name 
+            ON dim_genre(name)
+        """)
+
+        cur.execute("""
+            CREATE INDEX IF NOT EXISTS idx_track_genre_genre_track 
+            ON track_genre(genre_id, track_id)
+        """)
+
+        conn.commit()
+        print("Tables créées avec succès.")
+    except Exception as e:
+        print(f"Erreur création tables: {e}")
+        conn.rollback()
+        raise
+    finally:
+        cur.close()
+        conn.close()
 
 
 if __name__ == "__main__":
