@@ -1,5 +1,8 @@
+from typing import Optional
+
 import pandas as pd
 import unicodedata
+import pycountry
 
 from src.utils.config import get_db_connection
 
@@ -26,6 +29,23 @@ def load_dataframes():
     return df
 
 
+def resolve_country_name(code: str):
+    if not code:
+        return None
+    key = str(code).upper()
+    # try direct
+    c = pycountry.countries.get(alpha_2=key)
+    if c:
+        return c.name
+    # special-case
+    alt_map = {"UK": "GB"}
+    if key in alt_map:
+        c = pycountry.countries.get(alpha_2=alt_map[key])
+        if c:
+            return c.name
+    return None
+
+
 def insert_dim_country(conn, df):
     cur = conn.cursor()
     countries = sorted(df["country_code"].dropna().unique().tolist())
@@ -36,10 +56,13 @@ def insert_dim_country(conn, df):
     new_codes = [c for c in countries if c not in existing]
 
     for code in new_codes:
-        cur.execute(
-            "INSERT INTO dim_country (country_code, country_name) VALUES (%s, %s)",
-            (code, None),
-        )
+        try:
+            cur.execute(
+                "INSERT INTO dim_country (country_code, country_name) VALUES (?, ?)",
+                (code, resolve_country_name(code)),
+            )
+        except Exception as e:
+            print(f"❌ Erreur insertion pays '{code}': {e}")
 
     conn.commit()
 
@@ -49,14 +72,13 @@ def insert_dim_country(conn, df):
     return mapping
 
 
-def normalize_name(name: str) -> str:
-    if pd.isna(name):
+def normalize_name(name: Optional[str]) -> Optional[str]:
+    if pd.isna(name) or name is None:
         return None
-    # Normalisation Unicode
-    name = unicodedata.normalize("NFKC", name)
-    # Remove leading / trailing spaces
+    name = unicodedata.normalize("NFKC", str(name))
     name = name.strip()
-    # Fix multiple spaces
+    if not name:
+        return None
     name = " ".join(name.split())
     return name
 
@@ -64,7 +86,6 @@ def normalize_name(name: str) -> str:
 def insert_dim_artist(conn, df):
     cur = conn.cursor()
 
-    # NORMALISATION PROFESSIONNELLE
     artists = (
         df["artist_clean"]
         .dropna()
@@ -74,22 +95,22 @@ def insert_dim_artist(conn, df):
         .tolist()
     )
 
-    # artistes déjà existants
     cur.execute("SELECT artist_id, artist_name FROM dim_artist;")
     existing = {name: aid for aid, name in cur.fetchall()}
 
     new_artists = [a for a in artists if a not in existing]
 
-    # UTILISER INSERT IGNORE POUR NE PLUS AVOIR D'ERREURS
     for name in new_artists:
-        cur.execute(
-            "INSERT IGNORE INTO dim_artist (artist_name) VALUES (%s)",
-            (name,)
-        )
+        try:
+            cur.execute(
+                "INSERT OR IGNORE INTO dim_artist (artist_name) VALUES (?)",
+                (name,)
+            )
+        except Exception as e:
+            print(f"❌ Erreur insertion artiste '{name}': {e}")
 
     conn.commit()
 
-    # récupérer mapping complet
     cur.execute("SELECT artist_id, artist_name FROM dim_artist;")
     mapping = {name: aid for aid, name in cur.fetchall()}
 
@@ -98,7 +119,6 @@ def insert_dim_artist(conn, df):
 
 
 def clean_value(v):
-    """Convertit nan/NaN/None/'' → None pour MySQL."""
     if pd.isna(v):
         return None
     if isinstance(v, str) and v.strip().lower() == "nan":
@@ -140,23 +160,19 @@ def insert_dim_track(conn, df, artist_map):
         to_insert.append((aid, title, spotify_id, popularity, image_url, preview_url))
 
     if to_insert:
-        cur.executemany(
-            """
-            INSERT
-            IGNORE INTO dim_track
-            (artist_id, title, spotify_id, popularity, image_url, preview_url)
-            VALUES (
-            %s,
-            %s,
-            %s,
-            %s,
-            %s,
-            %s
+        try:
+            cur.executemany(
+                """
+                INSERT OR IGNORE INTO dim_track
+                (artist_id, title, spotify_id, popularity, image_url, preview_url)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                to_insert,
             )
-            """,
-            to_insert,
-        )
-        conn.commit()
+            conn.commit()
+        except Exception as e:
+            print(f"❌ Erreur insertion tracks: {e}")
+            conn.rollback()
 
     cur.execute("SELECT track_id, artist_id, title FROM dim_track;")
     mapping = {(aid, title): tid for tid, aid, title in cur.fetchall()}
@@ -168,14 +184,11 @@ def insert_dim_track(conn, df, artist_map):
 def insert_dim_genre_and_track_genre(conn, df, track_map, artist_map):
     cur = conn.cursor()
 
-    # construire table (artist_clean, title_clean, genres)
     tmp = df[["artist_clean", "title_clean", "genres"]].drop_duplicates()
 
-    # genres existants
     cur.execute("SELECT genre_id, name FROM dim_genre;")
     existing = {name: gid for gid, name in cur.fetchall()}
 
-    # nouveaux genres
     all_genres = set()
     for g in tmp["genres"].dropna():
         for part in str(g).split(";"):
@@ -185,13 +198,12 @@ def insert_dim_genre_and_track_genre(conn, df, track_map, artist_map):
 
     new_genres = [g for g in all_genres if g not in existing]
     for g in new_genres:
-        cur.execute("INSERT INTO dim_genre (name) VALUES (%s)", (g,))
+        cur.execute("INSERT INTO dim_genre (name) VALUES (?)", (g,))
     conn.commit()
 
     cur.execute("SELECT genre_id, name FROM dim_genre;")
     genre_map = {name: gid for gid, name in cur.fetchall()}
 
-    # remplir track_genre
     pairs = set()
     for _, row in tmp.iterrows():
         a = row["artist_clean"]
@@ -218,11 +230,15 @@ def insert_dim_genre_and_track_genre(conn, df, track_map, artist_map):
             pairs.add((tid, gid))
 
     if pairs:
-        cur.executemany(
-            "INSERT IGNORE INTO track_genre (track_id, genre_id) VALUES (%s, %s)",
-            list(pairs),
-        )
-        conn.commit()
+        try:
+            cur.executemany(
+                "INSERT OR IGNORE INTO track_genre (track_id, genre_id) VALUES (?, ?)",
+                list(pairs),
+            )
+            conn.commit()
+        except Exception as e:
+            print(f"❌ Erreur insertion track_genre: {e}")
+            conn.rollback()
 
     cur.close()
 
@@ -237,29 +253,36 @@ def insert_fact_chart(conn, df, country_map, artist_map, track_map):
         lambda r: track_map.get((r["artist_id"], r["title_clean"])), axis=1
     )
 
-    # enlever lignes invalides
     df2 = df2.dropna(subset=["track_id", "country_id", "date", "rank"])
 
     rows = []
     for _, r in df2.iterrows():
-        rows.append((
-            int(r["track_id"]),
-            int(r["country_id"]),
-            r["date"].date(),  # chart_date
-            int(r["rank"]),  # chart_rank
-            int(r["streams"]),  # streams
-        ))
+        try:
+            rows.append((
+                int(r["track_id"]),
+                int(r["country_id"]),
+                r["date"].isoformat(),
+                int(r["rank"]),
+                int(r["streams"]),
+            ))
+        except Exception as e:
+            print(f"❌ Erreur conversion ligne fact_chart: {e}")
+            continue
 
-    cur.executemany(
-        """
-        INSERT INTO fact_chart
-            (track_id, country_id, chart_date, chart_rank, streams)
-        VALUES (%s, %s, %s, %s, %s)
-        """,
-        rows,
-    )
-
-    conn.commit()
+    if rows:
+        try:
+            cur.executemany(
+                """
+                INSERT INTO fact_chart
+                    (track_id, country_id, chart_date, chart_rank, streams)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                rows,
+            )
+            conn.commit()
+        except Exception as e:
+            print(f"❌ Erreur insertion fact_chart: {e}")
+            conn.rollback()
     cur.close()
 
 
@@ -269,23 +292,29 @@ def main():
 
     conn = get_db_connection()
 
-    print("➡️ Insertion dim_country...")
-    country_map = insert_dim_country(conn, df)
+    try:
+        print("➡️ Insertion dim_country...")
+        country_map = insert_dim_country(conn, df)
 
-    print("➡️ Insertion dim_artist...")
-    artist_map = insert_dim_artist(conn, df)
+        print("➡️ Insertion dim_artist...")
+        artist_map = insert_dim_artist(conn, df)
 
-    print("➡️ Insertion dim_track...")
-    track_map = insert_dim_track(conn, df, artist_map)
+        print("➡️ Insertion dim_track...")
+        track_map = insert_dim_track(conn, df, artist_map)
 
-    print("➡️ Insertion dim_genre & track_genre...")
-    insert_dim_genre_and_track_genre(conn, df, track_map, artist_map)
+        print("➡️ Insertion dim_genre & track_genre...")
+        insert_dim_genre_and_track_genre(conn, df, track_map, artist_map)
 
-    print("➡️ Insertion fact_chart...")
-    insert_fact_chart(conn, df, country_map, artist_map, track_map)
+        print("➡️ Insertion fact_chart...")
+        insert_fact_chart(conn, df, country_map, artist_map, track_map)
 
-    conn.close()
-    print("🎉 Chargement terminé.")
+        print("🎉 Chargement terminé.")
+    except Exception as e:
+        print(f"❌ Erreur durant le chargement: {e}")
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 if __name__ == "__main__":
