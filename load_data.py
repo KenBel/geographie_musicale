@@ -1,7 +1,7 @@
 import pandas as pd
 import unicodedata
-from src.utils.config import get_db_connection
 
+from src.utils.config import get_db_connection
 
 APPLE_LONG_PATH = "data/processed/apple_music_long.csv"
 ENRICHED_PATH = "data/processed/enriched_tracks.csv"
@@ -48,6 +48,7 @@ def insert_dim_country(conn, df):
     cur.close()
     return mapping
 
+
 def normalize_name(name: str) -> str:
     if pd.isna(name):
         return None
@@ -58,6 +59,7 @@ def normalize_name(name: str) -> str:
     # Fix multiple spaces
     name = " ".join(name.split())
     return name
+
 
 def insert_dim_artist(conn, df):
     cur = conn.cursor()
@@ -94,6 +96,7 @@ def insert_dim_artist(conn, df):
     cur.close()
     return mapping
 
+
 def clean_value(v):
     """Convertit nan/NaN/None/'' → None pour MySQL."""
     if pd.isna(v):
@@ -101,6 +104,7 @@ def clean_value(v):
     if isinstance(v, str) and v.strip().lower() == "nan":
         return None
     return v
+
 
 def insert_dim_track(conn, df, artist_map):
     cur = conn.cursor()
@@ -138,9 +142,17 @@ def insert_dim_track(conn, df, artist_map):
     if to_insert:
         cur.executemany(
             """
-            INSERT IGNORE INTO dim_track
+            INSERT
+            IGNORE INTO dim_track
             (artist_id, title, spotify_id, popularity, image_url, preview_url)
-            VALUES (%s, %s, %s, %s, %s, %s)
+            VALUES (
+            %s,
+            %s,
+            %s,
+            %s,
+            %s,
+            %s
+            )
             """,
             to_insert,
         )
@@ -151,6 +163,7 @@ def insert_dim_track(conn, df, artist_map):
 
     cur.close()
     return mapping
+
 
 def insert_dim_genre_and_track_genre(conn, df, track_map, artist_map):
     cur = conn.cursor()
@@ -232,15 +245,15 @@ def insert_fact_chart(conn, df, country_map, artist_map, track_map):
         rows.append((
             int(r["track_id"]),
             int(r["country_id"]),
-            r["date"].date(),          # chart_date
-            int(r["rank"]),            # chart_rank
-            int(r["streams"]),         # streams
+            r["date"].date(),  # chart_date
+            int(r["rank"]),  # chart_rank
+            int(r["streams"]),  # streams
         ))
 
     cur.executemany(
         """
         INSERT INTO fact_chart
-        (track_id, country_id, chart_date, chart_rank, streams)
+            (track_id, country_id, chart_date, chart_rank, streams)
         VALUES (%s, %s, %s, %s, %s)
         """,
         rows,
