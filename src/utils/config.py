@@ -1,20 +1,13 @@
 import os
-
-import mysql.connector
+import sqlite3
 from dotenv import load_dotenv
 
-# Charge automatiquement les variables du fichier .env
 load_dotenv()
+
+DB_PATH = os.getenv("DB_PATH", "data/geographie_musicale.sqlite")
 
 
 def get_spotify_credentials() -> tuple[str, str]:
-    """
-    Récupère les identifiants Spotify depuis le fichier .env.
-
-    Le fichier .env doit contenir :
-        SPOTIFY_CLIENT_ID=xxx
-        SPOTIFY_CLIENT_SECRET=xxx
-    """
     client_id = os.getenv("SPOTIFY_CLIENT_ID")
     client_secret = os.getenv("SPOTIFY_CLIENT_SECRET")
 
@@ -26,32 +19,8 @@ def get_spotify_credentials() -> tuple[str, str]:
     return client_id, client_secret
 
 
-def get_db_config() -> dict:
-    """
-    Retourne la configuration MySQL lue depuis .env
-    """
-    cfg = {
-        "host": os.getenv("DB_HOST", "localhost"),
-        "port": int(os.getenv("DB_PORT", "3306")),
-        "user": os.getenv("DB_USER"),
-        "password": os.getenv("DB_PASSWORD"),
-        "database": os.getenv("DB_NAME"),
-    }
-
-    if not cfg["user"] or cfg["database"] is None:
-        raise ValueError("❌ Config DB incomplète dans .env")
-
-    # autoriser mot de passe vide
-    if cfg["password"] is None:
-        cfg["password"] = ""
-
-    return cfg
-
-
 def get_db_connection():
-    """
-    Crée et retourne une connexion MySQL.
-    """
-    cfg = get_db_config()
-    conn = mysql.connector.connect(**cfg)
+    conn = sqlite3.connect(DB_PATH, check_same_thread=False)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON")
     return conn
