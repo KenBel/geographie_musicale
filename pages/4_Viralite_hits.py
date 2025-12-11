@@ -1,8 +1,8 @@
-import streamlit as st
 import plotly.express as px
-import pandas as pd
-from src.utils.db import run_query
 import pycountry
+import streamlit as st
+
+from src.utils.db import run_query
 
 st.title("📈 Viralité & Hits")
 
@@ -25,18 +25,17 @@ st.write(f"Vous analysez : **{track_name}**")
 # 2. Données principales du titre (toutes dates, tous pays)
 # ---------------------------------------------------------
 df = run_query("""
-    SELECT
-        fc.country_id,
-        dc.country_name,
-        dc.country_code,
-        fc.chart_date,
-        fc.streams,
-        fc.chart_rank
-    FROM fact_chart fc
-    JOIN dim_country dc ON dc.country_id = fc.country_id
-    WHERE fc.track_id = %s
-    ORDER BY fc.chart_date ASC;
-""", params=(track_id,))
+               SELECT fc.country_id,
+                      dc.country_name,
+                      dc.country_code,
+                      fc.chart_date,
+                      fc.streams,
+                      fc.chart_rank
+               FROM fact_chart fc
+                        JOIN dim_country dc ON dc.country_id = fc.country_id
+               WHERE fc.track_id = %s
+               ORDER BY fc.chart_date ASC;
+               """, params=(track_id,))
 
 if df.empty:
     st.error("Aucune donnée trouvée pour ce titre.")
@@ -75,12 +74,14 @@ st.plotly_chart(fig_rank, use_container_width=True)
 # ---------------------------------------------------------
 st.subheader("🌍 Diffusion géographique du hit")
 
+
 # Fonction robuste pour convertir ISO2 → ISO3
 def iso2_to_iso3(code):
     try:
         return pycountry.countries.get(alpha_2=code.upper()).alpha_3
     except:
         return None
+
 
 # Conversion automatique
 df["iso_alpha"] = df["country_code"].apply(iso2_to_iso3)
@@ -108,7 +109,6 @@ else:
         title=f"Carte des streams par pays — {track_name}",
     )
     st.plotly_chart(fig_map, use_container_width=True)
-
 
 # ---------------------------------------------------------
 # 6. Animation géographique

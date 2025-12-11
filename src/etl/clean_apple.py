@@ -5,7 +5,6 @@ import pandas as pd
 
 from .kworb_estimator import KworbEstimator
 
-
 # Liste des pays
 DEFAULT_COUNTRY_CODES: List[str] = [
     "US", "UK", "JP", "DE", "AU", "CA", "FR", "IT", "KR", "MX", "RU", "TH",
@@ -79,9 +78,9 @@ def add_basic_genre(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_long_format(
-    df: pd.DataFrame,
-    country_codes: Iterable[str],
-    estimator: KworbEstimator,
+        df: pd.DataFrame,
+        country_codes: Iterable[str],
+        estimator: KworbEstimator,
 ) -> Tuple[pd.DataFrame, Set[str]]:
     """
     Transforme le tableau wide (une ligne par track/date avec colonnes pays)
@@ -138,11 +137,11 @@ def build_long_format(
 
 
 def save_outputs(
-    df_long: pd.DataFrame,
-    unique_tracks: Set[str],
-    output_dir: str,
-    unique_tracks_path: str,
-    save_per_country: bool = True,
+        df_long: pd.DataFrame,
+        unique_tracks: Set[str],
+        output_dir: str,
+        unique_tracks_path: str,
+        save_per_country: bool = True,
 ) -> None:
     """
     Sauvegarde :
@@ -170,10 +169,10 @@ def save_outputs(
 
 
 def run_cleaning_pipeline(
-    input_file: str = "data/raw/apple_music_datal.csv",
-    output_dir: str = "data/processed/pays_csv",
-    unique_tracks_file: str = "data/processed/unique_tracks_to_enrich.csv",
-    country_codes: Iterable[str] = DEFAULT_COUNTRY_CODES,
+        input_file: str = "data/raw/apple_music_datal.csv",
+        output_dir: str = "data/processed/pays_csv",
+        unique_tracks_file: str = "data/processed/unique_tracks_to_enrich.csv",
+        country_codes: Iterable[str] = DEFAULT_COUNTRY_CODES,
 ) -> None:
     """
     Pipeline complet :

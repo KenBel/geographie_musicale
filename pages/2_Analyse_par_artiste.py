@@ -1,5 +1,6 @@
-import streamlit as st
 import plotly.express as px
+import streamlit as st
+
 from src.utils.db import run_query
 
 st.set_page_config(page_title="Analyse par artiste", layout="wide")
@@ -25,17 +26,15 @@ st.write("---")
 st.subheader(f"🎵 Titres les plus écoutés — {artist_name}")
 
 df_tracks = run_query("""
-    SELECT
-        dt.title,
-        SUM(fc.streams) AS total_streams,
-        MIN(fc.chart_rank) AS best_rank
-    FROM fact_chart fc
-    JOIN dim_track dt ON dt.track_id = fc.track_id
-    WHERE dt.artist_id = %s
-    GROUP BY dt.track_id, dt.title
-    ORDER BY total_streams DESC
-    LIMIT 20;
-""", params=(artist_id,))
+                      SELECT dt.title,
+                             SUM(fc.streams)    AS total_streams,
+                             MIN(fc.chart_rank) AS best_rank
+                      FROM fact_chart fc
+                               JOIN dim_track dt ON dt.track_id = fc.track_id
+                      WHERE dt.artist_id = %s
+                      GROUP BY dt.track_id, dt.title
+                      ORDER BY total_streams DESC LIMIT 20;
+                      """, params=(artist_id,))
 
 if not df_tracks.empty:
     st.dataframe(df_tracks)
@@ -59,16 +58,15 @@ st.write("---")
 st.subheader(f"🌍 Pays où {artist_name} est le plus écouté")
 
 df_countries = run_query("""
-    SELECT
-        dc.country_code,
-        SUM(fc.streams) AS total_streams
-    FROM fact_chart fc
-    JOIN dim_track dt ON dt.track_id = fc.track_id
-    JOIN dim_country dc ON dc.country_id = fc.country_id
-    WHERE dt.artist_id = %s
-    GROUP BY dc.country_code
-    ORDER BY total_streams DESC;
-""", params=(artist_id,))
+                         SELECT dc.country_code,
+                                SUM(fc.streams) AS total_streams
+                         FROM fact_chart fc
+                                  JOIN dim_track dt ON dt.track_id = fc.track_id
+                                  JOIN dim_country dc ON dc.country_id = fc.country_id
+                         WHERE dt.artist_id = %s
+                         GROUP BY dc.country_code
+                         ORDER BY total_streams DESC;
+                         """, params=(artist_id,))
 
 if not df_countries.empty:
     fig_country = px.bar(
@@ -90,15 +88,14 @@ st.write("---")
 st.subheader(f"📈 Évolution des streams dans le temps — {artist_name}")
 
 df_time = run_query("""
-    SELECT
-        fc.chart_date,
-        SUM(fc.streams) AS total_streams
-    FROM fact_chart fc
-    JOIN dim_track dt ON dt.track_id = fc.track_id
-    WHERE dt.artist_id = %s
-    GROUP BY fc.chart_date
-    ORDER BY fc.chart_date ASC;
-""", params=(artist_id,))
+                    SELECT fc.chart_date,
+                           SUM(fc.streams) AS total_streams
+                    FROM fact_chart fc
+                             JOIN dim_track dt ON dt.track_id = fc.track_id
+                    WHERE dt.artist_id = %s
+                    GROUP BY fc.chart_date
+                    ORDER BY fc.chart_date ASC;
+                    """, params=(artist_id,))
 
 if not df_time.empty:
     fig_time = px.line(

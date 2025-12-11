@@ -13,10 +13,10 @@ class KworbEstimator:
     """
 
     def __init__(
-        self,
-        tiers: Optional[Dict[str, int]] = None,
-        base_points: Optional[Dict[int, float]] = None,
-        stream_multiplier: float = 250.0,
+            self,
+            tiers: Optional[Dict[str, int]] = None,
+            base_points: Optional[Dict[int, float]] = None,
+            stream_multiplier: float = 250.0,
     ) -> None:
         # Tiers par défaut basés sur ton script initial
         self.tiers: Dict[str, int] = tiers or {
