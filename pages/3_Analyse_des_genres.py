@@ -15,15 +15,20 @@ st.write("Cette page permet d’explorer les genres les plus populaires et leur 
 # ---------------------------------------------------------
 st.subheader("🌍 Genres les plus écoutés au monde")
 
-df_genres = run_query("""
-                      SELECT g.name          AS genre,
+# Cache this expensive query
+@st.cache_data(ttl=3600)
+def get_top_genres():
+    return run_query("""
+                      SELECT g.name AS genre,
                              SUM(fc.streams) AS total_streams
                       FROM track_genre tg
-                               JOIN dim_genre g ON g.genre_id = tg.genre_id
-                               JOIN fact_chart fc ON fc.track_id = tg.track_id
-                      GROUP BY g.name
-                      ORDER BY total_streams DESC;
+                               INNER JOIN dim_genre g ON g.genre_id = tg.genre_id
+                               INNER JOIN fact_chart fc ON fc.track_id = tg.track_id
+                      GROUP BY g.genre_id, g.name
+                      ORDER BY total_streams DESC
                       """)
+
+df_genres = get_top_genres()
 
 if not df_genres.empty:
     fig = px.bar(
@@ -32,7 +37,7 @@ if not df_genres.empty:
         y="total_streams",
         title="Top 20 des genres les plus écoutés",
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 else:
     st.warning("Aucune donnée de genre trouvée.")
 
@@ -50,18 +55,23 @@ if genre_list:
     # --------------------------------------
     # A. Top artistes du genre
     # --------------------------------------
-    df_artists = run_query("""
+    @st.cache_data(ttl=3600)
+    def get_top_artists_for_genre(genre_name):
+        return run_query("""
                            SELECT da.artist_name,
                                   SUM(fc.streams) AS total_streams
-                           FROM track_genre tg
-                                    JOIN dim_track dt ON dt.track_id = tg.track_id
-                                    JOIN dim_artist da ON da.artist_id = dt.artist_id
-                                    JOIN fact_chart fc ON fc.track_id = dt.track_id
-                                    JOIN dim_genre dg ON dg.genre_id = tg.genre_id
+                           FROM dim_genre dg
+                                    INNER JOIN track_genre tg ON dg.genre_id = tg.genre_id
+                                    INNER JOIN dim_track dt ON dt.track_id = tg.track_id
+                                    INNER JOIN dim_artist da ON da.artist_id = dt.artist_id
+                                    INNER JOIN fact_chart fc ON fc.track_id = dt.track_id
                            WHERE dg.name = %s
-                           GROUP BY da.artist_name
-                           ORDER BY total_streams DESC LIMIT 20;
-                           """, params=(selected_genre,))
+                           GROUP BY da.artist_id, da.artist_name
+                           ORDER BY total_streams DESC 
+                           LIMIT 20
+                           """, params=(genre_name,))
+
+    df_artists = get_top_artists_for_genre(selected_genre)
 
     col1, col2 = st.columns(2)
 
@@ -75,19 +85,24 @@ if genre_list:
     # --------------------------------------
     # B. Top titres du genre
     # --------------------------------------
-    df_tracks = run_query("""
+    @st.cache_data(ttl=3600)
+    def get_top_tracks_for_genre(genre_name):
+        return run_query("""
                           SELECT dt.title,
                                  da.artist_name,
                                  SUM(fc.streams) AS total_streams
-                          FROM track_genre tg
-                                   JOIN dim_track dt ON dt.track_id = tg.track_id
-                                   JOIN dim_artist da ON da.artist_id = dt.artist_id
-                                   JOIN fact_chart fc ON fc.track_id = dt.track_id
-                                   JOIN dim_genre dg ON dg.genre_id = tg.genre_id
+                          FROM dim_genre dg
+                                   INNER JOIN track_genre tg ON dg.genre_id = tg.genre_id
+                                   INNER JOIN dim_track dt ON dt.track_id = tg.track_id
+                                   INNER JOIN dim_artist da ON da.artist_id = dt.artist_id
+                                   INNER JOIN fact_chart fc ON fc.track_id = dt.track_id
                           WHERE dg.name = %s
-                          GROUP BY dt.title, da.artist_name
-                          ORDER BY total_streams DESC LIMIT 20;
-                          """, params=(selected_genre,))
+                          GROUP BY dt.track_id, dt.title, da.artist_name
+                          ORDER BY total_streams DESC 
+                          LIMIT 20
+                          """, params=(genre_name,))
+
+    df_tracks = get_top_tracks_for_genre(selected_genre)
 
     with col2:
         st.write("🎵 **Top titres du genre**")
@@ -101,17 +116,20 @@ if genre_list:
     # --------------------------------------
     st.subheader("🗺️ Répartition mondiale du genre")
 
-    df_map = run_query("""
+    @st.cache_data(ttl=3600)
+    def get_genre_by_country(genre_name):
+        return run_query("""
                        SELECT dc.country_code,
                               SUM(fc.streams) AS total_streams
-                       FROM track_genre tg
-                                JOIN dim_track dt ON dt.track_id = tg.track_id
-                                JOIN fact_chart fc ON fc.track_id = dt.track_id
-                                JOIN dim_genre dg ON dg.genre_id = tg.genre_id
-                                JOIN dim_country dc ON dc.country_id = fc.country_id
+                       FROM dim_genre dg
+                                INNER JOIN track_genre tg ON dg.genre_id = tg.genre_id
+                                INNER JOIN fact_chart fc ON fc.track_id = tg.track_id
+                                INNER JOIN dim_country dc ON dc.country_id = fc.country_id
                        WHERE dg.name = %s
-                       GROUP BY dc.country_code;
-                       """, params=(selected_genre,))
+                       GROUP BY dc.country_id, dc.country_code
+                       """, params=(genre_name,))
+
+    df_map = get_genre_by_country(selected_genre)
 
 
     def alpha2_to_alpha3(code: str):
@@ -133,6 +151,6 @@ if genre_list:
             color_continuous_scale="Viridis",
             title=f"Popularité du genre '{selected_genre}' par pays",
         )
-        st.plotly_chart(fig_map, use_container_width=True)
+        st.plotly_chart(fig_map, width='stretch')
     else:
         st.info("Pas assez de données par pays pour ce genre.")
