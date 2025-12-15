@@ -91,12 +91,14 @@ with st.sidebar:
 # ---------------------------------------------------------
 st.title("📈 Viralité & Hits")
 
+
 # ---------------------------------------------------------
 # 1. Sélection du titre (track)
 # ---------------------------------------------------------
 @st.cache_data(ttl=3600)
 def get_tracks():
     return run_query("SELECT track_id, title FROM dim_track ORDER BY title ASC")
+
 
 tracks = get_tracks()
 
@@ -114,23 +116,25 @@ track_name = track_selected
 
 st.write(f"Vous analysez : **{track_name}**")
 
+
 # ---------------------------------------------------------
 # 2. Données principales du titre (toutes dates, tous pays)
 # ---------------------------------------------------------
 @st.cache_data(ttl=3600)
 def get_track_data(track_id):
     return run_query("""
-        SELECT fc.country_id,
-               dc.country_name,
-               dc.country_code,
-               fc.chart_date,
-               fc.streams,
-               fc.chart_rank
-        FROM fact_chart fc
-        INNER JOIN dim_country dc ON dc.country_id = fc.country_id
-        WHERE fc.track_id = %s
-        ORDER BY fc.chart_date ASC
-    """, params=(track_id,))
+                     SELECT fc.country_id,
+                            dc.country_name,
+                            dc.country_code,
+                            fc.chart_date,
+                            fc.streams,
+                            fc.chart_rank
+                     FROM fact_chart fc
+                              INNER JOIN dim_country dc ON dc.country_id = fc.country_id
+                     WHERE fc.track_id = %s
+                     ORDER BY fc.chart_date ASC
+                     """, params=(track_id,))
+
 
 df = get_track_data(track_id)
 
@@ -171,11 +175,13 @@ st.plotly_chart(fig_rank, width='stretch')
 # ---------------------------------------------------------
 st.subheader("🌍 Diffusion géographique du hit")
 
+
 def iso2_to_iso3(code):
     try:
         return pycountry.countries.get(alpha_2=code.upper()).alpha_3
     except Exception:
         return None
+
 
 df["iso_alpha"] = df["country_code"].apply(iso2_to_iso3)
 

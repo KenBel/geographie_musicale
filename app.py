@@ -1,11 +1,12 @@
 import streamlit as st
+
 from src.utils.db import run_query
 
 # ---------------------------------------------------------
 # CONFIGURATION DE LA PAGE
 # ---------------------------------------------------------
 st.set_page_config(
-    page_title="🏠 Accueil",
+    page_title="Géographie Musicale 🌍🎵",
     page_icon="🎶",
     layout="wide"
 )
