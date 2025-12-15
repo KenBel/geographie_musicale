@@ -7,7 +7,7 @@ from src.utils.db import run_query
 # ---------------------------------------------------------
 # CONFIG PAGE
 # ---------------------------------------------------------
-st.set_page_config(page_title="Analyse par genre", page_icon="🎶", layout="wide")
+st.set_page_config(page_title="🎶 Genres Musicaux", page_icon="🎶", layout="wide")
 
 # ---------------------------------------------------------
 # SIDEBAR (IDENTIQUE À L'ACCUEIL / PAYS / ARTISTE) — intégré ici

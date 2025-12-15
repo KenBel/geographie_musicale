@@ -6,7 +6,7 @@ from src.utils.db import run_query
 # ---------------------------------------------------------
 # CONFIG PAGE
 # ---------------------------------------------------------
-st.set_page_config(page_title="Analyse par Pays", page_icon="🌍", layout="wide")
+st.set_page_config(page_title="🌍 Pays", page_icon="🌍", layout="wide")
 
 # ---------------------------------------------------------
 # SIDEBAR (même style que l'accueil) — intégré ici

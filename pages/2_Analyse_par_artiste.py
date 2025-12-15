@@ -6,7 +6,7 @@ from src.utils.db import run_query
 # ---------------------------------------------------------
 # CONFIG PAGE
 # ---------------------------------------------------------
-st.set_page_config(page_title="Analyse par artiste", page_icon="🎤", layout="wide")
+st.set_page_config(page_title="🎤 Artistes", page_icon="🎤", layout="wide")
 
 # ---------------------------------------------------------
 # SIDEBAR (IDENTIQUE À L'ACCUEIL ET ANALYSE PAR PAYS)

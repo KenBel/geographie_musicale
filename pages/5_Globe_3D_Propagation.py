@@ -6,8 +6,8 @@ from src.utils.db import run_query
 from my_component import globe_component
 
 st.set_page_config(
-    page_title="Propagation Musicale 3D",
-    page_icon="🌍",
+    page_title="🌐 Globe 3D",
+    page_icon="🌐",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -47,18 +47,18 @@ def get_connection():
 @st.cache_data(ttl=3600)
 def get_all_tracks():
     query = """
-    SELECT DISTINCT 
+    SELECT 
         dt.track_id,
         dt.title,
         da.artist_name,
-        g.name AS genre_name
+        MIN(g.name) AS genre_name
     FROM fact_chart fc
     INNER JOIN dim_track dt ON dt.track_id = fc.track_id
     INNER JOIN dim_artist da ON da.artist_id = dt.artist_id
     LEFT JOIN track_genre tg ON tg.track_id = dt.track_id
     LEFT JOIN dim_genre g ON g.genre_id = tg.genre_id
+    GROUP BY dt.track_id, dt.title, da.artist_id, da.artist_name
     ORDER BY dt.title
-    LIMIT 1000
     """
     try:
         return run_query(query)
@@ -151,8 +151,15 @@ if df_tracks.empty:
     st.error("Aucun titre disponible dans la base.")
     st.stop()
 
+# Dédupliquer par track_id au cas où il y aurait encore des doublons
+df_tracks = df_tracks.drop_duplicates(subset=['track_id']).reset_index(drop=True)
+
 # Créer les options de sélection
 df_tracks['display'] = df_tracks['title'] + " — " + df_tracks['artist_name']
+
+# Dédupliquer aussi les options d'affichage pour éviter toute confusion
+df_tracks = df_tracks.drop_duplicates(subset=['display']).reset_index(drop=True)
+
 track_options = df_tracks['display'].tolist()
 
 selected_track = st.sidebar.selectbox("Choisir un titre :", track_options)
@@ -194,7 +201,7 @@ if df_propagation.empty:
 # GLOBE 3D INTERACTIF REACT - PROPAGATION MUSICALE
 # ==========================================
 
-st.subheader("🌐 Globe 3D - Propagation Mondiale")
+st.subheader("🌐 Visualisation Mondiale")
 
 # Coordonnées pour chaque code pays
 country_coords = {
@@ -231,17 +238,20 @@ country_coords = {
     'EE': {'lat': 58.5953, 'lon': 25.0136},
 }
 
-# Contrôles de propagation
-col_ctrl1, col_ctrl2 = st.columns([3, 1])
-with col_ctrl1:
-    st.info("🎵 Regardez la musique se propager à travers le monde en temps réel!")
-with col_ctrl2:
-    simulate_propagation = st.checkbox("▶️ Animation", value=True)
-
 # Préparer les données pour le globe 3D
 df_globe = df_propagation.copy()
 df_globe['lat'] = df_globe['country_code'].map(lambda x: country_coords.get(x, {}).get('lat', 0))
 df_globe['lon'] = df_globe['country_code'].map(lambda x: country_coords.get(x, {}).get('lon', 0))
+
+# Afficher le titre et les contrôles
+st.markdown(f"**🎵 {selected_track}** • {len(df_globe)} pays")
+
+# Contrôles de propagation
+animate_col, info_col = st.columns([1, 3])
+with animate_col:
+    simulate_propagation = st.checkbox("▶️ Animation", value=True)
+with info_col:
+    st.caption("🖱️ **Clic + Glisser** pour tourner • **Molette** pour zoomer • **Survol** pour voir les détails")
 
 # Préparer les données de pays pour la coloration du globe
 # Créer un mapping EXHAUSTIF avec toutes les variantes de codes pays pour garantir la compatibilité avec le GeoJSON
@@ -418,57 +428,51 @@ for _, row in df_globe.iterrows():
         'countryName': name
     })
 
-# Récupérer la timeline pour déterminer l'ordre de propagation
-df_timeline = get_track_timeline(selected_track_id)
-
-# Créer les arcs de propagation basés sur la timeline
+# Créer les arcs de propagation depuis le pays avec le plus de streams
 arcs = []
 
-if not df_timeline.empty:
-    # Trouver le pays d'origine (première apparition)
-    origin_date = df_timeline['chart_date'].min()
-    origin_countries = df_timeline[df_timeline['chart_date'] == origin_date]
+if not df_globe.empty:
+    # Trouver le pays d'origine (celui avec le plus de streams)
+    origin_country = df_globe.loc[df_globe['total_streams'].idxmax()]
+    origin_code = origin_country['country_code']
+    origin_coords = country_coords.get(origin_code, {'lat': 0, 'lon': 0})
 
-    if len(origin_countries) > 0:
-        # Utiliser le pays avec le meilleur rang comme origine
-        origin = origin_countries.loc[origin_countries['best_rank'].idxmin()]
-        origin_code = origin['country_code']
-        origin_coords = country_coords.get(origin_code, {'lat': 0, 'lon': 0})
+    # Trier les autres pays par nombre de streams (décroissant)
+    other_countries = df_globe[df_globe['country_code'] != origin_code].sort_values('total_streams', ascending=False)
 
-        # Grouper les pays par semaine d'apparition
-        df_timeline_sorted = df_timeline.sort_values('chart_date')
-        df_timeline_sorted['date'] = pd.to_datetime(df_timeline_sorted['chart_date'])
-        df_timeline_sorted['week'] = ((df_timeline_sorted['date'] - df_timeline_sorted['date'].min()).dt.days // 7)
-        unique_weeks = sorted(df_timeline_sorted['week'].unique())
+    # Couleurs de propagation basées sur l'intensité des streams
+    colors = ["#ffff00", "#ffd700", "#ff8c00", "#ff4500", "#ff0000", "#00bfff", "#0000ff", "#8a2be2"]
 
-        # Couleurs de propagation (du rouge au bleu)
-        colors = ["#ff0000", "#ff4500", "#ff8c00", "#ffd700", "#00ff00", "#00bfff", "#0000ff", "#8a2be2"]
+    # Créer les arcs depuis le pays principal vers tous les autres
+    for idx, (_, row) in enumerate(other_countries.iterrows()):
+        country_code = row['country_code']
 
-        # Créer les arcs pour chaque vague de propagation
-        for i, week in enumerate(unique_weeks[:20]):  # Limiter à 20 vagues pour la performance
-            week_countries = df_timeline_sorted[df_timeline_sorted['week'] == week]['country_code'].unique()
+        if country_code in country_coords:
+            target_coords = country_coords[country_code]
 
-            for country_code in week_countries:
-                if country_code != origin_code and country_code in country_coords:
-                    target_coords = country_coords[country_code]
+            # Calculer l'altitude de l'arc basée sur la distance
+            distance = ((origin_coords['lat'] - target_coords['lat'])**2 +
+                      (origin_coords['lon'] - target_coords['lon'])**2)**0.5
+            arc_alt = min(0.3, distance / 200)
 
-                    # Calculer l'altitude de l'arc basée sur la distance
-                    distance = ((origin_coords['lat'] - target_coords['lat'])**2 +
-                              (origin_coords['lon'] - target_coords['lon'])**2)**0.5
-                    arc_alt = min(0.3, distance / 200)
+            # Choisir la couleur selon le niveau de streams du pays cible
+            # Les pays avec plus de streams ont des arcs plus chauds (jaune/or)
+            max_streams = other_countries['total_streams'].max()
+            stream_ratio = row['total_streams'] / max_streams if max_streams > 0 else 0
 
-                    # Choisir la couleur selon la vague
-                    color = colors[min(i, len(colors)-1)]
+            # Mapper le ratio de streams à un index de couleur
+            color_idx = int(stream_ratio * (len(colors) - 1))
+            color = colors[color_idx]
 
-                    arcs.append({
-                        'order': i + 1,
-                        'startLat': origin_coords['lat'],
-                        'startLng': origin_coords['lon'],
-                        'endLat': target_coords['lat'],
-                        'endLng': target_coords['lon'],
-                        'arcAlt': arc_alt,
-                        'color': color
-                    })
+            arcs.append({
+                'order': idx + 1,
+                'startLat': origin_coords['lat'],
+                'startLng': origin_coords['lon'],
+                'endLat': target_coords['lat'],
+                'endLng': target_coords['lon'],
+                'arcAlt': arc_alt,
+                'color': color
+            })
 
 # Configuration du globe
 globe_config = {
@@ -507,98 +511,74 @@ globe_component(
     height=900
 )
 
-# Légende de coloration des pays
+# ==========================================
+# LÉGENDE SIMPLIFIÉE ET AMÉLIORÉE
+# ==========================================
 st.markdown("---")
-st.markdown("### 🎨 Légende - Niveau d'écoute par pays")
 
-col_legend1, col_legend2, col_legend3, col_legend4, col_legend5, col_legend6 = st.columns(6)
+# Légende en 2 colonnes : Pays et Arcs
+col_legend_left, col_legend_right = st.columns(2)
 
-with col_legend1:
+with col_legend_left:
+    st.markdown("### 🗺️ Couleurs des Pays")
     st.markdown("""
-    <div style="background: linear-gradient(to right, rgb(0,200,150), rgb(100,255,100)); 
-                padding: 10px; border-radius: 5px; text-align: center; color: white; font-weight: bold;">
-        🟢 Peu
+    <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+        <div style="display: flex; align-items: center; margin-bottom: 12px;">
+            <div style="width: 40px; height: 20px; background: linear-gradient(to right, #00c896, #64ff64); border-radius: 4px; margin-right: 12px;"></div>
+            <span style="color: white;">Peu de streams</span>
+        </div>
+        <div style="display: flex; align-items: center; margin-bottom: 12px;">
+            <div style="width: 40px; height: 20px; background: linear-gradient(to right, #64c8c8, #6464c8); border-radius: 4px; margin-right: 12px;"></div>
+            <span style="color: white;">Streams faibles</span>
+        </div>
+        <div style="display: flex; align-items: center; margin-bottom: 12px;">
+            <div style="width: 40px; height: 20px; background: linear-gradient(to right, #c864c8, #ff0000); border-radius: 4px; margin-right: 12px;"></div>
+            <span style="color: white;">Streams moyens</span>
+        </div>
+        <div style="display: flex; align-items: center; margin-bottom: 12px;">
+            <div style="width: 40px; height: 20px; background: linear-gradient(to right, #ff0000, #ff8c00); border-radius: 4px; margin-right: 12px;"></div>
+            <span style="color: white;">Streams élevés</span>
+        </div>
+        <div style="display: flex; align-items: center; margin-bottom: 12px;">
+            <div style="width: 40px; height: 20px; background: linear-gradient(to right, #ff8c00, #ffff1e); border-radius: 4px; margin-right: 12px;"></div>
+            <span style="color: white; font-weight: bold;">⭐ Streams massifs (Top pays)</span>
+        </div>
     </div>
     """, unsafe_allow_html=True)
 
-with col_legend2:
+with col_legend_right:
+    st.markdown("### 🎯 Arcs de Propagation")
     st.markdown("""
-    <div style="background: linear-gradient(to right, rgb(100,255,100), rgb(100,100,200)); 
-                padding: 10px; border-radius: 5px; text-align: center; color: white; font-weight: bold;">
-        🔵 Faible
+    <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+        <div style="margin-bottom: 15px; padding: 12px; background: rgba(255,215,0,0.15); border-radius: 8px; border-left: 4px solid #ffd700;">
+            <div style="color: #ffd700; font-weight: bold; margin-bottom: 5px;">🌟 Point de départ</div>
+            <div style="color: rgba(255,255,255,0.9); font-size: 14px;">Le pays avec le PLUS de streams</div>
+        </div>
+        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+            <div style="width: 40px; height: 3px; background: #ffff00; border-radius: 2px; margin-right: 12px;"></div>
+            <span style="color: white;">Connexion très forte</span>
+        </div>
+        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+            <div style="width: 40px; height: 3px; background: #ffd700; border-radius: 2px; margin-right: 12px;"></div>
+            <span style="color: white;">Connexion forte</span>
+        </div>
+        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+            <div style="width: 40px; height: 3px; background: #ff8c00; border-radius: 2px; margin-right: 12px;"></div>
+            <span style="color: white;">Connexion moyenne</span>
+        </div>
+        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+            <div style="width: 40px; height: 3px; background: #ff4500; border-radius: 2px; margin-right: 12px;"></div>
+            <span style="color: white;">Connexion faible</span>
+        </div>
+        <div style="display: flex; align-items: center;">
+            <div style="width: 40px; height: 3px; background: #0000ff; border-radius: 2px; margin-right: 12px;"></div>
+            <span style="color: white;">Connexion minimale</span>
+        </div>
     </div>
     """, unsafe_allow_html=True)
 
-with col_legend3:
-    st.markdown("""
-    <div style="background: linear-gradient(to right, rgb(200,100,200), rgb(255,0,0)); 
-                padding: 10px; border-radius: 5px; text-align: center; color: white; font-weight: bold;">
-        🟣 Moyen
-    </div>
-    """, unsafe_allow_html=True)
+st.markdown("---")
 
-with col_legend4:
-    st.markdown("""
-    <div style="background: linear-gradient(to right, rgb(255,0,0), rgb(255,140,0)); 
-                padding: 10px; border-radius: 5px; text-align: center; color: white; font-weight: bold;">
-        🔴 Élevé
-    </div>
-    """, unsafe_allow_html=True)
-
-with col_legend5:
-    st.markdown("""
-    <div style="background: linear-gradient(to right, rgb(255,140,0), rgb(255,255,30)); 
-                padding: 10px; border-radius: 5px; text-align: center; color: white; font-weight: bold;">
-        🟠 Très élevé
-    </div>
-    """, unsafe_allow_html=True)
-
-with col_legend6:
-    st.markdown("""
-    <div style="background: rgba(226,232,240,0.3); 
-                padding: 10px; border-radius: 5px; text-align: center; color: white; font-weight: bold;
-                border: 1px solid rgba(255,255,255,0.3);">
-        ⚪ Aucun
-    </div>
-    """, unsafe_allow_html=True)
-
-st.caption("💡 Survolez les pays sur le globe pour voir le nombre exact de streams • Animation en boucle infinie")
-
-# ==========================================
-# INSTRUCTIONS D'INTERACTION
-# ==========================================
-with st.expander("💡 Comment interagir avec le globe 3D React ?", expanded=False):
-    st.markdown("""
-    **🖱️ Contrôles souris :**
-    - **Clic gauche + Glisser** : Rotation du globe
-    - **Scroll / Molette** : Zoom avant/arrière
-    - **Survol** : Voir les détails du pays (nom et streams)
-    - **Rotation automatique** : Le globe tourne automatiquement
-    
-    **📱 Tactile :**
-    - **1 doigt + Glisser** : Rotation
-    - **Pinch** : Zoom
-    
-    **📊 Visualisation :**
-    - Les **pays** sont colorés selon le nombre de streams
-    - Les **arcs** montrent la propagation de la musique depuis le pays d'origine
-    - L'animation tourne **en boucle infinie** automatiquement
-    
-    **🎨 Code couleur des pays (selon les streams) :**
-    - 🟢 **Vert/Cyan** = Peu de streams (évite la confusion avec l'océan bleu)
-    - 🔵 **Turquoise** = Streams faibles
-    - 🟣 **Violet** = Streams moyens
-    - 🔴 **Rouge** = Beaucoup de streams
-    - 🟠 **Orange** = Très nombreux streams
-    - 🟡 **Jaune vif** = Streams massifs (top pays)
-    - ⚪ **Quasi invisible** = Pas de données
-    
-    **🌈 Code couleur des arcs (chronologie) :**
-    - **Rouge** = propagation initiale (semaine 1)
-    - **Orange/Jaune** = propagation intermédiaire
-    - **Bleu/Violet** = propagation tardive
-    - **Animation en boucle** : redémarre automatiquement à l'infini
-    """)
 
 # ==========================================
 # STATISTIQUES
@@ -768,5 +748,3 @@ fig_bar.update_traces(
 
 st.plotly_chart(fig_bar, width='stretch')
 
-st.markdown("---")
-st.caption("💡 Astuce : Vous pouvez zoomer, tourner et interagir avec le globe 3D pour explorer la propagation!")
