@@ -9,3 +9,4 @@ streamlit==1.52.1
 requests==2.32.5
 pycountry==24.6.1
 plotly==6.5.0
+scrapy==2.13.4
