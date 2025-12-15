@@ -70,7 +70,7 @@ st.markdown(
 
 with st.sidebar:
     st.markdown('<div class="vm-logo-wrap">', unsafe_allow_html=True)
-    st.image("assets/logo.png", use_container_width=True)
+    st.image("assets/logo.png", width='stretch')
     st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown(
@@ -150,7 +150,7 @@ fig_streams = px.line(
     title=f"Évolution des streams — {track_name}",
     labels={"chart_date": "Date", "streams": "Streams"}
 )
-st.plotly_chart(fig_streams, use_container_width=True)
+st.plotly_chart(fig_streams, width='stretch')
 
 # ---------------------------------------------------------
 # 4. Graphique – Classement dans les charts
@@ -164,7 +164,7 @@ fig_rank = px.line(
     title=f"Classement dans les charts — {track_name}",
 )
 fig_rank.update_yaxes(autorange="reversed")  # 1 = meilleur classement
-st.plotly_chart(fig_rank, use_container_width=True)
+st.plotly_chart(fig_rank, width='stretch')
 
 # ---------------------------------------------------------
 # 5. Carte : diffusion géographique
@@ -182,7 +182,7 @@ df["iso_alpha"] = df["country_code"].apply(iso2_to_iso3)
 missing = df[df["iso_alpha"].isna()]
 if not missing.empty:
     st.warning("⚠ Certains codes pays sont inconnus et ne seront pas affichés :")
-    st.dataframe(missing[["country_code", "country_name"]], use_container_width=True)
+    st.dataframe(missing[["country_code", "country_name"]], width='stretch')
 
 df_map = df.dropna(subset=["iso_alpha"])
 
@@ -197,7 +197,7 @@ else:
         color_continuous_scale="Viridis",
         title=f"Carte des streams par pays — {track_name}",
     )
-    st.plotly_chart(fig_map, use_container_width=True)
+    st.plotly_chart(fig_map, width='stretch')
 
 # ---------------------------------------------------------
 # 6. Animation géographique
@@ -216,4 +216,5 @@ fig_anim = px.choropleth(
     title=f"Diffusion dans le temps — {track_name}",
 )
 
-st.plotly_chart(fig_anim, use_container_width=True)
+st.plotly_chart(fig_anim, width='stretch')
+

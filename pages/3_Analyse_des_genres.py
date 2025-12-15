@@ -70,7 +70,7 @@ st.markdown(
 
 with st.sidebar:
     st.markdown('<div class="vm-logo-wrap">', unsafe_allow_html=True)
-    st.image("assets/logo.png", use_container_width=True)
+    st.image("assets/logo.png", width='stretch')
     st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown(
@@ -118,7 +118,7 @@ if not df_genres.empty:
         y="total_streams",
         title="Top 20 des genres les plus écoutés",
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 else:
     st.warning("Aucune donnée de genre trouvée.")
 
@@ -158,7 +158,7 @@ if genre_list:
     with col1:
         st.write("🎤 **Top artistes du genre**")
         if not df_artists.empty:
-            st.dataframe(df_artists, use_container_width=True, height=420)
+            st.dataframe(df_artists, width='stretch', height=420)
         else:
             st.info("Aucune donnée artiste pour ce genre.")
 
@@ -187,7 +187,7 @@ if genre_list:
     with col2:
         st.write("🎵 **Top titres du genre**")
         if not df_tracks.empty:
-            st.dataframe(df_tracks, use_container_width=True, height=420)
+            st.dataframe(df_tracks, width='stretch', height=420)
         else:
             st.info("Aucune donnée titre pour ce genre.")
 
@@ -229,8 +229,9 @@ if genre_list:
             color_continuous_scale="Viridis",
             title=f"Popularité du genre '{selected_genre}' par pays",
         )
-        st.plotly_chart(fig_map, use_container_width=True)
+        st.plotly_chart(fig_map, width='stretch')
     else:
         st.info("Pas assez de données par pays pour ce genre.")
 else:
     st.info("Aucun genre disponible pour l’analyse détaillée.")
+

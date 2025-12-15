@@ -70,7 +70,7 @@ st.markdown(
 
 with st.sidebar:
     st.markdown('<div class="vm-logo-wrap">', unsafe_allow_html=True)
-    st.image("assets/logo.png", use_container_width=True)
+    st.image("assets/logo.png", width='stretch')
     st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown(
@@ -150,7 +150,7 @@ else:
 
     st.dataframe(
         df_top,
-        use_container_width=True,
+        width='stretch',
         height=600,
         column_config={
             "image_url": st.column_config.ImageColumn(
@@ -204,7 +204,7 @@ df_artists = get_top_artists(country_id)
 if not df_artists.empty:
     fig1 = px.bar(df_artists, x="artist_name", y="appearances", title="Top artistes", text_auto=True)
     fig1.update_layout(xaxis_tickangle=-45)
-    st.plotly_chart(fig1, use_container_width=True)
+    st.plotly_chart(fig1, width='stretch')
 else:
     st.info("Aucun artiste trouvé.")
 
@@ -232,7 +232,7 @@ df_genres = get_top_genres(country_id)
 
 if not df_genres.empty:
     fig2 = px.pie(df_genres, names="genre", values="count_genre", title="Répartition des genres")
-    st.plotly_chart(fig2, use_container_width=True)
+    st.plotly_chart(fig2, width='stretch')
 else:
     st.info("Aucun genre associé pour ce pays.")
 
@@ -256,6 +256,7 @@ df_time = get_time_evolution(country_id)
 
 if not df_time.empty:
     fig3 = px.line(df_time, x="chart_date", y="total_streams", title="Évolution des streams")
-    st.plotly_chart(fig3, use_container_width=True)
+    st.plotly_chart(fig3, width='stretch')
 else:
     st.info("Pas assez de données temporelles pour ce pays.")
+
