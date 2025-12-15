@@ -1,8 +1,8 @@
 from typing import Optional
 
 import pandas as pd
-import unicodedata
 import pycountry
+import unicodedata
 
 from src.utils.config import get_db_connection
 
@@ -163,7 +163,8 @@ def insert_dim_track(conn, df, artist_map):
         try:
             cur.executemany(
                 """
-                INSERT OR IGNORE INTO dim_track
+                INSERT
+                OR IGNORE INTO dim_track
                 (artist_id, title, spotify_id, popularity, image_url, preview_url)
                 VALUES (?, ?, ?, ?, ?, ?)
                 """,

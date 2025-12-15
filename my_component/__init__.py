@@ -1,4 +1,5 @@
 import os
+
 import streamlit.components.v1 as components
 
 _RELEASE = True
@@ -28,16 +29,16 @@ def chart_component(title="Chart", data=None, color="#667eea", key=None):
 
 
 def globe_component(
-    title="Music Propagation Globe",
-    description="Watch music spread across the world",
-    arcs=None,
-    country_data=None,
-    globe_config=None,
-    colors=None,
-    simulate_music=True,
-    music_speed=2000,
-    key=None,
-    height=900
+        title="Music Propagation Globe",
+        description="Watch music spread across the world",
+        arcs=None,
+        country_data=None,
+        globe_config=None,
+        colors=None,
+        simulate_music=True,
+        music_speed=2000,
+        key=None,
+        height=900
 ):
     if arcs is None:
         arcs = []

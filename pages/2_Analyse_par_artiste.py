@@ -91,6 +91,7 @@ with st.sidebar:
 st.title("🎤 Analyse par artiste")
 st.write("Explore la popularité d’un artiste à travers ses titres, les pays et le temps.")
 
+
 # ---------------------------------------------------------
 # LISTE DES ARTISTES
 # ---------------------------------------------------------
@@ -99,6 +100,7 @@ def get_artists():
     return run_query(
         "SELECT artist_id, artist_name FROM dim_artist ORDER BY artist_name"
     )
+
 
 df_artists = get_artists()
 
@@ -122,19 +124,21 @@ st.write("---")
 # =========================================================
 st.subheader(f"🎵 Titres les plus écoutés — {artist_name}")
 
+
 @st.cache_data(ttl=3600)
 def get_top_tracks(artist_id):
     return run_query("""
-        SELECT dt.title,
-               SUM(fc.streams) AS total_streams,
-               MIN(fc.chart_rank) AS best_rank
-        FROM fact_chart fc
-        INNER JOIN dim_track dt ON dt.track_id = fc.track_id
-        WHERE dt.artist_id = %s
-        GROUP BY dt.track_id, dt.title
-        ORDER BY total_streams DESC
-        LIMIT 20
-    """, params=(artist_id,))
+                     SELECT dt.title,
+                            SUM(fc.streams)    AS total_streams,
+                            MIN(fc.chart_rank) AS best_rank
+                     FROM fact_chart fc
+                              INNER JOIN dim_track dt ON dt.track_id = fc.track_id
+                     WHERE dt.artist_id = %s
+                     GROUP BY dt.track_id, dt.title
+                     ORDER BY total_streams DESC
+                     LIMIT 20
+                     """, params=(artist_id,))
+
 
 df_tracks = get_top_tracks(artist_id)
 
@@ -159,18 +163,20 @@ st.write("---")
 # =========================================================
 st.subheader(f"🌍 Pays où {artist_name} est le plus écouté")
 
+
 @st.cache_data(ttl=3600)
 def get_artist_countries(artist_id):
     return run_query("""
-        SELECT dc.country_code,
-               SUM(fc.streams) AS total_streams
-        FROM fact_chart fc
-        INNER JOIN dim_track dt ON dt.track_id = fc.track_id
-        INNER JOIN dim_country dc ON dc.country_id = fc.country_id
-        WHERE dt.artist_id = %s
-        GROUP BY dc.country_id, dc.country_code
-        ORDER BY total_streams DESC
-    """, params=(artist_id,))
+                     SELECT dc.country_code,
+                            SUM(fc.streams) AS total_streams
+                     FROM fact_chart fc
+                              INNER JOIN dim_track dt ON dt.track_id = fc.track_id
+                              INNER JOIN dim_country dc ON dc.country_id = fc.country_id
+                     WHERE dt.artist_id = %s
+                     GROUP BY dc.country_id, dc.country_code
+                     ORDER BY total_streams DESC
+                     """, params=(artist_id,))
+
 
 df_countries = get_artist_countries(artist_id)
 
@@ -193,17 +199,19 @@ st.write("---")
 # =========================================================
 st.subheader(f"📈 Évolution des streams dans le temps — {artist_name}")
 
+
 @st.cache_data(ttl=3600)
 def get_artist_time_evolution(artist_id):
     return run_query("""
-        SELECT fc.chart_date,
-               SUM(fc.streams) AS total_streams
-        FROM fact_chart fc
-        INNER JOIN dim_track dt ON dt.track_id = fc.track_id
-        WHERE dt.artist_id = %s
-        GROUP BY fc.chart_date
-        ORDER BY fc.chart_date ASC
-    """, params=(artist_id,))
+                     SELECT fc.chart_date,
+                            SUM(fc.streams) AS total_streams
+                     FROM fact_chart fc
+                              INNER JOIN dim_track dt ON dt.track_id = fc.track_id
+                     WHERE dt.artist_id = %s
+                     GROUP BY fc.chart_date
+                     ORDER BY fc.chart_date ASC
+                     """, params=(artist_id,))
+
 
 df_time = get_artist_time_evolution(artist_id)
 
@@ -217,4 +225,3 @@ if not df_time.empty:
     st.plotly_chart(fig_time, width='stretch')
 else:
     st.info("Pas assez de données temporelles pour cet artiste.")
-

@@ -92,6 +92,7 @@ with st.sidebar:
 st.title("🌍 Analyse par Pays")
 st.write("Explore les tendances musicales d'un pays spécifique.")
 
+
 # ---------------------------------------------------------
 # LISTE DES PAYS
 # ---------------------------------------------------------
@@ -100,6 +101,7 @@ def get_countries():
     return run_query(
         "SELECT country_id, country_code, country_name FROM dim_country ORDER BY country_name"
     )
+
 
 df_countries = get_countries()
 
@@ -121,25 +123,26 @@ st.divider()
 # ---------------------------------------------------------
 st.subheader(f"🎵 Top 50 — {country_name}")
 
+
 @st.cache_data(ttl=3600)
 def get_top_50(country_id):
     return run_query("""
-        SELECT 
-            dt.title,
-            da.artist_name,
-            dg.name AS genre,
-            dt.image_url,
-            fc.streams
-        FROM fact_chart fc
-        INNER JOIN dim_track dt ON dt.track_id = fc.track_id
-        INNER JOIN dim_artist da ON da.artist_id = dt.artist_id
-        LEFT JOIN track_genre tg ON tg.track_id = dt.track_id
-        LEFT JOIN dim_genre dg ON dg.genre_id = tg.genre_id
-        WHERE fc.country_id = %s
-        GROUP BY dt.track_id
-        ORDER BY fc.streams DESC
-        LIMIT 50
-    """, params=(country_id,))
+                     SELECT dt.title,
+                            da.artist_name,
+                            dg.name AS genre,
+                            dt.image_url,
+                            fc.streams
+                     FROM fact_chart fc
+                              INNER JOIN dim_track dt ON dt.track_id = fc.track_id
+                              INNER JOIN dim_artist da ON da.artist_id = dt.artist_id
+                              LEFT JOIN track_genre tg ON tg.track_id = dt.track_id
+                              LEFT JOIN dim_genre dg ON dg.genre_id = tg.genre_id
+                     WHERE fc.country_id = %s
+                     GROUP BY dt.track_id
+                     ORDER BY fc.streams DESC
+                     LIMIT 50
+                     """, params=(country_id,))
+
 
 df_top = get_top_50(country_id)
 
@@ -185,19 +188,21 @@ else:
 # ---------------------------------------------------------
 st.subheader(f"🎤 Artistes les plus populaires — {country_name}")
 
+
 @st.cache_data(ttl=3600)
 def get_top_artists(country_id):
     return run_query("""
-        SELECT da.artist_name,
-               COUNT(*) AS appearances
-        FROM fact_chart fc
-        INNER JOIN dim_track dt ON dt.track_id = fc.track_id
-        INNER JOIN dim_artist da ON da.artist_id = dt.artist_id
-        WHERE fc.country_id = %s
-        GROUP BY da.artist_id, da.artist_name
-        ORDER BY appearances DESC
-        LIMIT 15
-    """, params=(country_id,))
+                     SELECT da.artist_name,
+                            COUNT(*) AS appearances
+                     FROM fact_chart fc
+                              INNER JOIN dim_track dt ON dt.track_id = fc.track_id
+                              INNER JOIN dim_artist da ON da.artist_id = dt.artist_id
+                     WHERE fc.country_id = %s
+                     GROUP BY da.artist_id, da.artist_name
+                     ORDER BY appearances DESC
+                     LIMIT 15
+                     """, params=(country_id,))
+
 
 df_artists = get_top_artists(country_id)
 
@@ -213,20 +218,22 @@ else:
 # ---------------------------------------------------------
 st.subheader(f"🎶 Genres les plus populaires — {country_name}")
 
+
 @st.cache_data(ttl=3600)
 def get_top_genres(country_id):
     return run_query("""
-        SELECT dg.name AS genre,
-               COUNT(*) AS count_genre
-        FROM fact_chart fc
-        INNER JOIN dim_track dt ON dt.track_id = fc.track_id
-        INNER JOIN track_genre tg ON tg.track_id = dt.track_id
-        INNER JOIN dim_genre dg ON dg.genre_id = tg.genre_id
-        WHERE fc.country_id = %s
-        GROUP BY dg.genre_id, dg.name
-        ORDER BY count_genre DESC
-        LIMIT 15
-    """, params=(country_id,))
+                     SELECT dg.name  AS genre,
+                            COUNT(*) AS count_genre
+                     FROM fact_chart fc
+                              INNER JOIN dim_track dt ON dt.track_id = fc.track_id
+                              INNER JOIN track_genre tg ON tg.track_id = dt.track_id
+                              INNER JOIN dim_genre dg ON dg.genre_id = tg.genre_id
+                     WHERE fc.country_id = %s
+                     GROUP BY dg.genre_id, dg.name
+                     ORDER BY count_genre DESC
+                     LIMIT 15
+                     """, params=(country_id,))
+
 
 df_genres = get_top_genres(country_id)
 
@@ -241,16 +248,18 @@ else:
 # ---------------------------------------------------------
 st.subheader(f"📈 Évolution des streams — {country_name}")
 
+
 @st.cache_data(ttl=3600)
 def get_time_evolution(country_id):
     return run_query("""
-        SELECT fc.chart_date,
-               SUM(fc.streams) AS total_streams
-        FROM fact_chart fc
-        WHERE fc.country_id = %s
-        GROUP BY fc.chart_date
-        ORDER BY fc.chart_date
-    """, params=(country_id,))
+                     SELECT fc.chart_date,
+                            SUM(fc.streams) AS total_streams
+                     FROM fact_chart fc
+                     WHERE fc.country_id = %s
+                     GROUP BY fc.chart_date
+                     ORDER BY fc.chart_date
+                     """, params=(country_id,))
+
 
 df_time = get_time_evolution(country_id)
 
@@ -259,4 +268,3 @@ if not df_time.empty:
     st.plotly_chart(fig3, width='stretch')
 else:
     st.info("Pas assez de données temporelles pour ce pays.")
-

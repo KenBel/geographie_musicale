@@ -1,9 +1,10 @@
 import pandas as pd
-import plotly.graph_objects as go
 import plotly.express as px
+import plotly.graph_objects as go
 import streamlit as st
-from src.utils.db import run_query
+
 from my_component import globe_component
+from src.utils.db import run_query
 
 st.set_page_config(
     page_title="🌐 Globe 3D",
@@ -34,6 +35,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+
 @st.cache_resource
 def get_connection():
     try:
@@ -47,19 +49,18 @@ def get_connection():
 @st.cache_data(ttl=3600)
 def get_all_tracks():
     query = """
-    SELECT 
-        dt.track_id,
-        dt.title,
-        da.artist_name,
-        MIN(g.name) AS genre_name
-    FROM fact_chart fc
-    INNER JOIN dim_track dt ON dt.track_id = fc.track_id
-    INNER JOIN dim_artist da ON da.artist_id = dt.artist_id
-    LEFT JOIN track_genre tg ON tg.track_id = dt.track_id
-    LEFT JOIN dim_genre g ON g.genre_id = tg.genre_id
-    GROUP BY dt.track_id, dt.title, da.artist_id, da.artist_name
-    ORDER BY dt.title
-    """
+            SELECT dt.track_id,
+                   dt.title,
+                   da.artist_name,
+                   MIN(g.name) AS genre_name
+            FROM fact_chart fc
+                     INNER JOIN dim_track dt ON dt.track_id = fc.track_id
+                     INNER JOIN dim_artist da ON da.artist_id = dt.artist_id
+                     LEFT JOIN track_genre tg ON tg.track_id = dt.track_id
+                     LEFT JOIN dim_genre g ON g.genre_id = tg.genre_id
+            GROUP BY dt.track_id, dt.title, da.artist_id, da.artist_name
+            ORDER BY dt.title \
+            """
     try:
         return run_query(query)
     except:
@@ -69,21 +70,20 @@ def get_all_tracks():
 @st.cache_data(ttl=600)
 def get_track_propagation(track_id):
     query = """
-    SELECT 
-        dc.country_id,
-        dc.country_code,
-        dc.country_name,
-        SUM(fc.streams) as total_streams,
-        COUNT(DISTINCT fc.chart_date) as weeks_in_chart,
-        MIN(fc.chart_date) as first_appearance,
-        MAX(fc.chart_date) as last_appearance,
-        MIN(fc.chart_rank) as best_rank
-    FROM fact_chart fc
-    INNER JOIN dim_country dc ON dc.country_id = fc.country_id
-    WHERE fc.track_id = %s
-    GROUP BY dc.country_id, dc.country_code, dc.country_name
-    ORDER BY total_streams DESC
-    """
+            SELECT dc.country_id,
+                   dc.country_code,
+                   dc.country_name,
+                   SUM(fc.streams)               as total_streams,
+                   COUNT(DISTINCT fc.chart_date) as weeks_in_chart,
+                   MIN(fc.chart_date)            as first_appearance,
+                   MAX(fc.chart_date)            as last_appearance,
+                   MIN(fc.chart_rank)            as best_rank
+            FROM fact_chart fc
+                     INNER JOIN dim_country dc ON dc.country_id = fc.country_id
+            WHERE fc.track_id = %s
+            GROUP BY dc.country_id, dc.country_code, dc.country_name
+            ORDER BY total_streams DESC \
+            """
     try:
         return run_query(query, params=(track_id,))
     except:
@@ -94,18 +94,17 @@ def get_track_propagation(track_id):
 def get_track_timeline(track_id):
     """Récupère la timeline de propagation d'un titre"""
     query = """
-    SELECT 
-        fc.chart_date,
-        dc.country_name,
-        dc.country_code,
-        MIN(fc.chart_rank) as best_rank,
-        SUM(fc.streams) as daily_streams
-    FROM fact_chart fc
-    INNER JOIN dim_country dc ON dc.country_id = fc.country_id
-    WHERE fc.track_id = %s
-    GROUP BY fc.chart_date, dc.country_id, dc.country_name, dc.country_code
-    ORDER BY fc.chart_date
-    """
+            SELECT fc.chart_date,
+                   dc.country_name,
+                   dc.country_code,
+                   MIN(fc.chart_rank) as best_rank,
+                   SUM(fc.streams)    as daily_streams
+            FROM fact_chart fc
+                     INNER JOIN dim_country dc ON dc.country_id = fc.country_id
+            WHERE fc.track_id = %s
+            GROUP BY fc.chart_date, dc.country_id, dc.country_name, dc.country_code
+            ORDER BY fc.chart_date \
+            """
     try:
         return run_query(query, params=(track_id,))
     except:
@@ -116,20 +115,19 @@ def get_track_timeline(track_id):
 def get_track_info(track_id):
     """Récupère les infos du titre"""
     query = """
-    SELECT 
-        dt.title,
-        da.artist_name,
-        g.name AS genre_name,
-        COUNT(DISTINCT fc.country_id) as countries_count,
-        SUM(fc.streams) as total_streams
-    FROM dim_track dt
-    INNER JOIN dim_artist da ON da.artist_id = dt.artist_id
-    LEFT JOIN track_genre tg ON tg.track_id = dt.track_id
-    LEFT JOIN dim_genre g ON g.genre_id = tg.genre_id
-    LEFT JOIN fact_chart fc ON fc.track_id = dt.track_id
-    WHERE dt.track_id = %s
-    GROUP BY dt.track_id, dt.title, da.artist_id, da.artist_name, g.genre_id, g.name
-    """
+            SELECT dt.title,
+                   da.artist_name,
+                   g.name                        AS genre_name,
+                   COUNT(DISTINCT fc.country_id) as countries_count,
+                   SUM(fc.streams)               as total_streams
+            FROM dim_track dt
+                     INNER JOIN dim_artist da ON da.artist_id = dt.artist_id
+                     LEFT JOIN track_genre tg ON tg.track_id = dt.track_id
+                     LEFT JOIN dim_genre g ON g.genre_id = tg.genre_id
+                     LEFT JOIN fact_chart fc ON fc.track_id = dt.track_id
+            WHERE dt.track_id = %s
+            GROUP BY dt.track_id, dt.title, da.artist_id, da.artist_name, g.genre_id, g.name \
+            """
     try:
         result = run_query(query, params=(track_id,))
         return result.iloc[0] if not result.empty else None
@@ -172,7 +170,6 @@ track_info = get_track_info(selected_track_id)
 if track_info is not None:
     st.sidebar.markdown("---")
     st.sidebar.subheader("📊 Infos")
-
 
     st.sidebar.markdown(f"**{track_info['title']}**")
     st.sidebar.text(f"{track_info['artist_name']}")
@@ -451,8 +448,8 @@ if not df_globe.empty:
             target_coords = country_coords[country_code]
 
             # Calculer l'altitude de l'arc basée sur la distance
-            distance = ((origin_coords['lat'] - target_coords['lat'])**2 +
-                      (origin_coords['lon'] - target_coords['lon'])**2)**0.5
+            distance = ((origin_coords['lat'] - target_coords['lat']) ** 2 +
+                        (origin_coords['lon'] - target_coords['lon']) ** 2) ** 0.5
             arc_alt = min(0.3, distance / 200)
 
             # Choisir la couleur selon le niveau de streams du pays cible
@@ -578,7 +575,6 @@ with col_legend_right:
     """, unsafe_allow_html=True)
 
 st.markdown("---")
-
 
 # ==========================================
 # STATISTIQUES
@@ -747,4 +743,3 @@ fig_bar.update_traces(
 )
 
 st.plotly_chart(fig_bar, width='stretch')
-
