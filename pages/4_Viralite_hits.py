@@ -7,7 +7,7 @@ from src.utils.db import run_query
 # ---------------------------------------------------------
 # CONFIG PAGE
 # ---------------------------------------------------------
-st.set_page_config(page_title="Viralité & Hits", page_icon="📈", layout="wide")
+st.set_page_config(page_title="📈 Viralité & Hits", page_icon="📈", layout="wide")
 
 # ---------------------------------------------------------
 # SIDEBAR (IDENTIQUE À L'ACCUEIL / PAYS / ARTISTE / GENRES)
@@ -198,23 +198,3 @@ else:
         title=f"Carte des streams par pays — {track_name}",
     )
     st.plotly_chart(fig_map, width='stretch')
-
-# ---------------------------------------------------------
-# 6. Animation géographique
-# ---------------------------------------------------------
-st.subheader("🎞 Animation : diffusion au fil du temps")
-
-df_sorted = df.sort_values("chart_date")
-
-fig_anim = px.choropleth(
-    df_sorted,
-    locations="iso_alpha",
-    color="streams",
-    hover_name="country_name",
-    animation_frame="chart_date",
-    color_continuous_scale="Plasma",
-    title=f"Diffusion dans le temps — {track_name}",
-)
-
-st.plotly_chart(fig_anim, width='stretch')
-
