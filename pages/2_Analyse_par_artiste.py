@@ -69,7 +69,7 @@ st.markdown(
 
 with st.sidebar:
     st.markdown('<div class="vm-logo-wrap">', unsafe_allow_html=True)
-    st.image("assets/logo.png", use_container_width=True)
+    st.image("assets/logo.png", width='stretch')
     st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown(
@@ -139,7 +139,7 @@ def get_top_tracks(artist_id):
 df_tracks = get_top_tracks(artist_id)
 
 if not df_tracks.empty:
-    st.dataframe(df_tracks, use_container_width=True)
+    st.dataframe(df_tracks, width='stretch')
     fig_tracks = px.bar(
         df_tracks,
         x="title",
@@ -148,7 +148,7 @@ if not df_tracks.empty:
         text_auto=True
     )
     fig_tracks.update_layout(xaxis_tickangle=-45)
-    st.plotly_chart(fig_tracks, use_container_width=True)
+    st.plotly_chart(fig_tracks, width='stretch')
 else:
     st.info("Pas de titres trouvés pour cet artiste.")
 
@@ -182,7 +182,7 @@ if not df_countries.empty:
         title=f"Streams par pays pour {artist_name}",
         text_auto=True
     )
-    st.plotly_chart(fig_country, use_container_width=True)
+    st.plotly_chart(fig_country, width='stretch')
 else:
     st.info("Pas assez de données pour calculer les pays principaux.")
 
@@ -214,6 +214,7 @@ if not df_time.empty:
         y="total_streams",
         title=f"Évolution des streams pour {artist_name}"
     )
-    st.plotly_chart(fig_time, use_container_width=True)
+    st.plotly_chart(fig_time, width='stretch')
 else:
     st.info("Pas assez de données temporelles pour cet artiste.")
+

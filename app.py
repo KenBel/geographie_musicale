@@ -75,7 +75,7 @@ st.markdown(
 # ---------------------------------------------------------
 with st.sidebar:
     st.markdown('<div class="vm-logo-wrap">', unsafe_allow_html=True)
-    st.image("assets/logo.png", use_container_width=True)
+    st.image("assets/logo.png", width='stretch')
     st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown(
@@ -157,3 +157,4 @@ st.markdown("""
 - 🤖 Clustering (Machine Learning)  
 - 🔗 Réseaux d'artistes  
 """)
+
