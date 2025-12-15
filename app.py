@@ -38,7 +38,7 @@ st.markdown(
 
       /* Limit logo height to avoid sidebar scroll */
       .vm-logo-wrap img {
-        max-height: 110px;   /* 👈 ajuste ici (90–120) */
+        max-height: 110px;
         object-fit: contain;
       }
 
@@ -91,10 +91,6 @@ with st.sidebar:
 
     st.divider()
     st.caption("📌 Utilisez le menu pour naviguer")
-
-# ---------------------------------------------------------
-# ✅ CONTENU CENTRAL — INCHANGÉ
-# ---------------------------------------------------------
 
 # --- CSS Custom ---
 st.markdown("""
