@@ -4,7 +4,7 @@
 ### DATA ###
 # Ignore data files
 data/processed/apple_music_long.csv
-data/raw/apple_music_datal.csv
+data/raw/apple_music_data.csv
 data/geographie_musicale.sqlite
 
 ### JupyterNotebooks ###

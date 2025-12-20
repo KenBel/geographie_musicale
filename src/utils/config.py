@@ -9,7 +9,7 @@ load_dotenv()
 DB_PATH = os.getenv("DB_PATH", "data/geographie_musicale.sqlite")
 
 # --- ETL paths (defaults) ---
-RAW_APPLE_CSV_PATH = os.getenv("RAW_APPLE_CSV_PATH", "data/raw/apple_music_datal.csv")
+RAW_APPLE_CSV_PATH = os.getenv("RAW_APPLE_CSV_PATH", "data/raw/apple_music_data.csv")
 PROCESSED_DIR = os.getenv("PROCESSED_DIR", "data/processed")
 APPLE_LONG_CSV_PATH = os.getenv("APPLE_LONG_CSV_PATH", os.path.join(PROCESSED_DIR, "apple_music_long.csv"))
 UNIQUE_TRACKS_CSV_PATH = os.getenv(

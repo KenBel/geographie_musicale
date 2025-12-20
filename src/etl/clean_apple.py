@@ -177,7 +177,7 @@ def save_outputs(
 
 
 def run_cleaning_pipeline(
-        input_file: str = "data/raw/apple_music_datal.csv",
+        input_file: str = "data/raw/apple_music_data.csv",
         output_dir: str = "data/processed/pays_csv",
         unique_tracks_file: str = "data/processed/unique_tracks_to_enrich.csv",
         country_codes: Iterable[str] = DEFAULT_COUNTRY_CODES,

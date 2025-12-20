@@ -7,7 +7,7 @@ Paramètres (via variables d'environnement):
 - KWORB_END_DATE=YYYY-MM-DD
 
 Usage (exemple):
-- scrapy runspider scripts/scrapy_apple_music_spider.py -o data/raw/apple_music_datal.csv
+- scrapy runspider scripts/scrapy_apple_music_spider.py -o data/raw/apple_music_data.csv
 """
 
 from datetime import datetime, timedelta
