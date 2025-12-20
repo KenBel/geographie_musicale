@@ -422,4 +422,23 @@ psd
 thumb
 sketch
 
+### Project specific (geographie_musicale) ###
+# Generated datasets / cache
+data/processed/
+data/interim/
+data/raw/*.csv
+
+# Database file
+data/*.sqlite
+data/*.db
+*.sqlite
+*.db
+
+# Trained ML models
+models/*.joblib
+
+# Streamlit / misc cache
+.cache/
+
+
 # End of https://www.toptal.com/developers/gitignore/api/pycharm+all,python,jupyternotebooks,node,react
