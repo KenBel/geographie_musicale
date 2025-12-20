@@ -91,7 +91,88 @@
     background: linear-gradient(to top, #000000, transparent);
     pointer-events: none;
     z-index: 40;
-    inset-x: 0;
+}
+
+.globe-overlay {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.2rem;
+    right: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    z-index: 30;
+    pointer-events: none;
+}
+
+.globe-legend,
+.globe-controls {
+    pointer-events: auto;
+    background: rgba(2, 6, 23, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    backdrop-filter: blur(10px);
+    border-radius: 14px;
+    padding: 0.8rem 0.9rem;
+    color: #e5e7eb;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.legend-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.2px;
+}
+
+.legend-scale {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    color: #cbd5e1;
+}
+
+.legend-bar {
+    width: 160px;
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(100,110,130,0.5), rgba(56,189,248,0.95), rgba(255,191,36,1));
+    border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.globe-controls {
+    min-width: 250px;
+}
+
+.control-row {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 0.6rem;
+    align-items: center;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    margin-bottom: 0.45rem;
+}
+
+.control-row input[type="checkbox"] {
+    justify-self: end;
+}
+
+.control-row input[type="range"] {
+    width: 100%;
+}
+
+.debug-pill {
+    margin-top: 0.4rem;
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.35);
 }
 
 /* Responsive */
@@ -117,10 +198,26 @@
         font-size: 0.85rem;
         padding: 0.4rem 1.2rem;
     }
+
+    .globe-overlay {
+        top: 0.8rem;
+        left: 0.8rem;
+        right: 0.8rem;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .globe-controls {
+        min-width: unset;
+    }
+
+    .legend-bar {
+        width: 100%;
+        max-width: 240px;
+    }
 }
 
 /* Ensure dark background for consistency */
 body {
     background-color: #000000;
 }
-

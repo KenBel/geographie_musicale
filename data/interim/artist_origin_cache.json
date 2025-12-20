@@ -1,0 +1,5610 @@
+{
+  "Lady Gaga": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Lady Gaga",
+    "musicbrainz_id": "650e7db6-b795-4eb5-a702-5ea2fc46c848",
+    "source": "musicbrainz",
+    "validated_with_track": "Die With A Smile",
+    "validated_by_spotify": true
+  },
+  "Billie Eilish": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Billie Eilish",
+    "musicbrainz_id": "f4abc0b5-3f7a-4eff-8f78-ac078dbce533",
+    "source": "musicbrainz",
+    "validated_with_track": "BIRDS OF A FEATHER",
+    "validated_by_spotify": true
+  },
+  "The Weeknd": {
+    "found": true,
+    "origin_country_code": "CA",
+    "origin_country_name": "Canada",
+    "artist_name": "The Weeknd",
+    "musicbrainz_id": "c8b03190-306c-4120-bb0b-6f2ebfc06ea9",
+    "source": "musicbrainz",
+    "validated_with_track": "Timeless (feat Playboi Carti)",
+    "validated_by_spotify": true
+  },
+  "Sabrina Carpenter": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Sabrina Carpenter",
+    "musicbrainz_id": "1882fe91-cdd9-49c9-9956-8e06a3810bd4",
+    "source": "musicbrainz",
+    "validated_with_track": "Espresso",
+    "validated_by_spotify": true
+  },
+  "Gracie Abrams": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Gracie Abrams",
+    "musicbrainz_id": "f7441bc7-d7de-4813-a2fc-31a4033d396d",
+    "source": "musicbrainz",
+    "validated_with_track": "That’s So True",
+    "validated_by_spotify": true
+  },
+  "Kendrick Lamar": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Kendrick Lamar",
+    "musicbrainz_id": "381086ea-f511-4aba-bdf9-71c753dc5077",
+    "source": "musicbrainz",
+    "validated_with_track": "luther (with sza)",
+    "validated_by_spotify": true
+  },
+  "Teddy Swims": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Teddy Swims",
+    "musicbrainz_id": "35feae82-8b2c-4f8f-ae7a-af5662848947",
+    "source": "musicbrainz",
+    "validated_with_track": "Lose Control",
+    "validated_by_spotify": true
+  },
+  "Benson Boone": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Benson Boone",
+    "musicbrainz_id": "62b914a7-d775-4bb4-bb5e-d46e7df115b5",
+    "source": "musicbrainz",
+    "validated_with_track": "Beautiful Things",
+    "validated_by_spotify": true
+  },
+  "Chappell Roan": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Chappell Roan",
+    "musicbrainz_id": "56a55378-f155-48de-80a5-d80104221267",
+    "source": "musicbrainz",
+    "validated_with_track": "Pink Pony Club",
+    "validated_by_spotify": true
+  },
+  "Hozier": {
+    "found": true,
+    "origin_country_code": "IE",
+    "origin_country_name": "Ireland",
+    "artist_name": "Hozier",
+    "musicbrainz_id": "b4691384-50c3-4afd-9988-51d3ec5db65d",
+    "source": "musicbrainz",
+    "validated_with_track": "Too Sweet",
+    "validated_by_spotify": true
+  },
+  "Shaboozey": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Shaboozey",
+    "musicbrainz_id": "0b427dad-1ee5-48f1-aa4b-026680a3338e",
+    "source": "musicbrainz",
+    "validated_with_track": "A Bar Song (Tipsy)",
+    "validated_by_spotify": true
+  },
+  "Adam Port": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Adam Port",
+    "musicbrainz_id": "870549f3-6266-496f-a019-5762aadb713c",
+    "source": "musicbrainz",
+    "validated_with_track": "Move",
+    "validated_by_spotify": true
+  },
+  "Lola Young": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Lola Young",
+    "musicbrainz_id": "43b896c5-5652-4b04-bde1-2e4224bc99b3",
+    "source": "musicbrainz",
+    "validated_with_track": "Messy",
+    "validated_by_spotify": true
+  },
+  "SZA": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "SZA",
+    "musicbrainz_id": "272989c8-5535-492d-a25c-9f58803e027f",
+    "source": "musicbrainz",
+    "validated_with_track": "30 For 30 (with Kendrick Lamar)",
+    "validated_by_spotify": true
+  },
+  "Tyla": {
+    "found": true,
+    "origin_country_code": "NG",
+    "origin_country_name": "Nigeria",
+    "artist_name": "Tyla",
+    "genres": [
+      "afrobeats"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "afrobeats",
+    "validated_with_track": "PUSH 2 START"
+  },
+  "HUGEL": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "HUGEL",
+    "genres": [
+      "latin house",
+      "afro house",
+      "techengue"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "latin house",
+    "validated_with_track": "I Adore You (feat. Daecolm)"
+  },
+  "Myles Smith": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Myles Smith",
+    "musicbrainz_id": "73d2a9d4-de5d-4bcd-9acb-ddf67dfd71ac",
+    "source": "musicbrainz",
+    "validated_with_track": "Stargazing",
+    "validated_by_spotify": true
+  },
+  "Coldplay": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Coldplay",
+    "musicbrainz_id": "cc197bad-dc9c-440d-a5b5-d52ba2e14234",
+    "source": "musicbrainz",
+    "validated_with_track": "Viva La Vida",
+    "validated_by_spotify": true
+  },
+  "Ariana Grande": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Ariana Grande",
+    "musicbrainz_id": "f4fdbb4c-e4b7-47a0-b83b-d91bbfcfa387",
+    "source": "musicbrainz",
+    "validated_with_track": "twilight zone",
+    "validated_by_spotify": true
+  },
+  "Travis Scott": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Travis Scott",
+    "musicbrainz_id": "e4a51f17-a57b-47b1-b37b-f552d0f8e9e6",
+    "source": "musicbrainz",
+    "validated_with_track": "DUMBO",
+    "validated_by_spotify": true
+  },
+  "Mariah Carey": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Mariah Carey",
+    "musicbrainz_id": "494e8d09-f85b-4543-892f-a5096aed1cd4",
+    "source": "musicbrainz",
+    "validated_with_track": "All I Want for Christmas Is You",
+    "validated_by_spotify": true
+  },
+  "Post Malone": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Post Malone",
+    "musicbrainz_id": "b1e26560-60e5-4236-bbdb-9aa5a8d5ee19",
+    "source": "musicbrainz",
+    "validated_with_track": "I Had Some Help (Feat. Morgan Wallen)",
+    "validated_by_spotify": true
+  },
+  "Djo": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Djo",
+    "musicbrainz_id": "dc84c3f5-a44c-4a46-bf41-fd1640e3c99d",
+    "source": "musicbrainz",
+    "validated_with_track": "End of Beginning",
+    "validated_by_spotify": true
+  },
+  "Gigi Perez": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Gigi Perez",
+    "musicbrainz_id": "8ab64ebd-200e-47af-a3fc-92540e186214",
+    "source": "musicbrainz",
+    "validated_with_track": "Sailor Song",
+    "validated_by_spotify": true
+  },
+  "FloyyMenor": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "FloyyMenor",
+    "genres": [
+      "reggaeton chileno"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton chileno",
+    "validated_with_track": "Gata Only"
+  },
+  "Karan Aujla": {
+    "found": true,
+    "origin_country_code": "IN",
+    "origin_country_name": "India",
+    "artist_name": "Karan Aujla",
+    "genres": [
+      "punjabi pop",
+      "punjabi hip hop",
+      "bhangra",
+      "desi hip hop",
+      "desi"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "punjabi pop",
+    "validated_with_track": "For A Reason"
+  },
+  "Tate McRae": {
+    "found": true,
+    "origin_country_code": "CA",
+    "origin_country_name": "Canada",
+    "artist_name": "Tate McRae",
+    "musicbrainz_id": "f9133869-f87c-459c-9aa7-2f176cda7e06",
+    "source": "musicbrainz",
+    "validated_with_track": "Just Keep Watching (From F1® The Movie)",
+    "validated_by_spotify": true
+  },
+  "Ed Sheeran": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Ed Sheeran",
+    "musicbrainz_id": "b8a7c51f-362c-4dcb-a259-bc6e0095f0a6",
+    "source": "musicbrainz",
+    "validated_with_track": "Azizam",
+    "validated_by_spotify": true
+  },
+  "Wham!": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Wham!",
+    "musicbrainz_id": "d570bb31-b9ca-45a4-a2d9-11b186d9c159",
+    "source": "musicbrainz",
+    "validated_with_track": "Last Christmas",
+    "validated_by_spotify": true
+  },
+  "Future": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Future",
+    "musicbrainz_id": "48262e82-db9f-4a92-b650-dfef979b73ec",
+    "source": "musicbrainz",
+    "validated_with_track": "Like That",
+    "validated_by_spotify": true
+  },
+  "Naughty Boy": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Naughty Boy",
+    "musicbrainz_id": "1e4460c9-4d4a-4eb7-b2a6-3718e6e1020b",
+    "source": "musicbrainz",
+    "validated_with_track": "La La La",
+    "validated_by_spotify": true
+  },
+  "Tyler, The Creator": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Tyler, The Creator",
+    "musicbrainz_id": "f6beac20-5dfe-4d1f-ae02-0b0a740aafd6",
+    "source": "musicbrainz",
+    "validated_with_track": "Sugar On My Tongue",
+    "validated_by_spotify": true
+  },
+  "Taylor Swift": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Taylor Swift",
+    "musicbrainz_id": "20244d07-534f-4eff-b4d4-930878889970",
+    "source": "musicbrainz",
+    "validated_with_track": "Opalite",
+    "validated_by_spotify": true
+  },
+  "Artemas": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Artemas",
+    "musicbrainz_id": "0211be88-dc0f-4002-a1de-4001bb359d51",
+    "source": "musicbrainz",
+    "validated_with_track": "i like the way you kiss me",
+    "validated_by_spotify": true
+  },
+  "Charli xcx": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Charli xcx",
+    "musicbrainz_id": "260b6184-8828-48eb-945c-bc4cb6fc34ca",
+    "source": "musicbrainz",
+    "validated_with_track": "party 4 u",
+    "validated_by_spotify": true
+  },
+  "Mark Ambor": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Mark Ambor",
+    "musicbrainz_id": "483e1216-3eb3-4996-a45d-55f6169689a0",
+    "source": "musicbrainz",
+    "validated_with_track": "Belong Together",
+    "validated_by_spotify": true
+  },
+  "OneRepublic": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "OneRepublic",
+    "musicbrainz_id": "c33c2065-b1c3-4406-b066-d33a9e2ea71a",
+    "source": "musicbrainz",
+    "validated_with_track": "Counting Stars",
+    "validated_by_spotify": true
+  },
+  "Bobby Helms": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Bobby Helms",
+    "musicbrainz_id": "502b3244-0f7d-470c-99e9-b17fe6bcaabf",
+    "source": "musicbrainz",
+    "validated_with_track": "Jingle Bell Rock",
+    "validated_by_spotify": true
+  },
+  "Miley Cyrus": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Miley Cyrus",
+    "musicbrainz_id": "7e9bd05a-117f-4cce-87bc-e011527a8b18",
+    "source": "musicbrainz",
+    "validated_with_track": "End of the World",
+    "validated_by_spotify": true
+  },
+  "KAROL G": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "KAROL G",
+    "genres": [
+      "reggaeton",
+      "latin",
+      "urbano latino"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton",
+    "validated_with_track": "Si Antes Te Hubiera Conocido"
+  },
+  "V": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "V",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "Winter Ahead (with PARK HYO SHIN)"
+  },
+  "Jimin": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "Jimin",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "Who"
+  },
+  "Rauw Alejandro": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "Rauw Alejandro",
+    "genres": [
+      "reggaeton",
+      "urbano latino",
+      "trap latino",
+      "latin"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton",
+    "validated_with_track": "Qué Pasaría..."
+  },
+  "Omar Courtz": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "Omar Courtz",
+    "musicbrainz_id": "61ee1029-4f35-43ce-83dd-2eb8d4eef85e",
+    "source": "musicbrainz",
+    "validated_with_track": "Q U E V A S H A C E R H O Y ?",
+    "validated_by_spotify": true
+  },
+  "Feid": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "Feid",
+    "genres": [
+      "reggaeton",
+      "urbano latino"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton",
+    "validated_with_track": "LUNA"
+  },
+  "Bad Bunny": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "Bad Bunny",
+    "genres": [
+      "reggaeton",
+      "trap latino",
+      "urbano latino",
+      "latin"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton",
+    "validated_with_track": "DtMF"
+  },
+  "Dua Lipa": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Dua Lipa",
+    "musicbrainz_id": "6f1a58bf-9b1b-49cf-a44a-6cefad7ae04f",
+    "source": "musicbrainz",
+    "validated_with_track": "New Rules",
+    "validated_by_spotify": true
+  },
+  "Elton John": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Elton John",
+    "musicbrainz_id": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+    "source": "musicbrainz",
+    "validated_with_track": "I'm Still Standing",
+    "validated_by_spotify": true
+  },
+  "Linkin Park": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Linkin Park",
+    "musicbrainz_id": "f59c5520-5f46-4d2c-b2c4-822eabf53419",
+    "source": "musicbrainz",
+    "validated_with_track": "The Emptiness Machine",
+    "validated_by_spotify": true
+  },
+  "Beyoncé": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Beyoncé",
+    "musicbrainz_id": "859d0860-d480-4efd-970c-c05d5f1776b8",
+    "source": "musicbrainz",
+    "validated_with_track": "TEXAS HOLD 'EM",
+    "validated_by_spotify": true
+  },
+  "Dasha": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Dasha",
+    "musicbrainz_id": "a500b896-7109-4d69-bc0f-cf6a04bfc78a",
+    "source": "musicbrainz",
+    "validated_with_track": "Austin (Boots Stop Workin')",
+    "validated_by_spotify": true
+  },
+  "Shirin David": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Shirin David",
+    "genres": [
+      "german hip hop",
+      "german pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "bauch beine po"
+  },
+  "AYLIVA": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "AYLIVA",
+    "genres": [
+      "german pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german pop",
+    "validated_with_track": "Wunder"
+  },
+  "Sophie Ellis-Bextor": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "SOPHIE",
+    "musicbrainz_id": "774b02d7-5056-4b0f-9d69-a82b6ae27cde",
+    "source": "musicbrainz",
+    "validated_with_track": "Murder On The Dancefloor",
+    "validated_by_spotify": true
+  },
+  "Black Eyed Peas": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Black Eyed Peas",
+    "musicbrainz_id": "d5be5333-4171-427e-8e12-732087c6b78e",
+    "source": "musicbrainz",
+    "validated_with_track": "Rock That Body",
+    "validated_by_spotify": true
+  },
+  "Journey": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Journey",
+    "musicbrainz_id": "abd506e1-6f2b-4d6f-b937-92c267f6f88b",
+    "source": "musicbrainz",
+    "validated_with_track": "Don't Stop Believin' (2022 Remaster)",
+    "validated_by_spotify": true
+  },
+  "ABBA": {
+    "found": true,
+    "origin_country_code": "SE",
+    "origin_country_name": "Sweden",
+    "artist_name": "ABBA",
+    "musicbrainz_id": "d87e52c5-bb8d-4da8-b941-9f4928627dc8",
+    "source": "musicbrainz",
+    "validated_with_track": "Happy New Year",
+    "validated_by_spotify": true
+  },
+  "Rihanna": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Rihanna",
+    "musicbrainz_id": "73e5e69d-3554-40d8-8516-00cb38737a1c",
+    "source": "musicbrainz",
+    "validated_with_track": "Breakin' Dishes",
+    "validated_by_spotify": true
+  },
+  "The Killers": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "The Killers",
+    "musicbrainz_id": "95e1ead9-4d31-4808-a7ac-32c3614c116b",
+    "source": "musicbrainz",
+    "validated_with_track": "Mr. Brightside",
+    "validated_by_spotify": true
+  },
+  "CYRIL": {
+    "found": true,
+    "origin_country_code": "AU",
+    "origin_country_name": "Australia",
+    "artist_name": "CYRIL",
+    "musicbrainz_id": "16e3cf10-13c4-4873-af5c-5a91474c0f6c",
+    "source": "musicbrainz",
+    "validated_with_track": "Stumblin' In",
+    "validated_by_spotify": true
+  },
+  "David Guetta": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "David Guetta",
+    "musicbrainz_id": "302bd7b9-d012-4360-897a-93b00c855680",
+    "source": "musicbrainz",
+    "validated_with_track": "Beautiful People",
+    "validated_by_spotify": true
+  },
+  "Macklemore": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Macklemore",
+    "musicbrainz_id": "b6d7ec94-830c-44dd-b699-ce66556b7e55",
+    "source": "musicbrainz",
+    "validated_with_track": "Can't Hold Us (feat. Ray Dalton)",
+    "validated_by_spotify": true
+  },
+  "Avicii": {
+    "found": true,
+    "origin_country_code": "SE",
+    "origin_country_name": "Sweden",
+    "artist_name": "Avicii",
+    "musicbrainz_id": "c85cfd6b-b1e9-4a50-bd55-eb725f04f7d5",
+    "source": "musicbrainz",
+    "validated_with_track": "Wake Me Up",
+    "validated_by_spotify": true
+  },
+  "Harry Styles": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Harry Styles",
+    "musicbrainz_id": "7eb1ce54-a355-41f9-8d68-e018b096d427",
+    "source": "musicbrainz",
+    "validated_with_track": "Watermelon Sugar",
+    "validated_by_spotify": true
+  },
+  "Eminem": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Eminem",
+    "musicbrainz_id": "b95ce3ff-3d05-4e87-9e01-c97b66af13d4",
+    "source": "musicbrainz",
+    "validated_with_track": "Without Me",
+    "validated_by_spotify": true
+  },
+  "Nelly Furtado": {
+    "found": true,
+    "origin_country_code": "CA",
+    "origin_country_name": "Canada",
+    "artist_name": "Nelly Furtado",
+    "musicbrainz_id": "13655113-cd16-4b43-9dca-cadbbf26ee05",
+    "source": "musicbrainz",
+    "validated_with_track": "Promiscuous",
+    "validated_by_spotify": true
+  },
+  "Michael Jackson": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Michael Jackson",
+    "musicbrainz_id": "f27ec8db-af05-4f36-916e-3d57f91ecf5e",
+    "source": "musicbrainz",
+    "validated_with_track": "Thriller",
+    "validated_by_spotify": true
+  },
+  "Tom Odell": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Tom Odell",
+    "musicbrainz_id": "fee6a7fb-80d9-4290-a171-e48f1f20e381",
+    "source": "musicbrainz",
+    "validated_with_track": "Another Love",
+    "validated_by_spotify": true
+  },
+  "Oasis": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Oasis",
+    "musicbrainz_id": "39ab1aed-75e0-4140-bd47-540276886b60",
+    "source": "musicbrainz",
+    "validated_with_track": "Wonderwall - Remastered",
+    "validated_by_spotify": true
+  },
+  "Whitney Houston": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Whitney Houston",
+    "musicbrainz_id": "0307edfc-437c-4b48-8700-80680e66a228",
+    "source": "musicbrainz",
+    "validated_with_track": "I Wanna Dance with Somebody (Who Loves Me)",
+    "validated_by_spotify": true
+  },
+  "Adele": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Adele",
+    "musicbrainz_id": "cc2c9c3c-b7bc-4b8b-84d8-4fbd8779e493",
+    "source": "musicbrainz",
+    "validated_with_track": "Someone Like You",
+    "validated_by_spotify": true
+  },
+  "Fleetwood Mac": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Fleetwood Mac",
+    "musicbrainz_id": "bd13909f-1c29-4c27-a874-d4aaf27c5b1a",
+    "source": "musicbrainz",
+    "validated_with_track": "Dreams - 2004 Remaster",
+    "validated_by_spotify": true
+  },
+  "Luke Combs": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Luke Combs",
+    "musicbrainz_id": "c20ee61f-071f-4e65-9c81-45ee931a54ce",
+    "source": "musicbrainz",
+    "validated_with_track": "Fast Car",
+    "validated_by_spotify": true
+  },
+  "Marshmello": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Marshmello",
+    "musicbrainz_id": "301b45a4-b8b9-410e-8344-4b4eaf96691a",
+    "source": "musicbrainz",
+    "validated_with_track": "Miles On It",
+    "validated_by_spotify": true
+  },
+  "Noah Kahan": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Noah Kahan",
+    "musicbrainz_id": "a2a3f910-b188-43e7-81d0-f1ac2a2f3e12",
+    "source": "musicbrainz",
+    "validated_with_track": "Stick Season",
+    "validated_by_spotify": true
+  },
+  "Vance Joy": {
+    "found": true,
+    "origin_country_code": "AU",
+    "origin_country_name": "Australia",
+    "artist_name": "Vance Joy",
+    "musicbrainz_id": "df36f6db-5987-46ed-9d02-0cf36ed4e060",
+    "source": "musicbrainz",
+    "validated_with_track": "Riptide",
+    "validated_by_spotify": true
+  },
+  "Sam Barber": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Sam Barber",
+    "musicbrainz_id": "be7c80ee-1b03-4088-b20b-5915c7c5ad45",
+    "source": "musicbrainz",
+    "validated_with_track": "Indigo (feat. Avery Anna)",
+    "validated_by_spotify": true
+  },
+  "Morgan Wallen": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Morgan Wallen",
+    "musicbrainz_id": "2077273e-eaa1-4f49-903c-f286ededecb9",
+    "source": "musicbrainz",
+    "validated_with_track": "I'm The Problem",
+    "validated_by_spotify": true
+  },
+  "Chrystal": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Chrystal",
+    "musicbrainz_id": "5344839a-3c03-4370-ad14-c50ed2c339de",
+    "source": "musicbrainz",
+    "validated_with_track": "The Days - NOTION Remix",
+    "validated_by_spotify": true
+  },
+  "The Goo Goo Dolls": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Goo Goo Dolls",
+    "musicbrainz_id": "e2c00c56-8365-4160-9f40-a64682917633",
+    "source": "musicbrainz",
+    "validated_with_track": "Iris",
+    "validated_by_spotify": true
+  },
+  "Cynthia Erivo": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Cynthia Erivo",
+    "musicbrainz_id": "752bebd2-b44c-41bb-8a21-bdf3cd1b5518",
+    "source": "musicbrainz",
+    "validated_with_track": "Defying Gravity",
+    "validated_by_spotify": true
+  },
+  "Zach Bryan": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Zach Bryan",
+    "musicbrainz_id": "51e90731-08c0-4f60-89b6-5b78e5844de8",
+    "source": "musicbrainz",
+    "validated_with_track": "Pink Skies",
+    "validated_by_spotify": true
+  },
+  "Chris Stapleton": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Chris Stapleton",
+    "musicbrainz_id": "71d58182-aa37-4c04-b21a-efe46ea0f221",
+    "source": "musicbrainz",
+    "validated_with_track": "Tennessee Whiskey",
+    "validated_by_spotify": true
+  },
+  "ROSÉ": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "ROSÉ",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "APT."
+  },
+  "Gazo": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Gazo",
+    "genres": [
+      "french rap",
+      "french r&b",
+      "pop urbaine",
+      "drill"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "NANANI NANANA"
+  },
+  "SDM": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "SDM",
+    "genres": [
+      "french rap",
+      "french r&b",
+      "pop urbaine"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "CARTIER SANTOS"
+  },
+  "GIMS": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "GIMS",
+    "genres": [
+      "french rap",
+      "french r&b",
+      "french pop",
+      "pop urbaine"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "CIEL"
+  },
+  "Damso": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Damso",
+    "genres": [
+      "french rap",
+      "pop urbaine",
+      "french r&b"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Impardonnable"
+  },
+  "Joé Dwèt Filé": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Joé Dwèt Filé",
+    "genres": [
+      "kompa",
+      "zouk",
+      "french r&b",
+      "pop urbaine",
+      "kizomba",
+      "shatta"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "zouk",
+    "validated_with_track": "4 Kampé"
+  },
+  "Bouss": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Bouss",
+    "genres": [
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Biff pas d'love"
+  },
+  "Theodora": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Theodora",
+    "genres": [
+      "shatta",
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "KONGOLESE SOUS BBL"
+  },
+  "Stromae": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Stromae",
+    "genres": [
+      "french pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french pop",
+    "validated_with_track": "Ma Meilleure Ennemie (from the series Arcane League of Legends)"
+  },
+  "Ninho": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Ninho",
+    "genres": [
+      "french rap",
+      "pop urbaine"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "5 bleus"
+  },
+  "GloRilla": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "GloRilla",
+    "musicbrainz_id": "2a7ef045-ca10-4cb5-8fe9-1f5d38e84bc2",
+    "source": "musicbrainz",
+    "validated_with_track": "Typa",
+    "validated_by_spotify": true
+  },
+  "Sonny Fodera": {
+    "found": true,
+    "origin_country_code": "AU",
+    "origin_country_name": "Australia",
+    "artist_name": "Sonny Fodera",
+    "musicbrainz_id": "bd804804-588f-423f-9f62-66ba93b4a5a4",
+    "source": "musicbrainz",
+    "validated_with_track": "Somedays",
+    "validated_by_spotify": true
+  },
+  "Alleh": {
+    "found": true,
+    "origin_country_code": "VE",
+    "origin_country_name": "Venezuela, Bolivarian Republic of",
+    "artist_name": "Alleh",
+    "musicbrainz_id": "78918676-acd8-43b2-8ed9-1881ac8e6cf3",
+    "source": "musicbrainz",
+    "validated_with_track": "capaz (merengueton)",
+    "validated_by_spotify": true
+  },
+  "Beéle": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Beéle",
+    "genres": [
+      "latin afrobeats",
+      "reggaeton",
+      "pop urbano"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "latin afrobeats",
+    "validated_with_track": "no tiene sentido"
+  },
+  "Oscar Maydon": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Oscar Maydon",
+    "genres": [
+      "corrido",
+      "corridos tumbados",
+      "corridos bélicos",
+      "electro corridos",
+      "dembow belico",
+      "sad sierreño",
+      "sierreño"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "corridos tumbados",
+    "validated_with_track": "Tu Boda"
+  },
+  "aespa": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "aespa",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "Whiplash"
+  },
+  "BABYMONSTER": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "BABYMONSTER",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "DRIP"
+  },
+  "LISA": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "LISA",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "Born Again (feat. Doja Cat & RAYE)"
+  },
+  "TIGO": {
+    "found": false
+  },
+  "Misha Miller": {
+    "found": true,
+    "origin_country_code": "MD",
+    "origin_country_name": "Moldova, Republic of",
+    "artist_name": "Misha Miller",
+    "musicbrainz_id": "3df03b99-a41a-42dc-acdd-48df0aa731bf",
+    "source": "musicbrainz",
+    "validated_with_track": "Bam Bam",
+    "validated_by_spotify": true
+  },
+  "Diskoteka Avariya": {
+    "found": false
+  },
+  "Geegun": {
+    "found": false
+  },
+  "Jakone": {
+    "found": false
+  },
+  "Verka Serduchka": {
+    "found": true,
+    "origin_country_code": "BG",
+    "origin_country_name": "Bulgaria",
+    "artist_name": "Verka Tsoneva Dimitrova",
+    "musicbrainz_id": "81edce4b-0ee2-42af-943c-2294ba1c4d34",
+    "source": "musicbrainz",
+    "validated_by_spotify": true
+  },
+  "G-DRAGON": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "G-DRAGON",
+    "genres": [
+      "k-pop",
+      "k-rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "HOME SWEET HOME (feat. TAEYANG & DAESUNG)"
+  },
+  "JENNIE": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "JENNIE",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "like JENNIE"
+  },
+  "YOASOBI": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "YOASOBI",
+    "genres": [
+      "j-pop",
+      "anime"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "Idol"
+  },
+  "ILLIT": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "ILLIT",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "Magnetic"
+  },
+  "NewJeans": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "NewJeans",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "How Sweet"
+  },
+  "yung kai": {
+    "found": true,
+    "origin_country_code": "CA",
+    "origin_country_name": "Canada",
+    "artist_name": "yung kai",
+    "musicbrainz_id": "ad8c8f40-74cd-4834-8935-a2c7eb5ed119",
+    "source": "musicbrainz",
+    "validated_with_track": "blue",
+    "validated_by_spotify": true
+  },
+  "KISS OF LIFE": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "KISS OF LIFE",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "Lips Hips Kiss"
+  },
+  "Mrs. GREEN APPLE": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "Mrs. GREEN APPLE",
+    "genres": [
+      "j-pop",
+      "j-rock",
+      "anime"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "ライラック"
+  },
+  "Creepy Nuts": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "Creepy Nuts",
+    "genres": [
+      "anime",
+      "j-pop",
+      "j-rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "オトノケ - Otonoke"
+  },
+  "Omoinotake": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "Omoinotake",
+    "genres": [
+      "j-pop",
+      "city pop",
+      "anime",
+      "japanese indie"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "幾億光年"
+  },
+  "Vaundy": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "Vaundy",
+    "genres": [
+      "j-pop",
+      "japanese indie",
+      "j-rock",
+      "anime"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "怪獣の花唄 - replica -"
+  },
+  "Kocchi no Kento": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "Kocchi no Kento",
+    "genres": [
+      "j-pop",
+      "anime"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "Hai Yorokonde"
+  },
+  "CUTIE STREET": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "CUTIE STREET",
+    "genres": [
+      "j-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop"
+  },
+  "tuki.": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "tuki.",
+    "genres": [
+      "j-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "晩餐歌 - Bansanka"
+  },
+  "Tito Double P": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Tito Double P",
+    "genres": [
+      "corrido",
+      "corridos tumbados",
+      "corridos bélicos",
+      "electro corridos",
+      "dembow belico",
+      "música mexicana"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "corridos tumbados",
+    "validated_with_track": "NADIE"
+  },
+  "Neton Vega": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Neton Vega",
+    "genres": [
+      "corrido",
+      "corridos tumbados",
+      "corridos bélicos",
+      "electro corridos",
+      "dembow belico"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "corridos tumbados",
+    "validated_with_track": "Loco"
+  },
+  "Nina Chuba": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Nina Chuba",
+    "genres": [
+      "german indie",
+      "german pop",
+      "german indie pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german indie",
+    "validated_with_track": "Wenn das Liebe ist"
+  },
+  "Sosa La M": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Sosa La M",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "Back outside"
+  },
+  "Lewis Capaldi": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Lewis Capaldi",
+    "musicbrainz_id": "526aab94-697f-44a9-b630-41d1c0505953",
+    "source": "musicbrainz",
+    "validated_with_track": "Someone You Loved",
+    "validated_by_spotify": true
+  },
+  "TWICE": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "TWICE",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "TAKEDOWN (JEONGYEON, JIHYO, CHAEYOUNG)"
+  },
+  "Peso Pluma": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Peso Pluma",
+    "genres": [
+      "corrido",
+      "corridos tumbados",
+      "corridos bélicos",
+      "música mexicana",
+      "sad sierreño",
+      "banda"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "corridos tumbados",
+    "validated_with_track": "HOLLYWOOD"
+  },
+  "Lil Baby": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Lil Baby",
+    "musicbrainz_id": "d42a5768-ada1-4fb6-85fd-f61aba6264e0",
+    "source": "musicbrainz",
+    "validated_with_track": "Freestyle",
+    "validated_by_spotify": true
+  },
+  "Loredana": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Loredana",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "SURPRISE"
+  },
+  "Jazeek": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Jazeek",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "AKON"
+  },
+  "MiyaGi & Endspiel": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Duke Ellington and His Orchestra",
+    "musicbrainz_id": "c01557ad-d41e-4316-a285-605769e2ab3b",
+    "source": "musicbrainz",
+    "validated_with_track": "I Got Love",
+    "validated_by_spotify": true
+  },
+  "Fujii Kaze": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "Fujii Kaze",
+    "genres": [
+      "j-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "Prema"
+  },
+  "Fuerza Regida": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Fuerza Regida",
+    "genres": [
+      "corrido",
+      "corridos tumbados",
+      "corridos bélicos",
+      "música mexicana",
+      "sierreño",
+      "banda",
+      "sad sierreño",
+      "electro corridos"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "corridos tumbados",
+    "validated_with_track": "Marlboro Rojo"
+  },
+  "MONA": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Mona",
+    "musicbrainz_id": "d234c4ba-f317-4d83-ae06-684c61ff37bc",
+    "source": "musicbrainz",
+    "validated_with_track": "Иордан",
+    "validated_by_spotify": true
+  },
+  "Jung Kook": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "Jung Kook",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "Seven (feat. Latto) (Explicit Ver.)"
+  },
+  "Ball Brothers": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "The Ballistic Brothers",
+    "musicbrainz_id": "83e5d4c7-0e5e-4084-8ca0-f8f93d7469ce",
+    "source": "musicbrainz",
+    "validated_by_spotify": true
+  },
+  "BOYNEXTDOOR": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "BOYNEXTDOOR",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "IF I SAY, I LOVE YOU"
+  },
+  "BIGBANG": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "BIGBANG",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "BANG BANG BANG"
+  },
+  "reezy": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "reezy",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "SABÍA QUE NO"
+  },
+  "Rim'K": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Rim'K",
+    "genres": [
+      "french rap",
+      "pop urbaine"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Run"
+  },
+  "PAWSA": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "PAWSA",
+    "musicbrainz_id": "202ed573-bcb9-4686-bc98-6fc96b1f6ae9",
+    "source": "musicbrainz",
+    "validated_with_track": "Dirty Cash (Money Talks)",
+    "validated_by_spotify": true
+  },
+  "Guè": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Guè",
+    "genres": [
+      "italian trap",
+      "concerto"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "italian trap",
+    "validated_with_track": "Oh Mamma Mia (feat. Rose Villain)"
+  },
+  "SLAVA SKRIPKA": {
+    "found": true,
+    "origin_country_code": "RU",
+    "origin_country_name": "Russian Federation",
+    "artist_name": "SLAVA SKRIPKA",
+    "musicbrainz_id": "48a003a2-3f69-41d5-9699-1640f22500ce",
+    "source": "musicbrainz",
+    "validated_with_track": "Бобр",
+    "validated_by_spotify": true
+  },
+  "Женя Трофимов": {
+    "found": false
+  },
+  "тима ищет свет": {
+    "found": true,
+    "origin_country_code": "RU",
+    "origin_country_name": "Russian Federation",
+    "artist_name": "тима ищет свет",
+    "musicbrainz_id": "c1512265-1316-47e3-862f-d5dfa015f781",
+    "source": "musicbrainz",
+    "validated_with_track": "волна",
+    "validated_by_spotify": true
+  },
+  "IVE": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "IVE",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "REBEL HEART"
+  },
+  "Doechii": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Doechii",
+    "musicbrainz_id": "9f75277c-b283-4846-ac8c-f932255cd0ac",
+    "source": "musicbrainz",
+    "validated_with_track": "Anxiety",
+    "validated_by_spotify": true
+  },
+  "Central Cee": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Central Cee",
+    "genres": [
+      "uk drill",
+      "drill",
+      "uk grime",
+      "grime"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "uk drill",
+    "validated_with_track": "GBP (feat. 21 Savage)"
+  },
+  "Apache 207": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Apache 207",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "Morgen"
+  },
+  "Shubh": {
+    "found": true,
+    "origin_country_code": "IN",
+    "origin_country_name": "India",
+    "artist_name": "Shubh",
+    "genres": [
+      "punjabi hip hop",
+      "punjabi pop",
+      "desi hip hop",
+      "hindi hip hop",
+      "desi"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "punjabi hip hop",
+    "validated_with_track": "Supreme"
+  },
+  "Kenshi Yonezu": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "Kenshi Yonezu",
+    "genres": [
+      "j-pop",
+      "anime",
+      "j-rock"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "IRIS OUT"
+  },
+  "Sexyy Red": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Sexyy Red",
+    "musicbrainz_id": "0953d634-b964-4f2a-b862-8de475aeaf47",
+    "source": "musicbrainz",
+    "validated_with_track": "Fat Juicy & Wet",
+    "validated_by_spotify": true
+  },
+  "Oimara": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Oimara",
+    "musicbrainz_id": "1f369b7b-a2e0-4c73-b9b3-295b3ade605c",
+    "source": "musicbrainz",
+    "validated_with_track": "Wackelkontakt",
+    "validated_by_spotify": true
+  },
+  "LACAZETTE": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "LACAZETTE",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "MNG"
+  },
+  "Sidhu Moose Wala": {
+    "found": true,
+    "origin_country_code": "IN",
+    "origin_country_name": "India",
+    "artist_name": "Sidhu Moose Wala",
+    "genres": [
+      "punjabi hip hop",
+      "punjabi pop",
+      "bhangra",
+      "desi hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "punjabi hip hop",
+    "validated_with_track": "0008"
+  },
+  "DA Uzi": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "DA Uzi",
+    "genres": [
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "OTF"
+  },
+  "Lil Wayne": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Lil Wayne",
+    "musicbrainz_id": "ac9a487a-d9d2-4f27-bb23-0f4686488345",
+    "source": "musicbrainz",
+    "validated_with_track": "She Will",
+    "validated_by_spotify": true
+  },
+  "Chris Brown": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Chris Brown",
+    "musicbrainz_id": "c234fa42-e6a6-443e-937e-2f4b073538a3",
+    "source": "musicbrainz",
+    "validated_with_track": "It Depends (feat. Bryson Tiller)",
+    "validated_by_spotify": true
+  },
+  "Damiano David": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Damiano David",
+    "musicbrainz_id": "852c198a-75ee-4e2b-9aba-4453c52260b2",
+    "source": "musicbrainz",
+    "validated_with_track": "Born With a Broken Heart",
+    "validated_by_spotify": true
+  },
+  "Sam Fender": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Sam Fender",
+    "musicbrainz_id": "3478a5d1-bd96-4584-aa54-4d6e0a329658",
+    "source": "musicbrainz",
+    "validated_with_track": "Rein Me In (with Olivia Dean)",
+    "validated_by_spotify": true
+  },
+  "CHANMINA": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "CHANMINA",
+    "genres": [
+      "j-pop",
+      "j-rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "SAD SONG"
+  },
+  "Fetty Wap": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Fetty Wap",
+    "musicbrainz_id": "e3492ea0-5997-4241-a7bf-2fd7fb1bfad1",
+    "source": "musicbrainz",
+    "validated_with_track": "Again",
+    "validated_by_spotify": true
+  },
+  "badchieff & Cro": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "CRO",
+    "musicbrainz_id": "b2ea6506-645e-4935-8d82-84c3a95fe7f0",
+    "source": "musicbrainz"
+  },
+  "Zartmann": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Zartmann",
+    "genres": [
+      "german indie",
+      "german indie pop",
+      "german pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german indie",
+    "validated_with_track": "tau mich auf"
+  },
+  "Gabito Ballesteros": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Gabito Ballesteros",
+    "genres": [
+      "corrido",
+      "corridos tumbados",
+      "corridos bélicos",
+      "música mexicana",
+      "sad sierreño",
+      "electro corridos",
+      "sierreño",
+      "banda"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "corridos tumbados",
+    "validated_with_track": "7 DIAS"
+  },
+  "Icegergert": {
+    "found": false
+  },
+  "Rema": {
+    "found": true,
+    "origin_country_code": "NG",
+    "origin_country_name": "Nigeria",
+    "artist_name": "Rema",
+    "genres": [
+      "afrobeats",
+      "afrobeat",
+      "afropop",
+      "afropiano"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "afrobeats",
+    "validated_with_track": "Baby (Is it a Crime)"
+  },
+  "Alex Warren": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Alex Warren",
+    "musicbrainz_id": "609a2ea3-f446-4e31-8eef-9f7591afb55a",
+    "source": "musicbrainz",
+    "validated_with_track": "Ordinary",
+    "validated_by_spotify": true
+  },
+  "GIVĒON": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "GIVĒON",
+    "musicbrainz_id": "ad322b8b-31b2-437d-8fd8-1af13c1d7b91",
+    "source": "musicbrainz",
+    "validated_with_track": "TWENTIES",
+    "validated_by_spotify": true
+  },
+  "Wale": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Wale",
+    "musicbrainz_id": "e34e41f2-f480-45d3-8190-a3ce5ab34fab",
+    "source": "musicbrainz",
+    "validated_with_track": "LoveHate Thing (feat. Sam Dew)",
+    "validated_by_spotify": true
+  },
+  "Skryptonite": {
+    "found": true,
+    "origin_country_code": "RU",
+    "origin_country_name": "Russian Federation",
+    "artist_name": "Gruppa Skryptonite",
+    "musicbrainz_id": "0ff618f3-be6b-46c1-bec7-599cc35aa1d9",
+    "source": "musicbrainz",
+    "validated_with_track": "не расслабляйся",
+    "validated_by_spotify": true
+  },
+  "Olly": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Olly",
+    "musicbrainz_id": "b9721981-86b3-4a40-838f-da4d8330241f",
+    "source": "musicbrainz",
+    "validated_with_track": "Balorda nostalgia",
+    "validated_by_spotify": true
+  },
+  "Fedez": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Fedez",
+    "musicbrainz_id": "83a24c80-2d60-4ee3-82d6-760678e2cbd0",
+    "source": "musicbrainz",
+    "validated_with_track": "BATTITO",
+    "validated_by_spotify": true
+  },
+  "Achille Lauro": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Achille Lauro",
+    "genres": [
+      "italian trap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "italian trap",
+    "validated_with_track": "Incoscienti Giovani"
+  },
+  "Giorgia": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Giorgia",
+    "genres": [
+      "italian singer-songwriter",
+      "italo dance"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "italian singer-songwriter",
+    "validated_with_track": "LA CURA PER ME"
+  },
+  "Irama": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Irama",
+    "musicbrainz_id": "32e405e4-c07e-4920-b0d7-696611156ae4",
+    "source": "musicbrainz",
+    "validated_with_track": "Lentamente",
+    "validated_by_spotify": true
+  },
+  "Elodie": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Elodie",
+    "musicbrainz_id": "9376f5f6-3d09-472c-b8f3-8137e949afde",
+    "source": "musicbrainz",
+    "validated_with_track": "Dimenticarsi alle 7",
+    "validated_by_spotify": true
+  },
+  "Tony Effe": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Tony Effe",
+    "genres": [
+      "italian trap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "italian trap",
+    "validated_with_track": "DAMME 'NA MANO"
+  },
+  "Rose Villain": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Rose Villain",
+    "genres": [
+      "italian trap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "italian trap",
+    "validated_with_track": "fuorilegge"
+  },
+  "LBI利比(時柏塵)": {
+    "found": true,
+    "origin_country_code": "CN",
+    "origin_country_name": "China",
+    "artist_name": "LBI利比",
+    "musicbrainz_id": "917b3d63-40f8-4df5-8af5-cc441df1a1ed",
+    "source": "musicbrainz",
+    "validated_by_spotify": true
+  },
+  "PARTYNEXTDOOR": {
+    "found": true,
+    "origin_country_code": "CA",
+    "origin_country_name": "Canada",
+    "artist_name": "PARTYNEXTDOOR",
+    "musicbrainz_id": "f23ef341-33bd-47c1-b83c-846a78581f05",
+    "source": "musicbrainz",
+    "validated_with_track": "SOMEBODY LOVES ME",
+    "validated_by_spotify": true
+  },
+  "Drake": {
+    "found": true,
+    "origin_country_code": "CA",
+    "origin_country_name": "Canada",
+    "artist_name": "Drake",
+    "musicbrainz_id": "9fff2f8a-21e6-47de-a2b8-7f449929d43f",
+    "source": "musicbrainz",
+    "validated_with_track": "NOKIA",
+    "validated_by_spotify": true
+  },
+  "Pimmie": {
+    "found": false
+  },
+  "MORGENSHTERN": {
+    "found": true,
+    "origin_country_code": "RU",
+    "origin_country_name": "Russian Federation",
+    "artist_name": "MORGENSHTERN",
+    "musicbrainz_id": "ae97ba5f-e7ed-4ed5-9a53-eba415fc49d4",
+    "source": "musicbrainz",
+    "validated_with_track": "ПОВОД",
+    "validated_by_spotify": true
+  },
+  "JISOO": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "JISOO",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "EYES CLOSED (with ZAYN)"
+  },
+  "Shablo": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Shablo",
+    "genres": [
+      "italian trap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "italian trap",
+    "validated_with_track": "La Mia Parola (feat. Guè, Joshua, Tormento)"
+  },
+  "Helene Fischer": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Helene Fischer",
+    "genres": [
+      "schlager",
+      "schlagerparty",
+      "german pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german pop",
+    "validated_with_track": "Schau mal herein"
+  },
+  "L2B": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "L2B",
+    "genres": [
+      "french rap",
+      "french r&b"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Pélican"
+  },
+  "Lucio Corsi": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Lucio Corsi",
+    "genres": [
+      "italian singer-songwriter",
+      "singer-songwriter"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "italian singer-songwriter",
+    "validated_with_track": "Volevo essere un duro"
+  },
+  "Brunori Sas": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Brunori Sas",
+    "genres": [
+      "italian singer-songwriter",
+      "singer-songwriter"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "italian singer-songwriter",
+    "validated_with_track": "L'albero delle noci"
+  },
+  "Coma_Cose": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Coma_Cose",
+    "musicbrainz_id": "2c743be3-1b50-4990-b8c9-f5012f35d41f",
+    "source": "musicbrainz",
+    "validated_with_track": "CUORICINI",
+    "validated_by_spotify": true
+  },
+  "YZERR": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "YZERR",
+    "genres": [
+      "j-rap",
+      "hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-rap",
+    "validated_with_track": "Miss Luxury"
+  },
+  "Cheema Y": {
+    "found": true,
+    "origin_country_code": "IN",
+    "origin_country_name": "India",
+    "artist_name": "Cheema Y",
+    "genres": [
+      "punjabi hip hop",
+      "punjabi pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "punjabi hip hop",
+    "validated_with_track": "DXB"
+  },
+  "sakanaction": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "sakanaction",
+    "genres": [
+      "j-pop",
+      "j-rock",
+      "japanese indie"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "Kaiju"
+  },
+  "Bausa": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Bausa",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "Wenn der Himmel weint"
+  },
+  "Selena Gomez": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Selena Gomez",
+    "musicbrainz_id": "e4bc69e2-a064-4f93-ada1-f7f209cc1cc3",
+    "source": "musicbrainz",
+    "validated_with_track": "Ojos Tristes (with The Marías)",
+    "validated_by_spotify": true
+  },
+  "Franglish": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Franglish",
+    "genres": [
+      "french r&b",
+      "pop urbaine",
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french r&b",
+    "validated_with_track": "Génération impolie"
+  },
+  "J. Cole": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "J. Cole",
+    "musicbrainz_id": "875203e1-8e58-4b86-8dcb-7190faf411c5",
+    "source": "musicbrainz",
+    "validated_with_track": "cLOUDs",
+    "validated_by_spotify": true
+  },
+  "Hearts2Hearts": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "Hearts2Hearts",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "The Chase"
+  },
+  "Soolking": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Soolking",
+    "genres": [
+      "french rap",
+      "pop urbaine",
+      "french r&b",
+      "moroccan pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Tour du monde"
+  },
+  "Sleepy Hallow": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Sleepy Hallow",
+    "musicbrainz_id": "13108baf-5129-47b5-a174-5f720012155a",
+    "source": "musicbrainz",
+    "validated_with_track": "ANXIETY (feat. Doechii)",
+    "validated_by_spotify": true
+  },
+  "W Sound": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "Falcom Sound Team jdk",
+    "musicbrainz_id": "c999f4ef-8733-46f8-ae3a-d5628c260ea8",
+    "source": "musicbrainz",
+    "validated_with_track": "La Plena - W Sound 05",
+    "validated_by_spotify": true
+  },
+  "Querbeat": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Querbeat",
+    "musicbrainz_id": "235f82cd-422a-4f7a-bc94-ef22662b43dc",
+    "source": "musicbrainz",
+    "validated_with_track": "Nie mehr Fastelovend",
+    "validated_by_spotify": true
+  },
+  "Miljö": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Miljö",
+    "musicbrainz_id": "600b5527-7701-4e16-84f5-6a7b30a394e3",
+    "source": "musicbrainz",
+    "validated_with_track": "Wolkeplatz",
+    "validated_by_spotify": true
+  },
+  "Brings": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Brings",
+    "musicbrainz_id": "355721b0-6ae9-4cf7-9e79-378802f48efb",
+    "source": "musicbrainz",
+    "validated_with_track": "Polka, Polka, Polka - Club Mix",
+    "validated_by_spotify": true
+  },
+  "voXXclub": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "voXXclub",
+    "musicbrainz_id": "7a0d47b5-85b4-4b03-9a91-8632f0c7156d",
+    "source": "musicbrainz",
+    "validated_with_track": "Leev Marie (feat. Paveier)",
+    "validated_by_spotify": true
+  },
+  "KeBlack": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "KeBlack",
+    "genres": [
+      "pop urbaine",
+      "french r&b",
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french r&b",
+    "validated_with_track": "Mood"
+  },
+  "timelesz": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "timelesz",
+    "genres": [
+      "j-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "Rock this Party"
+  },
+  "Khalil Fong": {
+    "found": true,
+    "origin_country_code": "DK",
+    "origin_country_name": "Denmark",
+    "artist_name": "Khalil",
+    "musicbrainz_id": "bb4a14c4-c6db-4989-8ec4-f9037092764e",
+    "source": "musicbrainz",
+    "validated_with_track": "特別的人",
+    "validated_by_spotify": true
+  },
+  "Abor & Tynna": {
+    "found": true,
+    "origin_country_code": "AT",
+    "origin_country_name": "Austria",
+    "artist_name": "Abor & Tynna",
+    "musicbrainz_id": "0ea795e9-d659-4d8a-9b05-747ce7efc5f3",
+    "source": "musicbrainz",
+    "validated_with_track": "Baller",
+    "validated_by_spotify": true
+  },
+  "JENNIE & 多米尼克·菲克": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "横山克",
+    "musicbrainz_id": "1b4414e5-b699-4c77-82b5-4669c9e69a59",
+    "source": "musicbrainz"
+  },
+  "MACAN": {
+    "found": true,
+    "origin_country_code": "RU",
+    "origin_country_name": "Russian Federation",
+    "artist_name": "MACAN",
+    "musicbrainz_id": "55dfe284-1326-472d-93a1-87c8e0e5f0ed",
+    "source": "musicbrainz",
+    "validated_with_track": "Пусть Бог будет рядом с твоими планами",
+    "validated_by_spotify": true
+  },
+  "WizTheMc": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "WizTheMc",
+    "musicbrainz_id": "ad5b82cc-e892-4eaa-993a-243a87a1d68e",
+    "source": "musicbrainz",
+    "validated_with_track": "Show Me Love",
+    "validated_by_spotify": true
+  },
+  "YAKARY": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "YAKARY",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "me & you"
+  },
+  "Alemán": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Alemán",
+    "genres": [
+      "mexican hip hop",
+      "latin hip hop",
+      "electro corridos"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "latin hip hop",
+    "validated_with_track": "Te Quería Ver"
+  },
+  "j-hope": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "j-hope",
+    "genres": [
+      "k-pop",
+      "k-rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "Killin' It Girl (feat. GloRilla)"
+  },
+  "Ufo361": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Ufo361",
+    "genres": [
+      "german hip hop",
+      "turkish hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "Private"
+  },
+  "Fridayy": {
+    "found": false
+  },
+  "makko": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "makko",
+    "genres": [
+      "german indie",
+      "german hip hop",
+      "german indie pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german indie",
+    "validated_with_track": "STREIT"
+  },
+  "LBI利比": {
+    "found": true,
+    "origin_country_code": "CN",
+    "origin_country_name": "China",
+    "artist_name": "LBI利比",
+    "musicbrainz_id": "917b3d63-40f8-4df5-8af5-cc441df1a1ed",
+    "source": "musicbrainz",
+    "validated_with_track": "Jumping Machine (跳楼机)",
+    "validated_by_spotify": true
+  },
+  "Playboi Carti": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Playboi Carti",
+    "musicbrainz_id": "2baf3276-ed6a-4349-8d2e-f4601e7b2167",
+    "source": "musicbrainz",
+    "validated_with_track": "EVIL J0RDAN",
+    "validated_by_spotify": true
+  },
+  "Filow": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Filow",
+    "genres": [
+      "german indie"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german indie",
+    "validated_with_track": "Jiggy"
+  },
+  "Helena": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Helena",
+    "genres": [
+      "french pop",
+      "variété française",
+      "chanson"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french pop",
+    "validated_with_track": "Mauvais Garçon"
+  },
+  "LE SSERAFIM": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "LE SSERAFIM",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "HOT"
+  },
+  "Charlotte Cardin": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Charlotte Cardin",
+    "genres": [
+      "chanson québécoise"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "chanson québécoise",
+    "validated_with_track": "Feel Good"
+  },
+  "DJ Kawest": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "DJ Kawest",
+    "genres": [
+      "shatta",
+      "kompa",
+      "zouk"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "zouk",
+    "validated_with_track": "Chambre 04"
+  },
+  "Rosenstolz": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Rosenstolz",
+    "genres": [
+      "german pop",
+      "neue deutsche welle"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german pop",
+    "validated_with_track": "Ich bin ich (Wir sind wir)"
+  },
+  "Lil Tecca": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Lil Tecca",
+    "musicbrainz_id": "e6fdf3f9-8077-4126-b0cf-94da9a8b627e",
+    "source": "musicbrainz",
+    "validated_with_track": "Dark Thoughts",
+    "validated_by_spotify": true
+  },
+  "Booba": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Booba",
+    "genres": [
+      "french rap",
+      "french r&b",
+      "pop urbaine"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Dolce Camara"
+  },
+  "NMIXX": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "NMIXX",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "Blue Valentine"
+  },
+  "MARK": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "MARK",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "+82 Pressin'"
+  },
+  "ZAH1DE": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "ZAH1DE",
+    "musicbrainz_id": "53a8e226-7a1b-441b-ba27-7eeac725698d",
+    "source": "musicbrainz",
+    "validated_with_track": "Mona Lisa Motion",
+    "validated_by_spotify": true
+  },
+  "Ravyn Lenae": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Ravyn Lenae",
+    "musicbrainz_id": "94c64122-dbd4-4927-b2fa-f204b0b4b0c2",
+    "source": "musicbrainz",
+    "validated_with_track": "Love Me Not",
+    "validated_by_spotify": true
+  },
+  "OBLADAET": {
+    "found": true,
+    "origin_country_code": "RU",
+    "origin_country_name": "Russian Federation",
+    "artist_name": "OBLADAET",
+    "musicbrainz_id": "b2e4a44e-e105-4325-a085-75d608753f0e",
+    "source": "musicbrainz",
+    "validated_with_track": "NAME",
+    "validated_by_spotify": true
+  },
+  "Leon Thomas": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Leon Thomas",
+    "musicbrainz_id": "46f70f03-d259-4314-b926-2db36c28d86f",
+    "source": "musicbrainz",
+    "validated_with_track": "MUTT",
+    "validated_by_spotify": true
+  },
+  "Shallipopi": {
+    "found": true,
+    "origin_country_code": "NG",
+    "origin_country_name": "Nigeria",
+    "artist_name": "Shallipopi",
+    "genres": [
+      "afrobeats",
+      "afropiano",
+      "afrobeat",
+      "amapiano",
+      "afropop",
+      "afro adura"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "afrobeats",
+    "validated_with_track": "Laho"
+  },
+  "Nirvana": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Nirvana",
+    "musicbrainz_id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+    "source": "musicbrainz",
+    "validated_with_track": "Smells Like Teen Spirit",
+    "validated_by_spotify": true
+  },
+  "AY YOLA": {
+    "found": true,
+    "origin_country_code": "RU",
+    "origin_country_name": "Russian Federation",
+    "artist_name": "AY YOLA",
+    "musicbrainz_id": "b3e8bd2d-4f87-4a6b-a79a-02b116dd8fa4",
+    "source": "musicbrainz",
+    "validated_with_track": "Homay",
+    "validated_by_spotify": true
+  },
+  "Bonez MC": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Bonez MC",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "bissu dumm ¿ MEGALODON REMIX"
+  },
+  "Lil Durk": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Lil Durk",
+    "musicbrainz_id": "c9cd225b-4883-428e-82c2-73e0b6282fb6",
+    "source": "musicbrainz",
+    "validated_with_track": "Vanish Mode",
+    "validated_by_spotify": true
+  },
+  "ATLXS": {
+    "found": true,
+    "origin_country_code": "BR",
+    "origin_country_name": "Brazil",
+    "artist_name": "ATLXS",
+    "genres": [
+      "phonk",
+      "brazilian phonk"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "brazilian phonk",
+    "validated_with_track": "PASSO BEM SOLTO - Slowed"
+  },
+  "Victor Valverde": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Victor Valverde",
+    "genres": [
+      "corrido",
+      "electro corridos",
+      "corridos tumbados",
+      "corridos bélicos",
+      "dembow belico"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "electro corridos",
+    "validated_with_track": "El Mayor de los Ranas"
+  },
+  "benno!": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "benno!",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "Dein Mann Freestyle"
+  },
+  "Nemzzz": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Nemzzz",
+    "genres": [
+      "uk drill",
+      "drill"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "uk drill",
+    "validated_with_track": "DILEMMA (feat. Central Cee)"
+  },
+  "Josas": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Josas",
+    "genres": [
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Pichichi"
+  },
+  "HANA": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "HANA",
+    "genres": [
+      "j-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "ROSE"
+  },
+  "Eladio Carrion": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Eladio Carrion",
+    "genres": [
+      "trap latino",
+      "urbano latino"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "trap latino",
+    "validated_with_track": "Vetements"
+  },
+  "Nimo": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Nimo",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "Aye"
+  },
+  "BigXthaPlug": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "BigXthaPlug",
+    "musicbrainz_id": "d25f6294-686a-4569-b1b9-fe64bfef2519",
+    "source": "musicbrainz",
+    "validated_with_track": "All The Way (feat. Bailey Zimmerman)",
+    "validated_by_spotify": true
+  },
+  "sombr": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "sombr",
+    "musicbrainz_id": "502cf908-9921-48bc-bf0e-265c881c0156",
+    "source": "musicbrainz",
+    "validated_with_track": "back to friends",
+    "validated_by_spotify": true
+  },
+  "Werenoi": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Werenoi",
+    "genres": [
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Piano"
+  },
+  "Lana Del Rey": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Lana Del Rey",
+    "musicbrainz_id": "b7539c32-53e7-4908-bda3-81449c367da6",
+    "source": "musicbrainz",
+    "validated_with_track": "Henry, come on",
+    "validated_by_spotify": true
+  },
+  "Luciano": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Luciano",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "Hit One"
+  },
+  "Sfera Ebbasta": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Sfera Ebbasta",
+    "genres": [
+      "italian trap",
+      "trap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "italian trap",
+    "validated_with_track": "NEON"
+  },
+  "MOLIY": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "MOLIY",
+    "musicbrainz_id": "3472754c-1a8f-4466-aad8-b42626bbe8b0",
+    "source": "musicbrainz",
+    "validated_with_track": "Shake It To The Max (FLY) - Remix",
+    "validated_by_spotify": true
+  },
+  "La Fouine": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "La Fouine",
+    "genres": [
+      "french rap",
+      "french r&b"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Flying Blue"
+  },
+  "Jul": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Jul",
+    "genres": [
+      "french rap",
+      "pop urbaine"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Phénoménal"
+  },
+  "kizaru": {
+    "found": true,
+    "origin_country_code": "ES",
+    "origin_country_name": "Spain",
+    "artist_name": "kizaru",
+    "musicbrainz_id": "2f835289-33b8-4cb0-8d35-77d2697e5802",
+    "source": "musicbrainz",
+    "validated_with_track": "Fake ID",
+    "validated_by_spotify": true
+  },
+  "Shota Shimizu": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "Shota Shimizu",
+    "genres": [
+      "j-pop",
+      "j-r&b"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "PUZZLE"
+  },
+  "Sarah Connor": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Sarah Connor",
+    "genres": [
+      "german pop",
+      "christmas"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german pop",
+    "validated_with_track": "FICKA"
+  },
+  "Aymen": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Aymen",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "30 mal am Tag"
+  },
+  "МОТ": {
+    "found": true,
+    "origin_country_code": "RU",
+    "origin_country_name": "Russian Federation",
+    "artist_name": "Мот",
+    "musicbrainz_id": "a8a685d4-3936-4823-a253-dfbf1e1379cf",
+    "source": "musicbrainz",
+    "validated_with_track": "Шарады",
+    "validated_by_spotify": true
+  },
+  "No Limit": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "No Limit",
+    "genres": [
+      "french rap",
+      "pop urbaine"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "BOSS"
+  },
+  "Jessie Murph": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Jessie Murph",
+    "musicbrainz_id": "007188c6-2cd6-4060-9629-151433847ddf",
+    "source": "musicbrainz",
+    "validated_with_track": "Blue Strips",
+    "validated_by_spotify": true
+  },
+  "Bonez MC, Nate57, AchtVier, AK 33, AK AUSSERKONTROLLE, Azad, Big Toe, CANEY030, Celo & Abdi, Crackaveli, Curse, Dardan, Die P, Eno, FiNCH, Frauenarzt, Hakan Abi, Haze, Jaill, Jan Delay, Jonesmann, Juju, Kaisa Natron, Kolja Goldstein, Kontra K, Kwam.E, LAAS, LX, makko, Massiv, MP FRESHLY, Nizi19, Olexesh, OTW, Reeperbahn Kareem, Sa4, Saliou, Samra, Sido, SIL3A, Silva, Ski Aggu, Tom Hengst, Vega, Veysel & Zined": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "AK Ausserkontrolle",
+    "musicbrainz_id": "77b568f2-d4ab-464e-9d6c-568dd53b05f4",
+    "source": "musicbrainz"
+  },
+  "King Gnu": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "King Gnu",
+    "genres": [
+      "j-pop",
+      "anime",
+      "j-rock"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "TWILIGHT!!!"
+  },
+  "Addison Rae": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Addison Rae",
+    "musicbrainz_id": "610b71d9-fa78-47d6-9073-083922e73840",
+    "source": "musicbrainz",
+    "validated_with_track": "Fame is a Gun",
+    "validated_by_spotify": true
+  },
+  "TOTO": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Toto",
+    "musicbrainz_id": "aab5c954-cabe-432e-899e-1c4f99757327",
+    "source": "musicbrainz",
+    "validated_with_track": "Africa",
+    "validated_by_spotify": true
+  },
+  "Rolf Zuckowski": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Rolf Zuckowski",
+    "musicbrainz_id": "60a2a697-21d8-4a32-bdd4-53aaf0f13943",
+    "source": "musicbrainz",
+    "validated_with_track": "Stups, der kleine Osterhase",
+    "validated_by_spotify": true
+  },
+  "Rudimental": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Rudimental",
+    "musicbrainz_id": "b09ced80-aa65-43c1-9aa7-58b1e982eada",
+    "source": "musicbrainz",
+    "validated_with_track": "All I Know (with Khalid)",
+    "validated_by_spotify": true
+  },
+  "Lorde": {
+    "found": true,
+    "origin_country_code": "NZ",
+    "origin_country_name": "New Zealand",
+    "artist_name": "Lorde",
+    "musicbrainz_id": "8e494408-8620-4c6a-82c2-c2ca4a1e4f12",
+    "source": "musicbrainz",
+    "validated_with_track": "What Was That",
+    "validated_by_spotify": true
+  },
+  "SQWOZ BAB": {
+    "found": true,
+    "origin_country_code": "RU",
+    "origin_country_name": "Russian Federation",
+    "artist_name": "SQWOZ BAB",
+    "musicbrainz_id": "9a4c26bd-9da6-4ee3-bdfa-87dcd5b20082",
+    "source": "musicbrainz",
+    "validated_with_track": "TOKYO",
+    "validated_by_spotify": true
+  },
+  "Young Thug": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Young Thug",
+    "musicbrainz_id": "800760de-bdf8-43a2-8fe0-44a2401a5515",
+    "source": "musicbrainz",
+    "validated_with_track": "Money On Money (feat. Future)",
+    "validated_by_spotify": true
+  },
+  "FRIENDLY THUG 52 NGG": {
+    "found": true,
+    "origin_country_code": "AU",
+    "origin_country_name": "Australia",
+    "artist_name": "Thug",
+    "musicbrainz_id": "2b764555-50e1-4341-836d-81680c53fa24",
+    "source": "musicbrainz",
+    "validated_with_track": "No Gletcher Gang 2",
+    "validated_by_spotify": true
+  },
+  "Dardan": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Dardan",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "Tutto Bene"
+  },
+  "PLUTO": {
+    "found": true,
+    "origin_country_code": "NZ",
+    "origin_country_name": "New Zealand",
+    "artist_name": "Pluto",
+    "musicbrainz_id": "33e6a385-0738-4275-9a60-87afb9711321",
+    "source": "musicbrainz",
+    "validated_with_track": "WHIM WHAMIEE",
+    "validated_by_spotify": true
+  },
+  "MEOVV": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "MEOVV",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "HANDS UP"
+  },
+  "Frank Ocean": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Frank Ocean",
+    "musicbrainz_id": "e520459c-dff4-491d-a6e4-c97be35e0044",
+    "source": "musicbrainz",
+    "validated_with_track": "Pink + White",
+    "validated_by_spotify": true
+  },
+  "Pashanim": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Pashanim",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "Shabab(e)s im VIP"
+  },
+  "back number": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "back number",
+    "genres": [
+      "j-pop",
+      "j-rock"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "ブルーアンバー"
+  },
+  "Davido": {
+    "found": true,
+    "origin_country_code": "NG",
+    "origin_country_name": "Nigeria",
+    "artist_name": "Davido",
+    "genres": [
+      "afrobeats",
+      "afrobeat",
+      "afropop",
+      "afropiano",
+      "azonto",
+      "amapiano",
+      "hiplife",
+      "afroswing",
+      "afro r&b"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "afrobeats",
+    "validated_with_track": "With You (feat. Omah Lay)"
+  },
+  "Kontra K": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Kontra K",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "Geboren um zu leben"
+  },
+  "Zsá Zsá": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Zsá Zsá",
+    "musicbrainz_id": "b0c922c2-c627-497e-986a-57ba1fc93aae",
+    "source": "musicbrainz",
+    "validated_with_track": "bad bunnies",
+    "validated_by_spotify": true
+  },
+  "Maroon 5": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Maroon 5",
+    "musicbrainz_id": "0ab49580-c84f-44d4-875f-d83760ea2cfe",
+    "source": "musicbrainz",
+    "validated_with_track": "Priceless (feat. LISA)",
+    "validated_by_spotify": true
+  },
+  "Hamza": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Hamza",
+    "genres": [
+      "french rap",
+      "pop urbaine",
+      "french r&b"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "KYKY2BONDY"
+  },
+  "Mariah the Scientist": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Mariah the Scientist",
+    "musicbrainz_id": "5fc55ebf-21bd-4eda-954c-dd250132331e",
+    "source": "musicbrainz",
+    "validated_with_track": "Burning Blue",
+    "validated_by_spotify": true
+  },
+  "Don Toliver": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Don Toliver",
+    "musicbrainz_id": "a0723a3c-4135-438e-85c5-012712144ede",
+    "source": "musicbrainz",
+    "validated_with_track": "Lose My Mind (feat. Doja Cat) [From F1® The Movie]",
+    "validated_by_spotify": true
+  },
+  "1D1R": {
+    "found": false
+  },
+  "Bailey Zimmerman": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Bailey Zimmerman",
+    "musicbrainz_id": "20543896-ec2c-48c4-b6b2-507c6cbe9918",
+    "source": "musicbrainz",
+    "validated_with_track": "Backup Plan (feat. Luke Combs)",
+    "validated_by_spotify": true
+  },
+  "SOLIDNAYA": {
+    "found": false
+  },
+  "KinKi Kids": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "KinKi Kids",
+    "genres": [
+      "j-pop",
+      "kayokyoku"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "愛のかたまり"
+  },
+  "KATSEYE": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "KATSEYE",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "Gabriela"
+  },
+  "Sleep Token": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Sleep Token",
+    "musicbrainz_id": "775ad383-ac2d-479a-af9d-b561442cb749",
+    "source": "musicbrainz",
+    "validated_with_track": "Look To Windward",
+    "validated_by_spotify": true
+  },
+  "Calvin Harris": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Calvin Harris",
+    "musicbrainz_id": "8dd98bdc-80ec-4e93-8509-2f46bafc09a7",
+    "source": "musicbrainz",
+    "validated_with_track": "Blessings",
+    "validated_by_spotify": true
+  },
+  "BLANCO": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "BLANCO",
+    "musicbrainz_id": "c114447d-3acc-41a0-92a4-c12ec12ccfaa",
+    "source": "musicbrainz",
+    "validated_with_track": "Piangere a 90",
+    "validated_by_spotify": true
+  },
+  "Summer Walker": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Summer Walker",
+    "musicbrainz_id": "9167f739-da47-4495-9d63-9c13b40114ac",
+    "source": "musicbrainz",
+    "validated_with_track": "Robbed You (with Mariah the Scientist)",
+    "validated_by_spotify": true
+  },
+  "=LOVE": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "=LOVE",
+    "genres": [
+      "j-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "とくべチュ、して"
+  },
+  "KAJ": {
+    "found": true,
+    "origin_country_code": "FI",
+    "origin_country_name": "Finland",
+    "artist_name": "KAJ",
+    "musicbrainz_id": "f9655d9e-fd87-4f64-be7d-0bd0fe17f19d",
+    "source": "musicbrainz",
+    "validated_with_track": "Bara Bada Bastu",
+    "validated_by_spotify": true
+  },
+  "Tommy Cash": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Tommy Cash",
+    "musicbrainz_id": "d8c5c228-0dff-4236-beae-3e2982714a72",
+    "source": "musicbrainz",
+    "validated_with_track": "Espresso Macchiato",
+    "validated_by_spotify": true
+  },
+  "Siaka": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Siaka",
+    "genres": [
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Los Angeles"
+  },
+  "J Balvin": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "J Balvin",
+    "genres": [
+      "reggaeton",
+      "latin"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton",
+    "validated_with_track": "LA CANCIÓN"
+  },
+  "JJ": {
+    "found": true,
+    "origin_country_code": "SE",
+    "origin_country_name": "Sweden",
+    "artist_name": "jj",
+    "musicbrainz_id": "3503bb7b-c2a8-45b6-9d0b-c96a4b035688",
+    "source": "musicbrainz",
+    "validated_with_track": "Wasted Love",
+    "validated_by_spotify": true
+  },
+  "RAF Camora": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "RAF Camora",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "CONNECTED"
+  },
+  "Erika Vikman": {
+    "found": true,
+    "origin_country_code": "FI",
+    "origin_country_name": "Finland",
+    "artist_name": "Erika Vikman",
+    "genres": [
+      "finnish pop",
+      "iskelmä"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "finnish pop",
+    "validated_with_track": "ICH KOMME"
+  },
+  "Kyle Alessandro": {
+    "found": true,
+    "origin_country_code": "NO",
+    "origin_country_name": "Norway",
+    "artist_name": "Kyle Alessandro",
+    "musicbrainz_id": "8d3a38a8-bc63-465c-b3c9-35691916a8b2",
+    "source": "musicbrainz",
+    "validated_with_track": "Lighter",
+    "validated_by_spotify": true
+  },
+  "Claude": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Claude Debussy",
+    "musicbrainz_id": "be50643c-0377-4968-b48c-47e06b2e2a3b",
+    "source": "musicbrainz",
+    "validated_with_track": "C'est La Vie",
+    "validated_by_spotify": true
+  },
+  "Louane": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Louane",
+    "genres": [
+      "french pop",
+      "chanson",
+      "variété française"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french pop",
+    "validated_with_track": "maman"
+  },
+  "Gabry Ponte": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Gabry Ponte",
+    "musicbrainz_id": "5a578188-781d-46a3-ac29-1974060702ad",
+    "source": "musicbrainz",
+    "validated_with_track": "Tutta L'Italia",
+    "validated_by_spotify": true
+  },
+  "Aya Nakamura": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Aya Nakamura",
+    "genres": [
+      "french r&b",
+      "pop urbaine"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french r&b",
+    "validated_with_track": "Baddies"
+  },
+  "Sissal": {
+    "found": true,
+    "origin_country_code": "DK",
+    "origin_country_name": "Denmark",
+    "artist_name": "Sissal",
+    "musicbrainz_id": "e3dcffaf-9388-4846-a6af-5829ede4a132",
+    "source": "musicbrainz",
+    "validated_with_track": "Hallucination",
+    "validated_by_spotify": true
+  },
+  "יובל רפאל": {
+    "found": true,
+    "origin_country_code": "IL",
+    "origin_country_name": "Israel",
+    "artist_name": "יובל רפאל",
+    "musicbrainz_id": "1a9eebf6-163f-49a9-92e0-cf2aef80f738",
+    "source": "musicbrainz",
+    "validated_with_track": "New Day Will Rise",
+    "validated_by_spotify": true
+  },
+  "Remember Monday": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Remember Monday",
+    "musicbrainz_id": "15c8a1a5-f777-47ae-95b0-0d07a1044321",
+    "source": "musicbrainz",
+    "validated_with_track": "What The Hell Just Happened?",
+    "validated_by_spotify": true
+  },
+  "VÆB": {
+    "found": true,
+    "origin_country_code": "IS",
+    "origin_country_name": "Iceland",
+    "artist_name": "VÆB",
+    "musicbrainz_id": "18260998-920a-4aaa-b07d-903c3a06a975",
+    "source": "musicbrainz",
+    "validated_with_track": "RÓA",
+    "validated_by_spotify": true
+  },
+  "Miriana Conte": {
+    "found": true,
+    "origin_country_code": "MT",
+    "origin_country_name": "Malta",
+    "artist_name": "Miriana Conte",
+    "musicbrainz_id": "f3f7ef9f-cc81-4e06-8a86-3e70de6590a6",
+    "source": "musicbrainz",
+    "validated_with_track": "SERVING - Eurovision Official Version",
+    "validated_by_spotify": true
+  },
+  "Zoë Më": {
+    "found": true,
+    "origin_country_code": "CH",
+    "origin_country_name": "Switzerland",
+    "artist_name": "ZOË MË",
+    "musicbrainz_id": "3f6c091d-b83b-4900-aafe-8c734ad77159",
+    "source": "musicbrainz",
+    "validated_with_track": "Voyage",
+    "validated_by_spotify": true
+  },
+  "Shkodra Elektronike": {
+    "found": true,
+    "origin_country_code": "AL",
+    "origin_country_name": "Albania",
+    "artist_name": "Shkodra Elektronike",
+    "musicbrainz_id": "550e40ef-8359-44da-a725-130570d13e84",
+    "source": "musicbrainz",
+    "validated_with_track": "Zjerm",
+    "validated_by_spotify": true
+  },
+  "Laura Thorn": {
+    "found": true,
+    "origin_country_code": "LU",
+    "origin_country_name": "Luxembourg",
+    "artist_name": "Laura Thorn",
+    "musicbrainz_id": "5e0c56c9-31cc-4af9-8427-70102b7d0c47",
+    "source": "musicbrainz",
+    "validated_with_track": "La poupée monte le son",
+    "validated_by_spotify": true
+  },
+  "NAPA": {
+    "found": true,
+    "origin_country_code": "PT",
+    "origin_country_name": "Portugal",
+    "artist_name": "NAPA",
+    "musicbrainz_id": "d76eeba7-d35c-4fe8-bffa-ce2885c97765",
+    "source": "musicbrainz",
+    "validated_with_track": "Deslocado",
+    "validated_by_spotify": true
+  },
+  "Melody": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "Melody",
+    "musicbrainz_id": "7e9ab633-bed4-4447-ac87-3b1f54a0bdbf",
+    "source": "musicbrainz",
+    "validated_with_track": "Esa Diva",
+    "validated_by_spotify": true
+  },
+  "Mora": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Mora",
+    "genres": [
+      "urbano latino",
+      "trap latino",
+      "reggaeton"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "urbano latino",
+    "validated_with_track": "DROGA"
+  },
+  "Skye Newman": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Newman",
+    "musicbrainz_id": "7f64bf15-927d-498c-a9be-d57e17851e3e",
+    "source": "musicbrainz",
+    "validated_with_track": "Family Matters",
+    "validated_by_spotify": true
+  },
+  "RIIZE": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "RIIZE",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "Fly Up"
+  },
+  "Jin": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "Jin",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "Don’t Say You Love Me"
+  },
+  "Shindy": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Shindy",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "10 Sommer"
+  },
+  "Бонд с кнопкой": {
+    "found": true,
+    "origin_country_code": "RU",
+    "origin_country_name": "Russian Federation",
+    "artist_name": "Бонд с кнопкой",
+    "musicbrainz_id": "731874bc-2a7d-4a38-a4cd-aef727012ecd",
+    "source": "musicbrainz",
+    "validated_with_track": "Кухни",
+    "validated_by_spotify": true
+  },
+  "mgk": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "mgk",
+    "musicbrainz_id": "f6af669a-56ea-448a-a044-de76181ada33",
+    "source": "musicbrainz",
+    "validated_with_track": "cliché - Jonas Brothers remix",
+    "validated_by_spotify": true
+  },
+  "SEVENTEEN": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "SEVENTEEN",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "THUNDER"
+  },
+  "SEYSEY": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "SEYSEY",
+    "musicbrainz_id": "d46a29c5-3feb-4468-904d-e0db48bddce2",
+    "source": "musicbrainz",
+    "validated_with_track": "Mia",
+    "validated_by_spotify": true
+  },
+  "IU": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "IU",
+    "genres": [
+      "k-pop",
+      "k-ballad"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "Never Ending Story"
+  },
+  "Radiohead": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Radiohead",
+    "musicbrainz_id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+    "source": "musicbrainz",
+    "validated_with_track": "Creep",
+    "validated_by_spotify": true
+  },
+  "Nono La Grinta": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Nono La Grinta",
+    "genres": [
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Paris"
+  },
+  "Selim61": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Selim61",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "Top 10"
+  },
+  "ENHYPEN": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "ENHYPEN",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "Bad Desire (With or Without You)"
+  },
+  "Max Dean": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "MAX",
+    "musicbrainz_id": "2281c623-f9fe-4df4-b549-5cc8c39654fc",
+    "source": "musicbrainz",
+    "validated_with_track": "Can't Decide",
+    "validated_by_spotify": true
+  },
+  "MK": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "MK",
+    "musicbrainz_id": "4545675e-4006-4271-8e82-703cae7e1748",
+    "source": "musicbrainz",
+    "validated_with_track": "Dior (with Chrystal)",
+    "validated_by_spotify": true
+  },
+  "YUNG SAINT PAUL": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "YUNG SAINT PAUL",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "Camilla"
+  },
+  "Gunna": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Gunna",
+    "musicbrainz_id": "100b8734-f4f0-4536-9960-47f7c59d1b4c",
+    "source": "musicbrainz",
+    "validated_with_track": "wgft (feat. Burna Boy)",
+    "validated_by_spotify": true
+  },
+  "Kehlani": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Kehlani",
+    "musicbrainz_id": "3260ce89-5eb0-4c6a-89c7-379c0dfc2ab9",
+    "source": "musicbrainz",
+    "validated_with_track": "Folded",
+    "validated_by_spotify": true
+  },
+  "Ovy On The Drums": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "Ovy On The Drums",
+    "genres": [
+      "reggaeton"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton",
+    "validated_with_track": "YO y TÚ"
+  },
+  "Fred again..": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Fred again..",
+    "musicbrainz_id": "bca46a0c-25c9-42ca-98c2-e64c8a5e337e",
+    "source": "musicbrainz",
+    "validated_with_track": "Victory Lap",
+    "validated_by_spotify": true
+  },
+  "SSIO": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "SSIO",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "Alles oder Nix"
+  },
+  "Tiakola": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Tiakola",
+    "genres": [
+      "french rap",
+      "pop urbaine",
+      "french r&b"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "MBIFE"
+  },
+  "Megan Moroney": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Megan Moroney",
+    "musicbrainz_id": "9eb2030a-c311-4cbf-a8f2-c57a58aa18ce",
+    "source": "musicbrainz",
+    "validated_with_track": "6 Months Later",
+    "validated_by_spotify": true
+  },
+  "Cardi B": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Cardi B",
+    "musicbrainz_id": "2f3c4d70-0462-40da-bba3-0aec5772c556",
+    "source": "musicbrainz",
+    "validated_with_track": "Outside",
+    "validated_by_spotify": true
+  },
+  "KAMRAD": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "KAMRAD",
+    "musicbrainz_id": "2d045f8a-cf97-4907-b13f-b263b6517a89",
+    "source": "musicbrainz",
+    "validated_with_track": "Be Mine (feat. Victorien)",
+    "validated_by_spotify": true
+  },
+  "HUNTRX, EJAE, AUDREY NUNA, REI AMI & KPop Demon Hunters Cast": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "AUDREY NUNA",
+    "musicbrainz_id": "7b54e5e4-82f7-4dfe-9cd8-fc8d9f6815e3",
+    "source": "musicbrainz"
+  },
+  "Disco Lines": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Disco Lines",
+    "musicbrainz_id": "9b2f64a8-98ea-433b-bfe0-2675c02b08db",
+    "source": "musicbrainz",
+    "validated_with_track": "No Broke Boys",
+    "validated_by_spotify": true
+  },
+  "Djadja & Dinaz": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Djadja & Dinaz",
+    "genres": [
+      "french rap",
+      "pop urbaine"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Tu Sais"
+  },
+  "ALLDAY PROJECT": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "ALLDAY PROJECT",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "FAMOUS"
+  },
+  "Saja Boys": {
+    "found": false
+  },
+  "AC/DC": {
+    "found": true,
+    "origin_country_code": "AU",
+    "origin_country_name": "Australia",
+    "artist_name": "AC/DC",
+    "musicbrainz_id": "66c662b6-6e2f-4930-8610-912e24c63ed1",
+    "source": "musicbrainz",
+    "validated_with_track": "Thunderstruck",
+    "validated_by_spotify": true
+  },
+  "Rumi": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "Rumi",
+    "musicbrainz_id": "2015975b-db77-4bf8-82ca-183616e22c37",
+    "source": "musicbrainz",
+    "validated_with_track": "Free",
+    "validated_by_spotify": true
+  },
+  "Burna Boy": {
+    "found": true,
+    "origin_country_code": "NG",
+    "origin_country_name": "Nigeria",
+    "artist_name": "Burna Boy",
+    "genres": [
+      "afrobeats",
+      "afrobeat",
+      "afropop",
+      "afroswing",
+      "dancehall",
+      "afropiano"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "afrobeats",
+    "validated_with_track": "Don't Let Me Drown - From F1® The Movie"
+  },
+  "Federico García Lorca": {
+    "found": true,
+    "origin_country_code": "ES",
+    "origin_country_name": "Spain",
+    "artist_name": "Federico García Lorca",
+    "musicbrainz_id": "3e2efdb0-cd07-40e2-a39f-277c670e1d72",
+    "source": "musicbrainz",
+    "validated_with_track": "13 Canciones españolas antiguas: No. 9, Az ifju zarandokok (los Pelegrinitos, the young pilgrims) [Sung in Hungarian]",
+    "validated_by_spotify": true
+  },
+  "Stryv": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "STRYV",
+    "musicbrainz_id": "1dd15952-439d-4606-ad8d-a9580929ca55",
+    "source": "musicbrainz",
+    "validated_with_track": "Positions",
+    "validated_by_spotify": true
+  },
+  "R2": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "R2",
+    "genres": [
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "RUINART"
+  },
+  "BE:FIRST": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "BE:FIRST",
+    "genres": [
+      "j-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "夢中"
+  },
+  "La Mano 1.9": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "La Mano 1.9",
+    "genres": [
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Crime ensoleillé"
+  },
+  "PinkPantheress": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "PinkPantheress",
+    "musicbrainz_id": "7441014f-f8f5-494f-81db-ff166fbc078d",
+    "source": "musicbrainz",
+    "validated_with_track": "Illegal",
+    "validated_by_spotify": true
+  },
+  "Cheu-B": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Cheu-B",
+    "genres": [
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Catalina"
+  },
+  "T-Fest": {
+    "found": true,
+    "origin_country_code": "UA",
+    "origin_country_name": "Ukraine",
+    "artist_name": "T-Fest",
+    "musicbrainz_id": "ad97a9c7-a9d0-41b2-94e4-0f2528380fd6",
+    "source": "musicbrainz",
+    "validated_with_track": "Давай сконнектимся",
+    "validated_by_spotify": true
+  },
+  "Toby Keith": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Toby Keith",
+    "musicbrainz_id": "2f951906-5629-4fef-a260-5033151c162a",
+    "source": "musicbrainz",
+    "validated_with_track": "Courtesy Of The Red, White And Blue (The Angry American)",
+    "validated_by_spotify": true
+  },
+  "Bruce Springsteen": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Bruce Springsteen",
+    "musicbrainz_id": "70248960-cb53-4ea4-943a-edb18f7d336f",
+    "source": "musicbrainz",
+    "validated_with_track": "Born in the U.S.A.",
+    "validated_by_spotify": true
+  },
+  "The Chainsmokers": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "The Chainsmokers",
+    "musicbrainz_id": "91a81925-92f9-4fc9-b897-93cf01226282",
+    "source": "musicbrainz",
+    "validated_with_track": "Closer",
+    "validated_by_spotify": true
+  },
+  "Amo": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Amo",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "Love all night"
+  },
+  "Imagine Dragons": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Imagine Dragons",
+    "musicbrainz_id": "012151a8-0f9a-44c9-997f-ebd68b5389f9",
+    "source": "musicbrainz",
+    "validated_with_track": "Believer",
+    "validated_by_spotify": true
+  },
+  "Lullabies for Deep Meditation": {
+    "found": false
+  },
+  "White Noise Baby Sleep": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "White Noise",
+    "musicbrainz_id": "eebe62ef-b943-4c63-adc0-c638973a5ae4",
+    "source": "musicbrainz",
+    "validated_with_track": "Clean White Noise - Loopable with no fade",
+    "validated_by_spotify": true
+  },
+  "Green Noise Therapy": {
+    "found": true,
+    "origin_country_code": "CA",
+    "origin_country_name": "Canada",
+    "artist_name": "Noise Therapy",
+    "musicbrainz_id": "a04ce696-c83d-44a8-b25d-4556547129a3",
+    "source": "musicbrainz",
+    "validated_with_track": "Rain & Green Noise - Loopable, No Fade",
+    "validated_by_spotify": true
+  },
+  "Falling In Reverse": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Falling in Reverse",
+    "musicbrainz_id": "e56ab1ae-1cfa-4d0e-b33b-af31bff677c7",
+    "source": "musicbrainz",
+    "validated_with_track": "God Is A Weapon",
+    "validated_by_spotify": true
+  },
+  "Justin Bieber": {
+    "found": true,
+    "origin_country_code": "CA",
+    "origin_country_name": "Canada",
+    "artist_name": "Justin Bieber",
+    "musicbrainz_id": "e0140a67-e4d1-4f13-8a01-364355bee46e",
+    "source": "musicbrainz",
+    "validated_with_track": "DAISIES",
+    "validated_by_spotify": true
+  },
+  "Clipse": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Clipse",
+    "musicbrainz_id": "e6424fa5-08d3-41c6-96f3-8549f733708c",
+    "source": "musicbrainz",
+    "validated_with_track": "Chains & Whips",
+    "validated_by_spotify": true
+  },
+  "BLACKPINK": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "BLACKPINK",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "JUMP"
+  },
+  "TRIANGLE DES BERMUDES": {
+    "found": true,
+    "origin_country_code": "CA",
+    "origin_country_name": "Canada",
+    "artist_name": "Bermudes",
+    "musicbrainz_id": "c7c27406-5d9e-4cdb-9762-a22076eb0224",
+    "source": "musicbrainz",
+    "validated_with_track": "Charger",
+    "validated_by_spotify": true
+  },
+  "Rossi.": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Vasco Rossi",
+    "musicbrainz_id": "3bf74908-e8b3-4158-8fae-4fd795bb4474",
+    "source": "musicbrainz",
+    "validated_with_track": "High On Me",
+    "validated_by_spotify": true
+  },
+  "JACKBOYS": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "JACKBOYS",
+    "musicbrainz_id": "55814ae1-f5aa-4481-9878-05d9faf98c5a",
+    "source": "musicbrainz",
+    "validated_with_track": "JB2 RADIO",
+    "validated_by_spotify": true
+  },
+  "SoFaygo": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "SoFaygo",
+    "musicbrainz_id": "654d48fb-4fe4-472d-81e6-039e54f2f27b",
+    "source": "musicbrainz",
+    "validated_with_track": "MM3",
+    "validated_by_spotify": true
+  },
+  "Niska": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Niska",
+    "genres": [
+      "french rap",
+      "pop urbaine",
+      "french r&b"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Adriano"
+  },
+  "Sheck Wes": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Sheck Wes",
+    "musicbrainz_id": "07ab04d4-bdbc-4c93-bfb2-457693a4ff94",
+    "source": "musicbrainz",
+    "validated_with_track": "ILMB (feat. Travis Scott)",
+    "validated_by_spotify": true
+  },
+  "Endspiel": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Duke Ellington and His Orchestra",
+    "musicbrainz_id": "c01557ad-d41e-4316-a285-605769e2ab3b",
+    "source": "musicbrainz",
+    "validated_by_spotify": true
+  },
+  "Travis Scott, Don Toliver & Waka Flocka Flame": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Waka Flocka Flame",
+    "musicbrainz_id": "59eda569-b380-4958-b98c-051d1667b3e1",
+    "source": "musicbrainz"
+  },
+  "Bleu Soleil": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Bleu Soleil",
+    "musicbrainz_id": "736ee88d-6b6d-4160-9484-a2c9ea5d3c04",
+    "source": "musicbrainz",
+    "validated_with_track": "Soleil Bleu",
+    "validated_by_spotify": true
+  },
+  "Los Dareyes De La Sierra": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Los Dareyes De La Sierra",
+    "genres": [
+      "corrido",
+      "corridos bélicos",
+      "corridos tumbados",
+      "sierreño",
+      "electro corridos",
+      "dembow belico",
+      "banda",
+      "música mexicana"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "corridos bélicos",
+    "validated_with_track": "Frecuencia"
+  },
+  "Olivia Dean": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Olivia Dean",
+    "musicbrainz_id": "15e0d608-0869-429b-898d-3d8db3ecedd5",
+    "source": "musicbrainz",
+    "validated_with_track": "Man I Need",
+    "validated_by_spotify": true
+  },
+  "Ozzy Osbourne": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Ozzy Osbourne",
+    "musicbrainz_id": "8aa5b65a-5b3c-4029-92bf-47a544356934",
+    "source": "musicbrainz",
+    "validated_with_track": "Crazy Train",
+    "validated_by_spotify": true
+  },
+  "Black Sabbath": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Black Sabbath",
+    "musicbrainz_id": "5182c1d9-c7d2-4dad-afa0-ccfeada921a8",
+    "source": "musicbrainz",
+    "validated_with_track": "Paranoid - 2009 Remaster",
+    "validated_by_spotify": true
+  },
+  "HUNTR/X": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "HUNTR/X",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "How It’s Done"
+  },
+  "LiSA": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "LiSA",
+    "genres": [
+      "anime",
+      "j-pop",
+      "j-rock"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "残酷な夜に輝け - Shine in the Cruel Night"
+  },
+  "YoungBoy Never Broke Again": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "YoungBoy Never Broke Again",
+    "musicbrainz_id": "127d8614-0876-4408-886c-6f110b047a78",
+    "source": "musicbrainz",
+    "validated_with_track": "Shot Callin",
+    "validated_by_spotify": true
+  },
+  "Asake": {
+    "found": true,
+    "origin_country_code": "NG",
+    "origin_country_name": "Nigeria",
+    "artist_name": "Asake",
+    "genres": [
+      "afrobeats",
+      "afrobeat",
+      "afropiano",
+      "afro adura",
+      "afropop",
+      "amapiano",
+      "afroswing",
+      "afro r&b"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "afrobeats",
+    "validated_with_track": "BADMAN GANGSTA"
+  },
+  "Tanishk Bagchi": {
+    "found": true,
+    "origin_country_code": "IN",
+    "origin_country_name": "India",
+    "artist_name": "Tanishk Bagchi",
+    "genres": [
+      "bollywood",
+      "hindi pop",
+      "desi",
+      "desi pop",
+      "gujarati garba"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "bollywood"
+  },
+  "Alfa": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Alfa",
+    "musicbrainz_id": "0339d1e8-0228-4432-a77d-3ad19642801a",
+    "source": "musicbrainz",
+    "validated_with_track": "A me mi piace",
+    "validated_by_spotify": true
+  },
+  "BILLA JOE": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "BILLA JOE",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "DON'T JUDGE"
+  },
+  "RK": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "RK",
+    "genres": [
+      "french rap",
+      "pop urbaine"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "VIANO"
+  },
+  "keshi": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "keshi",
+    "musicbrainz_id": "ee74db56-c264-4c23-9504-29e2d8078f36",
+    "source": "musicbrainz",
+    "validated_with_track": "WANTCHU",
+    "validated_by_spotify": true
+  },
+  "Ваня Дмитриенко": {
+    "found": true,
+    "origin_country_code": "RU",
+    "origin_country_name": "Russian Federation",
+    "artist_name": "Ваня Дмитриенко",
+    "musicbrainz_id": "3d392525-7405-428d-8ba3-180920afd11c",
+    "source": "musicbrainz",
+    "validated_with_track": "Шёлк",
+    "validated_by_spotify": true
+  },
+  "AiNA THE END": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "AiNA THE END",
+    "genres": [
+      "anime",
+      "j-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "革命道中 - On The Way"
+  },
+  "Doja Cat": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Doja Cat",
+    "musicbrainz_id": "5df62a88-cac9-490a-b62c-c7c88f4020f4",
+    "source": "musicbrainz",
+    "validated_with_track": "Jealous Type",
+    "validated_by_spotify": true
+  },
+  "Offset": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Offset",
+    "musicbrainz_id": "92631c53-91ed-48f5-a09d-a104ba69cdc7",
+    "source": "musicbrainz",
+    "validated_with_track": "Different Species (feat. Gunna)",
+    "validated_by_spotify": true
+  },
+  "Stray Kids": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "Stray Kids",
+    "genres": [
+      "k-pop",
+      "noise music"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "CEREMONY"
+  },
+  "Nina Chuba & makko": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Nina Chuba",
+    "musicbrainz_id": "eb4a63b5-6870-4082-b9f2-9f7a9f36b900",
+    "source": "musicbrainz"
+  },
+  "Blessd": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "Blessd",
+    "genres": [
+      "reggaeton",
+      "urbano latino"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton",
+    "validated_with_track": "YOGURCITO REMIX (feat. Kris R., ROA)"
+  },
+  "V $ X V PRiNCE": {
+    "found": true,
+    "origin_country_code": "RU",
+    "origin_country_name": "Russian Federation",
+    "artist_name": "V $ X V PRiNCE",
+    "musicbrainz_id": "5047877a-2471-417f-b5d9-289eef45d86d",
+    "source": "musicbrainz",
+    "validated_with_track": "Пусто",
+    "validated_by_spotify": true
+  },
+  "Morad": {
+    "found": true,
+    "origin_country_code": "ES",
+    "origin_country_name": "Spain",
+    "artist_name": "Morad",
+    "musicbrainz_id": "ebca1d88-3991-48e4-bd79-2f219f9c2342",
+    "source": "musicbrainz",
+    "validated_with_track": "Lamine",
+    "validated_by_spotify": true
+  },
+  "CORTIS": {
+    "found": true,
+    "origin_country_code": "KR",
+    "origin_country_name": "Korea, Republic of",
+    "artist_name": "CORTIS",
+    "genres": [
+      "k-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "k-pop",
+    "validated_with_track": "GO!"
+  },
+  "Snow Man": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "Snow Man",
+    "genres": [
+      "j-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "カリスマックス - CHARISMAX"
+  },
+  "OFFICIAL HIGE DANDISM": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "OFFICIAL HIGE DANDISM",
+    "genres": [
+      "j-pop",
+      "anime",
+      "j-rock"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "Pretender"
+  },
+  "Egor Kreed": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Kreed",
+    "musicbrainz_id": "266baee1-9453-4eeb-a2db-390102d9b7bf",
+    "source": "musicbrainz",
+    "validated_with_track": "3-е Сентября",
+    "validated_by_spotify": true
+  },
+  "Rels B": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Rels B",
+    "genres": [
+      "urbano latino",
+      "trap latino"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "urbano latino",
+    "validated_with_track": "TU VAS SIN (fav)"
+  },
+  "ZZ": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "ZZ",
+    "genres": [
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "4h44"
+  },
+  "GP Explorer": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "GP Explorer",
+    "genres": [
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Un monde à l'autre"
+  },
+  "La Rvfleuze": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "La Rvfleuze",
+    "genres": [
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Serrure #5"
+  },
+  "RAYE": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "RAYE",
+    "musicbrainz_id": "8be564c3-dfba-440b-af8c-4ffbceeef45e",
+    "source": "musicbrainz",
+    "validated_with_track": "WHERE IS MY HUSBAND!",
+    "validated_by_spotify": true
+  },
+  "d4vd": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "d4vd",
+    "musicbrainz_id": "d8e07579-ff5a-41f2-b7a7-c71880b8287a",
+    "source": "musicbrainz",
+    "validated_with_track": "Romantic Homicide",
+    "validated_by_spotify": true
+  },
+  "Tame Impala": {
+    "found": true,
+    "origin_country_code": "AU",
+    "origin_country_name": "Australia",
+    "artist_name": "Tame Impala",
+    "musicbrainz_id": "63aa26c3-d59b-4da4-84ac-716b54f1ef4d",
+    "source": "musicbrainz",
+    "validated_with_track": "Dracula",
+    "validated_by_spotify": true
+  },
+  "Tkandz": {
+    "found": false
+  },
+  "neguse.": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "neguse.",
+    "genres": [
+      "j-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "織姫とBABY"
+  },
+  "ELMAN": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Mischa Elman",
+    "musicbrainz_id": "f7824a6b-a63b-45a4-9ca5-d6616c3e5912",
+    "source": "musicbrainz",
+    "validated_with_track": "С неба",
+    "validated_by_spotify": true
+  },
+  "Junior H": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Junior H",
+    "genres": [
+      "corridos tumbados",
+      "corrido",
+      "corridos bélicos",
+      "sad sierreño",
+      "sierreño",
+      "música mexicana",
+      "banda"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "corridos tumbados",
+    "validated_with_track": "PIÉNSALO"
+  },
+  "Ernia": {
+    "found": true,
+    "origin_country_code": "IT",
+    "origin_country_name": "Italy",
+    "artist_name": "Ernia",
+    "genres": [
+      "italian trap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "italian trap",
+    "validated_with_track": "FELLINI (feat. Kid Yugi)"
+  },
+  "Natanael Cano": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Natanael Cano",
+    "genres": [
+      "corridos tumbados",
+      "corrido",
+      "corridos bélicos",
+      "sierreño",
+      "sad sierreño",
+      "electro corridos",
+      "música mexicana",
+      "banda"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "corridos tumbados",
+    "validated_with_track": "Perlas Negras"
+  },
+  "BOWKYLION": {
+    "found": true,
+    "origin_country_code": "TH",
+    "origin_country_name": "Thailand",
+    "artist_name": "BOWKYLION",
+    "musicbrainz_id": "bcac469d-7676-4266-89c6-4ab480a08746",
+    "source": "musicbrainz",
+    "validated_with_track": "ที่คั่นหนังสือ (Sometimes)",
+    "validated_by_spotify": true
+  },
+  "Violette Wautier": {
+    "found": true,
+    "origin_country_code": "TH",
+    "origin_country_name": "Thailand",
+    "artist_name": "Violette Wautier",
+    "musicbrainz_id": "f8281cd5-3eb1-47b5-bf1e-534a6ee86b90",
+    "source": "musicbrainz",
+    "validated_with_track": "wanna be yours (อยากให้เธอรัก)",
+    "validated_by_spotify": true
+  },
+  "P6ICK": {
+    "found": false
+  },
+  "Victor Mendivil": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Victor Mendivil",
+    "genres": [
+      "electro corridos",
+      "dembow belico",
+      "corrido",
+      "corridos tumbados",
+      "corridos bélicos"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "electro corridos",
+    "validated_with_track": "Orula"
+  },
+  "Bruno Mars": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Bruno Mars",
+    "musicbrainz_id": "afb680f2-b6eb-4cd7-a70b-a63b25c763d5",
+    "source": "musicbrainz",
+    "validated_with_track": "Just the Way You Are",
+    "validated_by_spotify": true
+  },
+  "Guy2Bezbar": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Guy2Bezbar",
+    "genres": [
+      "french rap",
+      "pop urbaine"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Big mama"
+  },
+  "disiz": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "disiz",
+    "genres": [
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "melodrama"
+  },
+  "SABI": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Sabi",
+    "musicbrainz_id": "2d8b6272-eb4c-4dca-903e-b8687785e00b",
+    "source": "musicbrainz",
+    "validated_with_track": "Базовый минимум",
+    "validated_by_spotify": true
+  },
+  "Favé": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Favé",
+    "genres": [
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Parle moi"
+  },
+  "Gur Sidhu": {
+    "found": true,
+    "origin_country_code": "IN",
+    "origin_country_name": "India",
+    "artist_name": "Gur Sidhu",
+    "genres": [
+      "punjabi pop",
+      "punjabi hip hop",
+      "bhangra"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "punjabi pop",
+    "validated_with_track": "Excuse Me"
+  },
+  "Rod Wave": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Rod Wave",
+    "musicbrainz_id": "cb3d3e49-bf08-4cdb-bfa8-4dc7c458cea1",
+    "source": "musicbrainz",
+    "validated_with_track": "Leavin",
+    "validated_by_spotify": true
+  },
+  "Yeat": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Yeat",
+    "musicbrainz_id": "9e6a6a2f-f696-4cc0-87f1-e4f712e46802",
+    "source": "musicbrainz",
+    "validated_with_track": "COMË N GO",
+    "validated_by_spotify": true
+  },
+  "Kid Cudi": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Kid Cudi",
+    "musicbrainz_id": "e0e1db18-f7ba-4dee-95ff-7ae8cf545460",
+    "source": "musicbrainz",
+    "validated_with_track": "Maui Wowie",
+    "validated_by_spotify": true
+  },
+  "Ella Langley": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Ella Langley",
+    "musicbrainz_id": "b16c0872-31a7-4db9-8569-0e3146fcecfc",
+    "source": "musicbrainz",
+    "validated_with_track": "Choosin' Texas",
+    "validated_by_spotify": true
+  },
+  "El Bogueto": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "El Bogueto",
+    "genres": [
+      "reggaeton mexa",
+      "reggaeton"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton mexa",
+    "validated_with_track": "Cuando No Era Cantante"
+  },
+  "Dave": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Dave",
+    "genres": [
+      "grime",
+      "uk grime",
+      "uk drill",
+      "drill"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "grime",
+    "validated_with_track": "Raindance (feat. Tems)"
+  },
+  "Tainy": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "Tainy",
+    "genres": [
+      "reggaeton"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton",
+    "validated_with_track": "MONSTRUO"
+  },
+  "RnBoi": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "RnBoi",
+    "genres": [
+      "french r&b",
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french r&b",
+    "validated_with_track": "MON BÉBÉ"
+  },
+  "Lily Allen": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Lily Allen",
+    "musicbrainz_id": "6e0c7c0e-cba5-4c2c-a652-38f71ef5785d",
+    "source": "musicbrainz",
+    "validated_with_track": "Pussy Palace",
+    "validated_by_spotify": true
+  },
+  "Megan Thee Stallion": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Megan Thee Stallion",
+    "musicbrainz_id": "ee27b2d8-648c-4a9d-a68c-e55066959975",
+    "source": "musicbrainz",
+    "validated_with_track": "LOVER GIRL",
+    "validated_by_spotify": true
+  },
+  "ROSALÍA": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "ROSALÍA",
+    "genres": [
+      "latin"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "latin",
+    "validated_with_track": "Berghain"
+  },
+  "Aymo": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Aymo",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "Bleib stark"
+  },
+  "Haftbefehl": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Haftbefehl",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "069"
+  },
+  "The Citizens of Halloween": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "The Beatles",
+    "musicbrainz_id": "b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d",
+    "source": "musicbrainz",
+    "validated_with_track": "This Is Halloween",
+    "validated_by_spotify": true
+  },
+  "Andrew Gold": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Andrew Gold",
+    "musicbrainz_id": "10876f5a-9ac7-49c7-a2b6-46a3f1ac3523",
+    "source": "musicbrainz",
+    "validated_with_track": "Spooky, Scary Skeletons - Undead Tombstone Remix",
+    "validated_by_spotify": true
+  },
+  "Ray Parker Jr.": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Ray Parker Jr.",
+    "musicbrainz_id": "af9c073c-f230-4527-8fcd-2338fe1e129e",
+    "source": "musicbrainz",
+    "validated_with_track": "Ghostbusters",
+    "validated_by_spotify": true
+  },
+  "Bobby \"Boris\" Pickett & The Crypt": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "The Beatles",
+    "musicbrainz_id": "b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d",
+    "source": "musicbrainz"
+  },
+  "Stevie Wonder": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Stevie Wonder",
+    "musicbrainz_id": "1ee18fb3-18a6-4c7f-8ba0-bc41cdd0462e",
+    "source": "musicbrainz",
+    "validated_with_track": "Superstition",
+    "validated_by_spotify": true
+  },
+  "Rockwell": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Rockwell",
+    "musicbrainz_id": "b7d224b3-a31c-4616-b69f-b6fcabd5cfbd",
+    "source": "musicbrainz",
+    "validated_with_track": "Somebody's Watching Me - Single Version",
+    "validated_by_spotify": true
+  },
+  "Eurythmics": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Eurythmics",
+    "musicbrainz_id": "b4d32cff-f19e-455f-86c4-f347d824ca61",
+    "source": "musicbrainz",
+    "validated_with_track": "Sweet Dreams (Are Made of This) - 2005 Remaster",
+    "validated_by_spotify": true
+  },
+  "Creedence Clearwater Revival": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Creedence Clearwater Revival",
+    "musicbrainz_id": "109958eb-a335-4c5e-907e-597ff4c6af46",
+    "source": "musicbrainz",
+    "validated_with_track": "Bad Moon Rising",
+    "validated_by_spotify": true
+  },
+  "Talking Heads": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Talking Heads",
+    "musicbrainz_id": "a94a7155-c79d-4409-9fcf-220cb0e4dc3a",
+    "source": "musicbrainz",
+    "validated_with_track": "Psycho Killer",
+    "validated_by_spotify": true
+  },
+  "The Rolling Stones": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "The Rolling Stones",
+    "musicbrainz_id": "b071f9fa-14b0-4217-8e97-eb41da73f598",
+    "source": "musicbrainz",
+    "validated_with_track": "Paint It, Black",
+    "validated_by_spotify": true
+  },
+  "Steve Miller Band": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Steve Miller Band",
+    "musicbrainz_id": "e57f0cac-4f56-473c-8d7e-d93f753fd586",
+    "source": "musicbrainz",
+    "validated_with_track": "Abracadabra",
+    "validated_by_spotify": true
+  },
+  "Television's Greatest Hits Band": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Television",
+    "musicbrainz_id": "490bde43-5edb-4a93-b3b3-7a0465fd8909",
+    "source": "musicbrainz",
+    "validated_with_track": "The Munsters",
+    "validated_by_spotify": true
+  },
+  "Blue Öyster Cult": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Blue Öyster Cult",
+    "musicbrainz_id": "c7423e0c-ab3e-4ab4-be10-cdff5a9d3062",
+    "source": "musicbrainz",
+    "validated_with_track": "(Don't Fear) The Reaper",
+    "validated_by_spotify": true
+  },
+  "Yan Block": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "Yan Block",
+    "musicbrainz_id": "21a16d37-08e0-44c0-a440-a509efcbd175",
+    "source": "musicbrainz",
+    "validated_with_track": "444 - Remix",
+    "validated_by_spotify": true
+  },
+  "Prem Dhillon": {
+    "found": true,
+    "origin_country_code": "IN",
+    "origin_country_name": "India",
+    "artist_name": "Prem Dhillon",
+    "genres": [
+      "punjabi pop",
+      "punjabi hip hop",
+      "bhangra"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "punjabi pop",
+    "validated_with_track": "Can't Be Us"
+  },
+  "Reinhard Mey": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Reinhard Mey",
+    "genres": [
+      "singer-songwriter",
+      "schlager",
+      "neue deutsche welle",
+      "german pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "neue deutsche welle",
+    "validated_with_track": "In meinem Garten"
+  },
+  "The Neighbourhood": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "The Neighbourhood",
+    "musicbrainz_id": "97b8d224-5660-419c-8dff-4b3bf0c33983",
+    "source": "musicbrainz",
+    "validated_with_track": "Sweater Weather",
+    "validated_by_spotify": true
+  },
+  "SIENNA SPIRO": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Spiro",
+    "musicbrainz_id": "ab4856de-1be0-4fd3-8d41-d4a1f3f3e0c4",
+    "source": "musicbrainz",
+    "validated_with_track": "Die On This Hill",
+    "validated_by_spotify": true
+  },
+  "Bizarrap": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Bizarrap",
+    "genres": [
+      "argentine trap",
+      "trap latino",
+      "urbano latino"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "trap latino",
+    "validated_with_track": "Daddy Yankee: Bzrp Music Sessions, Vol. 0/66"
+  },
+  "Orelsan": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Orelsan",
+    "genres": [
+      "french rap"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Soleil levant"
+  },
+  "HAVEN.": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Haven",
+    "musicbrainz_id": "60b03ae1-3bae-43f1-a27d-4e078e18552f",
+    "source": "musicbrainz",
+    "validated_with_track": "I Run",
+    "validated_by_spotify": true
+  },
+  "Rsko": {
+    "found": true,
+    "origin_country_code": "FR",
+    "origin_country_name": "France",
+    "artist_name": "Rsko",
+    "genres": [
+      "french rap",
+      "french r&b",
+      "pop urbaine"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "french rap",
+    "validated_with_track": "Daytona"
+  },
+  "Cody Johnson": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Cody Johnson",
+    "musicbrainz_id": "faabeed5-3dd0-4be5-aec5-e6486e68db2f",
+    "source": "musicbrainz",
+    "validated_with_track": "Travelin' Soldier",
+    "validated_by_spotify": true
+  },
+  "Aarne": {
+    "found": true,
+    "origin_country_code": "FI",
+    "origin_country_name": "Finland",
+    "artist_name": "Aarne Tenkanen",
+    "musicbrainz_id": "649b11d1-c766-40ae-9e7b-8ee182265e1b",
+    "source": "musicbrainz",
+    "validated_with_track": "SHOW EM",
+    "validated_by_spotify": true
+  },
+  "Lune": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Lune",
+    "genres": [
+      "german hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "ich vermisse dich."
+  },
+  "Kelly Clarkson": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Kelly Clarkson",
+    "musicbrainz_id": "d339efbb-77b9-4147-ba9e-59f2f24550b2",
+    "source": "musicbrainz",
+    "validated_with_track": "Underneath the Tree",
+    "validated_by_spotify": true
+  },
+  "MERO": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "MERO",
+    "genres": [
+      "german hip hop",
+      "turkish hip hop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "german hip hop",
+    "validated_with_track": "ICE"
+  },
+  "Tream": {
+    "found": true,
+    "origin_country_code": "DE",
+    "origin_country_name": "Germany",
+    "artist_name": "Tream",
+    "musicbrainz_id": "5ca7f34d-ca16-4dab-98b5-f9365dbbfc94",
+    "source": "musicbrainz",
+    "validated_with_track": "APRES SKI",
+    "validated_by_spotify": true
+  },
+  "Sia": {
+    "found": true,
+    "origin_country_code": "AU",
+    "origin_country_name": "Australia",
+    "artist_name": "Sia",
+    "musicbrainz_id": "2f548675-008d-4332-876c-108b0c7ab9c5",
+    "source": "musicbrainz",
+    "validated_with_track": "Snowman",
+    "validated_by_spotify": true
+  },
+  "Shakin' Stevens": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Shakin’ Stevens",
+    "musicbrainz_id": "e0195400-ad63-4a21-8d56-9a96647cb24e",
+    "source": "musicbrainz",
+    "validated_with_track": "Merry Christmas Everyone",
+    "validated_by_spotify": true
+  },
+  "Michael Bublé": {
+    "found": true,
+    "origin_country_code": "CA",
+    "origin_country_name": "Canada",
+    "artist_name": "Michael Bublé",
+    "musicbrainz_id": "611700cf-27f0-4dc9-ae80-c513a767853e",
+    "source": "musicbrainz",
+    "validated_with_track": "It's Beginning to Look a Lot like Christmas",
+    "validated_by_spotify": true
+  },
+  "José Feliciano": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "José Feliciano",
+    "musicbrainz_id": "3c004c98-aab6-4b63-a2df-e07c98e73b0a",
+    "source": "musicbrainz",
+    "validated_with_track": "Feliz Navidad",
+    "validated_by_spotify": true
+  },
+  "Andy Williams": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Andy Williams",
+    "musicbrainz_id": "57cb4257-9855-4a42-b1be-bfba1d9b520d",
+    "source": "musicbrainz",
+    "validated_with_track": "It's the Most Wonderful Time of the Year",
+    "validated_by_spotify": true
+  },
+  "The Pogues": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "The Pogues",
+    "musicbrainz_id": "d41a6875-b626-4c0f-89a1-aecb643d29ff",
+    "source": "musicbrainz",
+    "validated_with_track": "Fairytale of New York (feat. Kirsty MacColl)",
+    "validated_by_spotify": true
+  },
+  "NF": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "NF",
+    "musicbrainz_id": "5660a8c7-d0d9-4181-89b4-8e125328e31e",
+    "source": "musicbrainz",
+    "validated_with_track": "FEAR",
+    "validated_by_spotify": true
+  },
+  "Zara Larsson": {
+    "found": true,
+    "origin_country_code": "SE",
+    "origin_country_name": "Sweden",
+    "artist_name": "Zara Larsson",
+    "musicbrainz_id": "134e6410-6954-45d1-bd4a-0f2d2ad5471d",
+    "source": "musicbrainz",
+    "validated_with_track": "Lush Life",
+    "validated_by_spotify": true
+  },
+  "EsDeeKid": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "EsDeeKid",
+    "musicbrainz_id": "3d253cbd-fb66-4752-a8d1-f9b0db75bcea",
+    "source": "musicbrainz",
+    "validated_with_track": "Phantom",
+    "validated_by_spotify": true
+  },
+  "KANA-BOON": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "KANA-BOON",
+    "genres": [
+      "anime",
+      "j-rock",
+      "j-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-rock",
+    "validated_with_track": "シルエット"
+  },
+  "My Hair is Bad": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "My Hair is Bad",
+    "genres": [
+      "j-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "Iindesuka?"
+  },
+  "SEKAI NO OWARI": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "SEKAI NO OWARI",
+    "genres": [
+      "j-pop",
+      "anime"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "Saidaikouyakusu"
+  },
+  "Hiroji Miyamoto": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "Hiroji Miyamoto",
+    "genres": [
+      "kayokyoku",
+      "j-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "Oshakashama"
+  },
+  "Mone Kamishiraishi": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "Mone Kamishiraishi",
+    "genres": [
+      "j-pop"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "25kome No Senshokutai"
+  },
+  "ZUTOMAYO": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "ZUTOMAYO",
+    "genres": [
+      "j-pop",
+      "j-rock",
+      "anime",
+      "japanese indie"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "Yushinron"
+  },
+  "ヨルシカ": {
+    "found": true,
+    "origin_country_code": "JP",
+    "origin_country_name": "Japan",
+    "artist_name": "ヨルシカ",
+    "genres": [
+      "j-pop",
+      "j-rock",
+      "japanese indie",
+      "anime"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "j-pop",
+    "validated_with_track": "DARMA GRAND PRIX"
+  },
+  "Maluma": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "Maluma",
+    "genres": [
+      "reggaeton",
+      "latin",
+      "urbano latino"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton",
+    "validated_with_track": "Hawái"
+  },
+  "CNCO": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "CNCO",
+    "musicbrainz_id": "c2258df3-cfce-4dec-a721-33ca87c1be8f",
+    "source": "musicbrainz",
+    "validated_with_track": "Reggaetón Lento (Remix)",
+    "validated_by_spotify": true
+  },
+  "Chris Jedi": {
+    "found": true,
+    "origin_country_code": "GB",
+    "origin_country_name": "United Kingdom",
+    "artist_name": "Chris Rea",
+    "musicbrainz_id": "c707b37e-cb5c-4694-be4d-46beefcb2475",
+    "source": "musicbrainz",
+    "validated_with_track": "Ahora Dice",
+    "validated_by_spotify": true
+  },
+  "Danny Ocean": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "Danny Ocean",
+    "genres": [
+      "reggaeton"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton"
+  },
+  "Wisin": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "Wisin & Yandel",
+    "genres": [
+      "reggaeton",
+      "urbano latino"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton"
+  },
+  "Enrique Iglesias": {
+    "found": true,
+    "origin_country_code": "MX",
+    "origin_country_name": "Mexico",
+    "artist_name": "Enrique Iglesias",
+    "genres": [
+      "latin pop",
+      "latin"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "latin pop"
+  },
+  "Nicky Jam": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "Nicky Jam",
+    "genres": [
+      "reggaeton",
+      "latin"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton"
+  },
+  "Ozuna": {
+    "found": false
+  },
+  "Ricky Martin": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "Ricky Martin",
+    "musicbrainz_id": "70ea63ea-70dc-4b63-951a-2c249d2b3b0a",
+    "source": "musicbrainz"
+  },
+  "Daddy Yankee": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "Daddy Yankee",
+    "genres": [
+      "reggaeton",
+      "latin"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton"
+  },
+  "Shakira": {
+    "found": true,
+    "origin_country_code": "CO",
+    "origin_country_name": "Colombia",
+    "artist_name": "Shakira",
+    "musicbrainz_id": "bf24ca37-25f4-4e34-9aec-460b94364cfc",
+    "source": "musicbrainz"
+  },
+  "Jason Derulo": {
+    "found": false
+  },
+  "Pitbull & J Balvin": {
+    "found": true,
+    "origin_country_code": "US",
+    "origin_country_name": "United States",
+    "artist_name": "Pitbull",
+    "musicbrainz_id": "d262ea27-3ffe-40f7-b922-85c42d625e67",
+    "source": "musicbrainz"
+  },
+  "Charlie Puth": {
+    "found": false
+  },
+  "Carlos Vives": {
+    "found": false
+  },
+  "The Chainsmokers & Coldplay": {
+    "found": false
+  },
+  "Shawn Mendes": {
+    "found": false
+  },
+  "Piso 21": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "Piso 21",
+    "genres": [
+      "reggaeton",
+      "colombian pop",
+      "pop urbano"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton"
+  },
+  "DJ Khaled": {
+    "found": false
+  },
+  "Zion & Lennox": {
+    "found": true,
+    "origin_country_code": "PR",
+    "origin_country_name": "Puerto Rico",
+    "artist_name": "Zion & Lennox",
+    "genres": [
+      "reggaeton",
+      "latin"
+    ],
+    "source": "spotify_genres",
+    "deduced_from_genre": "reggaeton"
+  },
+  "Chino & Nacho": {
+    "found": false
+  }
+}
