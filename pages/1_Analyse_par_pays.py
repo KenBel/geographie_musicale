@@ -1,9 +1,9 @@
 import plotly.express as px
 import streamlit as st
 
-from src.queries.common import format_int, to_date_params
+from src.queries import country as country_queries
+from src.queries.common import format_int
 from src.ui.layout import kpi, render_global_filters, render_sidebar, setup_app
-from src.utils.db import run_query
 
 # ---------------------------------------------------------
 # CONFIG PAGE
@@ -19,11 +19,42 @@ st.title("🌍 Explorer par pays")
 st.caption("Comprendre un marché: les titres qui dominent, les artistes moteurs, les genres, et la tendance.")
 
 
+# ---------------------------------------------------------
+# QUERY WRAPPERS
+# ---------------------------------------------------------
 @st.cache_data(ttl=3600)
 def get_countries():
-    return run_query(
-        "SELECT country_id, country_code, country_name FROM dim_country ORDER BY country_name"
-    )
+    return country_queries.get_countries()
+
+
+@st.cache_data(ttl=3600)
+def get_country_kpis(country_id: int, date_range):
+    return country_queries.get_country_kpis(country_id, date_range)
+
+
+@st.cache_data(ttl=3600)
+def get_top_tracks(country_id: int, date_range, limit: int = 50):
+    return country_queries.get_top_tracks(country_id, date_range, limit)
+
+
+@st.cache_data(ttl=3600)
+def get_top_artists(country_id: int, date_range, limit: int = 15):
+    return country_queries.get_top_artists(country_id, date_range, limit)
+
+
+@st.cache_data(ttl=3600)
+def get_top_genres(country_id: int, date_range, limit: int = 15):
+    return country_queries.get_top_genres(country_id, date_range, limit)
+
+
+@st.cache_data(ttl=3600)
+def get_time_evolution(country_id: int, date_range):
+    return country_queries.get_time_evolution(country_id, date_range)
+
+
+# ---------------------------------------------------------
+# PAGE LOGIC
+# ---------------------------------------------------------
 
 
 df_countries = get_countries()
@@ -47,26 +78,6 @@ country_id = int(country_row["country_id"])
 
 st.divider()
 
-
-@st.cache_data(ttl=3600)
-def get_country_kpis(country_id: int, date_range):
-    d = to_date_params(date_range)
-    sql = """
-        SELECT
-          SUM(fc.streams) AS total_streams,
-          COUNT(DISTINCT fc.track_id) AS nb_tracks,
-          COUNT(DISTINCT dt.artist_id) AS nb_artists,
-          COUNT(DISTINCT tg.genre_id) AS nb_genres,
-          MIN(fc.chart_rank) AS best_rank
-        FROM fact_chart fc
-        JOIN dim_track dt ON dt.track_id = fc.track_id
-        LEFT JOIN track_genre tg ON tg.track_id = fc.track_id
-        WHERE fc.country_id = ?
-          AND date(fc.chart_date) BETWEEN date(?) AND date(?)
-    """
-    return run_query(sql, params=(int(country_id), d.start, d.end))
-
-
 kpi_df = get_country_kpis(country_id, filters.date_range)
 if not kpi_df.empty:
     row = kpi_df.iloc[0]
@@ -85,30 +96,6 @@ if not kpi_df.empty:
 
 st.subheader("Top titres")
 st.caption("Top titres agrégés sur la période sélectionnée.")
-
-
-@st.cache_data(ttl=3600)
-def get_top_tracks(country_id: int, date_range, limit: int = 50):
-    d = to_date_params(date_range)
-    sql = """
-        SELECT dt.title AS titre,
-               da.artist_name AS artiste,
-               MIN(dg.name) AS genre,
-               dt.image_url AS cover,
-               SUM(fc.streams) AS streams
-        FROM fact_chart fc
-        JOIN dim_track dt ON dt.track_id = fc.track_id
-        JOIN dim_artist da ON da.artist_id = dt.artist_id
-        LEFT JOIN track_genre tg ON tg.track_id = dt.track_id
-        LEFT JOIN dim_genre dg ON dg.genre_id = tg.genre_id
-        WHERE fc.country_id = ?
-          AND date(fc.chart_date) BETWEEN date(?) AND date(?)
-        GROUP BY dt.track_id, dt.title, da.artist_id, da.artist_name, dt.image_url
-        ORDER BY streams DESC
-        LIMIT ?
-    """
-    return run_query(sql, params=(int(country_id), d.start, d.end, int(limit)))
-
 
 df_top = get_top_tracks(country_id, filters.date_range, limit=50)
 if df_top.empty:
@@ -141,23 +128,6 @@ with col_a:
     st.subheader("Artistes moteurs")
     st.caption("Nombre d'apparitions dans le chart (proxy de présence).")
 
-    @st.cache_data(ttl=3600)
-    def get_top_artists(country_id: int, date_range, limit: int = 15):
-        d = to_date_params(date_range)
-        sql = """
-            SELECT da.artist_name AS artiste,
-                   COUNT(*) AS apparitions
-            FROM fact_chart fc
-            JOIN dim_track dt ON dt.track_id = fc.track_id
-            JOIN dim_artist da ON da.artist_id = dt.artist_id
-            WHERE fc.country_id = ?
-              AND date(fc.chart_date) BETWEEN date(?) AND date(?)
-            GROUP BY da.artist_id, da.artist_name
-            ORDER BY apparitions DESC
-            LIMIT ?
-        """
-        return run_query(sql, params=(int(country_id), d.start, d.end, int(limit)))
-
     df_art = get_top_artists(country_id, filters.date_range)
     if df_art.empty:
         st.info("Pas de données.")
@@ -177,23 +147,6 @@ with col_a:
 with col_b:
     st.subheader("Genres dominants")
     st.caption("Nombre d'occurrences dans le chart.")
-
-    @st.cache_data(ttl=3600)
-    def get_top_genres(country_id: int, date_range, limit: int = 15):
-        d = to_date_params(date_range)
-        sql = """
-            SELECT dg.name  AS genre,
-                   COUNT(*) AS occurrences
-            FROM fact_chart fc
-            JOIN track_genre tg ON tg.track_id = fc.track_id
-            JOIN dim_genre dg ON dg.genre_id = tg.genre_id
-            WHERE fc.country_id = ?
-              AND date(fc.chart_date) BETWEEN date(?) AND date(?)
-            GROUP BY dg.genre_id, dg.name
-            ORDER BY occurrences DESC
-            LIMIT ?
-        """
-        return run_query(sql, params=(int(country_id), d.start, d.end, int(limit)))
 
     df_gen = get_top_genres(country_id, filters.date_range)
     if df_gen.empty:
@@ -215,22 +168,6 @@ st.divider()
 
 st.subheader("Tendance dans le temps")
 st.caption("Évolution des streams estimés (tous titres confondus).")
-
-
-@st.cache_data(ttl=3600)
-def get_time_evolution(country_id: int, date_range):
-    d = to_date_params(date_range)
-    sql = """
-        SELECT date(fc.chart_date) AS chart_date,
-               SUM(fc.streams) AS total_streams
-        FROM fact_chart fc
-        WHERE fc.country_id = ?
-          AND date(fc.chart_date) BETWEEN date(?) AND date(?)
-        GROUP BY date(fc.chart_date)
-        ORDER BY date(fc.chart_date)
-    """
-    return run_query(sql, params=(int(country_id), d.start, d.end))
-
 
 df_time = get_time_evolution(country_id, filters.date_range)
 if df_time.empty:

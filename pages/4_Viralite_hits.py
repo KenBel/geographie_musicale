@@ -2,9 +2,9 @@ import plotly.express as px
 import pycountry
 import streamlit as st
 
-from src.queries.common import format_int, to_date_params
+from src.queries import track as track_queries
+from src.queries.common import format_int
 from src.ui.layout import kpi, render_global_filters, render_sidebar, setup_app
-from src.utils.db import make_in_clause, run_query
 
 # ---------------------------------------------------------
 # CONFIG PAGE
@@ -26,16 +26,7 @@ def iso2_to_iso3(code: str):
 
 @st.cache_data(ttl=3600)
 def get_tracks():
-    return run_query(
-        """
-        SELECT dt.track_id,
-               dt.title,
-               da.artist_name
-        FROM dim_track dt
-        JOIN dim_artist da ON da.artist_id = dt.artist_id
-        ORDER BY dt.title
-        """
-    )
+    return track_queries.get_tracks()
 
 
 tracks = get_tracks()
@@ -50,30 +41,10 @@ track_label = st.selectbox("Titre", tracks["label"].tolist())
 track_id = int(tracks.loc[tracks["label"] == track_label, "track_id"].iloc[0])
 track_name = track_label
 
-d = to_date_params(filters.date_range)
-clause, in_params = make_in_clause(filters.countries)
-
 
 @st.cache_data(ttl=3600)
 def get_track_rows(track_id: int, date_range, country_ids: list[int]):
-    d = to_date_params(date_range)
-    clause, in_params = make_in_clause(country_ids)
-    sql = f"""
-        SELECT dc.country_id,
-               dc.country_name,
-               dc.country_code,
-               fc.chart_date,
-               fc.streams,
-               fc.chart_rank
-        FROM fact_chart fc
-        JOIN dim_country dc ON dc.country_id = fc.country_id
-        WHERE fc.track_id = ?
-          AND date(fc.chart_date) BETWEEN date(?) AND date(?)
-          AND fc.country_id IN {clause}
-        ORDER BY fc.chart_date
-    """
-    params = (int(track_id), d.start, d.end, *in_params)
-    return run_query(sql, params=params)
+    return track_queries.get_track_rows(track_id, date_range, country_ids)
 
 
 df = get_track_rows(track_id, filters.date_range, filters.countries)
@@ -85,22 +56,7 @@ if df.empty:
 # KPI
 # ---------------------------------------------------------
 
-kpi_df = run_query(
-    f"""
-    SELECT
-      SUM(fc.streams) AS total_streams,
-      COUNT(DISTINCT fc.country_id) AS nb_countries,
-      COUNT(DISTINCT date(fc.chart_date)) AS nb_dates,
-      MIN(fc.chart_rank) AS best_rank,
-      MIN(date(fc.chart_date)) AS first_day,
-      MAX(date(fc.chart_date)) AS last_day
-    FROM fact_chart fc
-    WHERE fc.track_id = ?
-      AND date(fc.chart_date) BETWEEN date(?) AND date(?)
-      AND fc.country_id IN {clause}
-    """,
-    params=(int(track_id), d.start, d.end, *in_params),
-)
+kpi_df = track_queries.get_track_kpis(track_id, filters.date_range, filters.countries)
 
 if not kpi_df.empty:
     r = kpi_df.iloc[0]

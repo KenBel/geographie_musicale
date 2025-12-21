@@ -2,9 +2,9 @@ import pycountry
 import streamlit as st
 
 from my_component import globe_component
+from src.queries import globe as globe_queries
 from src.ui.layout import hero, kpi, render_global_filters, render_sidebar, setup_app
 from src.utils.config import GEO_COUNTRIES_GEOJSON_PATH
-from src.utils.db import make_in_clause, run_query
 from src.utils.geojson_centroids import load_country_centroids
 
 # ---------------------------------------------------------
@@ -47,7 +47,7 @@ filters = render_global_filters(default_all_countries=True)
 
 hero(
     "Globe 3D • Story (Lite)",
-    "Une version ultra-fluide: on limite le nombre de pays, d'arcs et de jours envoyés au navigateur.",
+    "Visualisation fluide de la propagation géographique d'un titre musical dans le temps sur un globe 3D interactif.",
 )
 
 # ---------------------------------------------------------
@@ -57,19 +57,7 @@ hero(
 
 @st.cache_data(ttl=3600)
 def get_all_tracks():
-    # Only tracks that exist in fact_chart, to avoid empty selections.
-    return run_query(
-        """
-        SELECT dt.track_id,
-               dt.title,
-               da.artist_name
-        FROM fact_chart fc
-        JOIN dim_track dt  ON dt.track_id = fc.track_id
-        JOIN dim_artist da ON da.artist_id = dt.artist_id
-        GROUP BY dt.track_id, dt.title, da.artist_id, da.artist_name
-        ORDER BY dt.title
-        """
-    )
+    return globe_queries.get_all_tracks()
 
 
 @st.cache_data(ttl=3600)
@@ -79,67 +67,17 @@ def get_country_coords():
 
 @st.cache_data(ttl=600)
 def get_track_info(track_id: int):
-    return run_query(
-        """
-        SELECT dt.title,
-               da.artist_name,
-               da.origin_country_code
-        FROM dim_track dt
-        JOIN dim_artist da ON da.artist_id = dt.artist_id
-        WHERE dt.track_id = ?
-        """,
-        params=(int(track_id),),
-    )
+    return globe_queries.get_track_info(track_id)
 
 
 @st.cache_data(ttl=600)
 def get_track_top_countries(track_id: int, date_range, country_ids: list[int], limit: int):
-    """Find top countries by total streams for this track within the filter range.
-
-    We use this to cap payload and keep client smooth.
-    """
-    clause, in_params = make_in_clause(country_ids)
-    sql = f"""
-        SELECT fc.country_id,
-               dc.country_code,
-               dc.country_name,
-               SUM(fc.streams) AS total_streams
-        FROM fact_chart fc
-        JOIN dim_country dc ON dc.country_id = fc.country_id
-        WHERE fc.track_id = ?
-          AND date(fc.chart_date) BETWEEN date(?) AND date(?)
-          AND fc.country_id IN {clause}
-        GROUP BY fc.country_id, dc.country_code, dc.country_name
-        ORDER BY total_streams DESC
-        LIMIT ?
-    """
-    params = (int(track_id), str(date_range[0]), str(date_range[1]), *in_params, int(limit))
-    return run_query(sql, params=params)
+    return globe_queries.get_track_top_countries(track_id, date_range, country_ids, limit)
 
 
 @st.cache_data(ttl=600)
 def get_track_timeline_lite(track_id: int, date_range, country_ids: list[int]):
-    """Daily timeline for the track, aggregated by day+country.
-
-    This is the heaviest query. We keep it strict on:
-    - only selected countries (already capped to top countries)
-    - only selected date range
-    """
-    clause, in_params = make_in_clause(country_ids)
-    sql = f"""
-        SELECT date(fc.chart_date) AS chart_date,
-               dc.country_code,
-               SUM(fc.streams) AS streams
-        FROM fact_chart fc
-        JOIN dim_country dc ON dc.country_id = fc.country_id
-        WHERE fc.track_id = ?
-          AND date(fc.chart_date) BETWEEN date(?) AND date(?)
-          AND fc.country_id IN {clause}
-        GROUP BY date(fc.chart_date), dc.country_id, dc.country_code
-        ORDER BY date(fc.chart_date)
-    """
-    params = (int(track_id), str(date_range[0]), str(date_range[1]), *in_params)
-    return run_query(sql, params=params)
+    return globe_queries.get_track_timeline_lite(track_id, date_range, country_ids)
 
 
 # ---------------------------------------------------------
@@ -377,3 +315,4 @@ globe_component(
     height=820,
     debug=False,
 )
+

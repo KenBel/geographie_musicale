@@ -1,7 +1,7 @@
 import streamlit as st
 
+from src.queries import dashboard as dashboard_queries
 from src.ui.layout import hero, kpi, render_global_filters, render_sidebar, setup_app
-from src.utils.db import make_in_clause, run_query
 
 # ---------------------------------------------------------
 # CONFIGURATION DE LA PAGE
@@ -21,148 +21,27 @@ hero(
 
 @st.cache_data(ttl=3600)
 def get_global_stats(country_ids: list[int], date_range):
-    """Global KPI stats.
-
-    Notes:
-    - total_streams/date_min/date_max are read from aggregates (fast)
-    - distinct counts still need base tables, but we restrict them tightly by day+country to leverage indexes
-    """
-    clause, in_params = make_in_clause(country_ids)
-
-    # Fast totals from aggregates
-    sql = f"""
-        WITH day_scope AS (
-          SELECT chart_day
-          FROM fact_day_country
-          WHERE chart_day BETWEEN ? AND ?
-            AND country_id IN {clause}
-          GROUP BY chart_day
-        ),
-        totals AS (
-          SELECT
-            (SELECT MIN(chart_day) FROM day_scope) AS date_min,
-            (SELECT MAX(chart_day) FROM day_scope) AS date_max,
-            (SELECT SUM(total_streams)
-             FROM fact_day_country
-             WHERE chart_day BETWEEN ? AND ?
-               AND country_id IN {clause}) AS total_streams
-        ),
-        scoped_fact AS (
-          SELECT track_id, country_id
-          FROM fact_chart
-          WHERE substr(chart_date,1,10) BETWEEN ? AND ?
-            AND country_id IN {clause}
-        )
-        SELECT
-          (SELECT COUNT(DISTINCT track_id) FROM scoped_fact) AS nb_tracks,
-          (SELECT COUNT(DISTINCT dt.artist_id)
-           FROM scoped_fact sf
-           JOIN dim_track dt ON dt.track_id = sf.track_id) AS nb_artists,
-          (SELECT COUNT(DISTINCT country_id) FROM scoped_fact) AS nb_countries,
-          (SELECT COUNT(DISTINCT tg.genre_id)
-           FROM scoped_fact sf
-           JOIN track_genre tg ON tg.track_id = sf.track_id) AS nb_genres,
-          (SELECT date_min FROM totals) AS date_min,
-          (SELECT date_max FROM totals) AS date_max,
-          (SELECT total_streams FROM totals) AS total_streams,
-          (SELECT AVG(popularity) FROM dim_track WHERE popularity IS NOT NULL) AS avg_popularity
-    """
-
-    params = (
-        # day_scope
-        str(date_range[0]), str(date_range[1]), *in_params,
-        # totals
-        str(date_range[0]), str(date_range[1]), *in_params,
-        # scoped_fact
-        str(date_range[0]), str(date_range[1]), *in_params,
-    )
-
-    return run_query(sql, params=params)
+    return dashboard_queries.get_global_stats(country_ids, date_range)
 
 
 @st.cache_data(ttl=3600)
 def get_streams_over_time(country_ids: list[int], date_range):
-    clause, in_params = make_in_clause(country_ids)
-
-    # Fast path via aggregates (fact_day_country)
-    sql = f"""
-        SELECT chart_day AS chart_date, SUM(total_streams) AS total_streams
-        FROM fact_day_country
-        WHERE chart_day BETWEEN ? AND ?
-          AND country_id IN {clause}
-        GROUP BY chart_day
-        ORDER BY chart_day
-    """
-    params = (str(date_range[0]), str(date_range[1]), *in_params)
-    return run_query(sql, params=params)
+    return dashboard_queries.get_streams_over_time(country_ids, date_range)
 
 
 @st.cache_data(ttl=3600)
 def get_top_countries(date_range, limit: int = 12):
-    # Fast path via aggregates (fact_day_country)
-    sql = """
-        SELECT dc.country_name AS pays, SUM(fdc.total_streams) AS streams
-        FROM fact_day_country fdc
-        JOIN dim_country dc ON dc.country_id = fdc.country_id
-        WHERE fdc.chart_day BETWEEN ? AND ?
-        GROUP BY dc.country_id, dc.country_name
-        ORDER BY streams DESC
-        LIMIT ?
-    """
-    params = (str(date_range[0]), str(date_range[1]), int(limit))
-    return run_query(sql, params=params)
+    return dashboard_queries.get_top_countries(date_range, limit)
 
 
 @st.cache_data(ttl=3600)
 def get_top_genres(country_ids: list[int], date_range, limit: int = 12):
-    clause, in_params = make_in_clause(country_ids)
-
-    # Fast path via aggregates (fact_day_country_genre)
-    sql = f"""
-        SELECT dg.name AS genre, SUM(fdg.total_streams) AS streams
-        FROM fact_day_country_genre fdg
-        JOIN dim_genre dg ON dg.genre_id = fdg.genre_id
-        WHERE fdg.chart_day BETWEEN ? AND ?
-          AND fdg.country_id IN {clause}
-        GROUP BY dg.genre_id, dg.name
-        ORDER BY streams DESC
-        LIMIT ?
-    """
-    params = (str(date_range[0]), str(date_range[1]), *in_params, int(limit))
-    return run_query(sql, params=params)
+    return dashboard_queries.get_top_genres(country_ids, date_range, limit)
 
 
 @st.cache_data(ttl=3600)
 def get_last_date_top_tracks(country_ids: list[int], date_range, limit: int = 10):
-    clause, in_params = make_in_clause(country_ids)
-
-    # Fast path via aggregates (fact_day_country_track)
-    sql = f"""
-        WITH last_day AS (
-          SELECT MAX(chart_day) AS d
-          FROM fact_day_country
-          WHERE chart_day BETWEEN ? AND ?
-            AND country_id IN {clause}
-        )
-        SELECT dt.title AS titre,
-               da.artist_name AS artiste,
-               SUM(fdct.total_streams) AS streams
-        FROM fact_day_country_track fdct
-        JOIN last_day ld ON ld.d = fdct.chart_day
-        JOIN dim_track dt ON dt.track_id = fdct.track_id
-        JOIN dim_artist da ON da.artist_id = dt.artist_id
-        WHERE fdct.country_id IN {clause}
-        GROUP BY dt.track_id, dt.title, da.artist_id, da.artist_name
-        ORDER BY streams DESC
-        LIMIT ?
-    """
-
-    params = (
-        str(date_range[0]), str(date_range[1]), *in_params,
-        *in_params,
-        int(limit),
-    )
-    return run_query(sql, params=params)
+    return dashboard_queries.get_last_date_top_tracks(country_ids, date_range, limit)
 
 stats_df = get_global_stats(filters.countries, filters.date_range)
 if stats_df.empty:

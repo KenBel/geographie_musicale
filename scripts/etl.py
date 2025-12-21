@@ -35,6 +35,9 @@ import sys
 from dataclasses import dataclass
 from datetime import datetime
 
+# Do not import duckdb here: allow commands like --help or pure scraping/cleaning to run
+# even if DB deps are not installed yet. DB access will import lazily via config.get_db_connection.
+
 # Make sure project root is importable when running this script directly.
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if PROJECT_ROOT not in sys.path:
@@ -181,10 +184,10 @@ def step_db_reset() -> None:
 
 
 def step_db_vacuum() -> None:
-    """Compact sqlite file after deletes/resets."""
+    """Optimize DuckDB file (equivalent of VACUUM/ANALYZE)."""
     conn = config.get_db_connection()
     try:
-        conn.execute("VACUUM")
+        conn.execute("PRAGMA optimize")
         conn.commit()
     finally:
         conn.close()
@@ -259,17 +262,17 @@ def _build_parser() -> argparse.ArgumentParser:
     p_spotify.add_argument("--wait", action="store_true", help="Actually wait on rate limit instead of stopping")
     p_spotify.add_argument("--skip-genres", action="store_true", help="Skip artist genre lookup (fewer API calls)")
 
-    sub.add_parser("init-db", help="Create SQLite schema (tables + indexes)")
+    sub.add_parser("init-db", help="Create DuckDB schema (tables + indexes)")
 
-    p_load = sub.add_parser("load-db", help="Load processed CSV into SQLite")
+    p_load = sub.add_parser("load-db", help="Load processed CSV into DuckDB")
     p_load.add_argument("--mode", choices=["append", "replace"], default="append", help="append = incremental, replace = full reload")
     p_load.add_argument("--start-date", default=None, help="YYYY-MM-DD (optional filter, for backfills)")
     p_load.add_argument("--end-date", default=None, help="YYYY-MM-DD (optional filter, for backfills)")
 
-    sub.add_parser("artists", help="Enrich artist origins and update SQLite")
+    sub.add_parser("artists", help="Enrich artist origins and update DuckDB")
 
-    sub.add_parser("db-reset", help="Drop all tables and recreate the SQLite schema")
-    sub.add_parser("db-vacuum", help="VACUUM the SQLite database file")
+    sub.add_parser("db-reset", help="Drop all tables and recreate the DuckDB schema")
+    sub.add_parser("db-vacuum", help="Optimize the DuckDB database file")
 
     p_update = sub.add_parser("update", help="Backfill/update only a missing date range (incremental)")
     p_update.add_argument("--start-date", required=True, help="YYYY-MM-DD")
