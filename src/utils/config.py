@@ -1,12 +1,13 @@
 import os
-import sqlite3
+# DuckDB is imported lazily inside get_db_connection to allow non-DB commands (e.g., --help) to run
+# even if the dependency is not yet installed.
 
 from dotenv import load_dotenv
 
 load_dotenv()
 
 # --- Runtime DB ---
-DB_PATH = os.getenv("DB_PATH", "data/geographie_musicale.sqlite")
+DB_PATH = os.getenv("DB_PATH", "data/geographie_musicale.duckdb")
 
 # --- ETL paths (defaults) ---
 RAW_APPLE_CSV_PATH = os.getenv("RAW_APPLE_CSV_PATH", "data/raw/apple_music_data.csv")
@@ -44,7 +45,11 @@ def get_spotify_credentials() -> tuple[str, str]:
 
 
 def get_db_connection():
-    conn = sqlite3.connect(DB_PATH, check_same_thread=False)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON")
+    # DuckDB is embedded/serverless; path persists data, ':memory:' would be ephemeral
+    try:
+        import duckdb
+    except ImportError as exc:
+        raise ImportError("duckdb n'est pas installé. Exécutez `pip install -r requirements.txt`. ") from exc
+
+    conn = duckdb.connect(DB_PATH)
     return conn
