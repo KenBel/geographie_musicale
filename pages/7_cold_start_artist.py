@@ -73,13 +73,14 @@ def search_artist_spotify(sp: spotipy.Spotify, name: str) -> dict | None:
 # ---------------------------------------------------------
 # UI - Recherche Spotify
 # ---------------------------------------------------------
-col1, col2 = st.columns([2, 1])
+col1, col2 = st.columns([2, 1], vertical_alignment="center")
 
 with col1:
     artist_input = st.text_input("Nom de l'artiste :", value="")
 
 with col2:
-    fetch = st.button("🔎 Rechercher sur Spotify", width="stretch")
+    col2.space()
+    fetch = st.button("🔎 Rechercher sur Spotify", use_container_width=True)
 
 # Stockage état (session_state)
 if "spotify_artist" not in st.session_state:
