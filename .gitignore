@@ -6,6 +6,7 @@
 data/processed/apple_music_long.csv
 data/raw/apple_music_data.csv
 data/geographie_musicale.sqlite
+data/geographie_musicale.duckdb
 
 ### JupyterNotebooks ###
 # gitignore template for Jupyter Notebooks
