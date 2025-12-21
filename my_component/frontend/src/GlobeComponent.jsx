@@ -243,7 +243,7 @@ const GlobeComponent = (props) => {
                     className="globe-header"
                 >
                     <h2 className="globe-title">{title}</h2>
-                    <p className="globe-description">{description}</p>
+                    {/*<p className="globe-description">{description}</p>*/}
                     {simulateMusic && currentWave > 0 && (
                         <div className="wave-indicator">
                             🎵 Vague {currentWave} en propagation...
