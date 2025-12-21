@@ -14,66 +14,19 @@ APPLE_LONG_PATH = APPLE_LONG_CSV_PATH
 ENRICHED_PATH = ENRICHED_TRACKS_CSV_PATH
 
 
-def load_dataframes(apple_long_path: str | None = None, enriched_path: str | None = None):
-    df_long = pd.read_csv(apple_long_path or APPLE_LONG_PATH, parse_dates=["date"])
-    df_enr = pd.read_csv(enriched_path or ENRICHED_PATH)
-
-    # merge apple + spotify
-    df = df_long.merge(
-        df_enr,
-        on="artist_title",
-        how="left",
-        suffixes=("", "_spot")
-    )
-
-    # colonnes nettoyées pour artiste / titre “propres”
-    df["artist_clean"] = df["official_artist"].fillna(df["artist"])
-    df["title_clean"] = df["official_track"].fillna(df["title"])
-
-    return df
-
-
-def resolve_country_name(code: str):
+def resolve_country_name(code: str) -> Optional[str]:
     if not code:
         return None
     key = str(code).upper()
-    # try direct
     c = pycountry.countries.get(alpha_2=key)
     if c:
         return c.name
-    # special-case
     alt_map = {"UK": "GB"}
     if key in alt_map:
         c = pycountry.countries.get(alpha_2=alt_map[key])
         if c:
             return c.name
     return None
-
-
-def insert_dim_country(conn, df):
-    cur = conn.cursor()
-    countries = sorted(df["country_code"].dropna().unique().tolist())
-
-    cur.execute("SELECT country_id, country_code FROM dim_country;")
-    existing = {code: cid for cid, code in cur.fetchall()}
-
-    new_codes = [c for c in countries if c not in existing]
-
-    for code in new_codes:
-        try:
-            cur.execute(
-                "INSERT INTO dim_country (country_code, country_name) VALUES (?, ?)",
-                (code, resolve_country_name(code)),
-            )
-        except Exception as e:
-            print(f"❌ Erreur insertion pays '{code}': {e}")
-
-    conn.commit()
-
-    cur.execute("SELECT country_id, country_code FROM dim_country;")
-    mapping = {code: cid for cid, code in cur.fetchall()}
-    cur.close()
-    return mapping
 
 
 def normalize_name(name: Optional[str]) -> Optional[str]:
@@ -87,41 +40,6 @@ def normalize_name(name: Optional[str]) -> Optional[str]:
     return name
 
 
-def insert_dim_artist(conn, df):
-    cur = conn.cursor()
-
-    artists = (
-        df["artist_clean"]
-        .dropna()
-        .apply(normalize_name)
-        .dropna()
-        .unique()
-        .tolist()
-    )
-
-    cur.execute("SELECT artist_id, artist_name FROM dim_artist;")
-    existing = {name: aid for aid, name in cur.fetchall()}
-
-    new_artists = [a for a in artists if a not in existing]
-
-    for name in new_artists:
-        try:
-            cur.execute(
-                "INSERT OR IGNORE INTO dim_artist (artist_name) VALUES (?)",
-                (name,)
-            )
-        except Exception as e:
-            print(f"❌ Erreur insertion artiste '{name}': {e}")
-
-    conn.commit()
-
-    cur.execute("SELECT artist_id, artist_name FROM dim_artist;")
-    mapping = {name: aid for aid, name in cur.fetchall()}
-
-    cur.close()
-    return mapping
-
-
 def clean_value(v):
     if pd.isna(v):
         return None
@@ -130,272 +48,313 @@ def clean_value(v):
     return v
 
 
-def insert_dim_track(conn, df, artist_map):
-    cur = conn.cursor()
+def load_and_prepare_data(
+    apple_long_path: str | None = None,
+    enriched_path: str | None = None,
+    date_start: str | None = None,
+    date_end: str | None = None,
+) -> pd.DataFrame:
+    """Charge et prépare les données en une seule passe."""
+    print("📥 Chargement des CSVs...")
 
-    tracks_unique = (
-        df[["artist_clean", "title_clean", "spotify_id", "popularity", "image_url", "preview_url"]]
-        .drop_duplicates()
+    df_long = pd.read_csv(apple_long_path or APPLE_LONG_PATH, parse_dates=["date"])
+    df_enr = pd.read_csv(enriched_path or ENRICHED_PATH)
+
+    print(f"   → apple_long: {len(df_long):,} lignes")
+    print(f"   → enriched: {len(df_enr):,} lignes")
+
+    # Filtrer par date AVANT le merge
+    if date_start:
+        df_long = df_long[df_long["date"] >= pd.to_datetime(date_start)]
+    if date_end:
+        df_long = df_long[df_long["date"] <= pd.to_datetime(date_end)]
+
+    print(f"   → Après filtre date: {len(df_long):,} lignes")
+
+    # Merge
+    df = df_long.merge(df_enr, on="artist_title", how="left", suffixes=("", "_spot"))
+
+    # Colonnes nettoyées
+    df["artist_clean"] = df["official_artist"].fillna(df["artist"]).apply(normalize_name)
+    df["title_clean"] = df["official_track"].fillna(df["title"])
+
+    # Nettoyer les valeurs
+    for col in ["spotify_id", "popularity", "image_url", "genres"]:
+        if col in df.columns:
+            df[col] = df[col].apply(clean_value)
+
+    # Convertir date en DATE
+    df["chart_date"] = df["date"].dt.date
+
+    print(f"   → DataFrame préparé: {len(df):,} lignes")
+    return df
+
+
+def get_next_id(conn, table: str, id_col: str) -> int:
+    """Récupère le prochain ID disponible."""
+    result = conn.execute(f"SELECT COALESCE(MAX({id_col}), 0) + 1 FROM {table}").fetchone()
+    return result[0]
+
+
+def insert_dim_country(conn, df: pd.DataFrame) -> dict:
+    """Insère les pays et retourne le mapping code -> id."""
+    print("➡️ Insertion dim_country...")
+
+    # Pays uniques
+    codes = df["country_code"].dropna().unique().tolist()
+
+    # Existants
+    existing = dict(conn.execute("SELECT country_code, country_id FROM dim_country").fetchall())
+
+    # Nouveaux
+    new_codes = [c for c in codes if c not in existing]
+
+    if new_codes:
+        next_id = get_next_id(conn, "dim_country", "country_id")
+        rows = []
+        for i, code in enumerate(new_codes):
+            rows.append((next_id + i, code, resolve_country_name(code)))
+
+        df_new = pd.DataFrame(rows, columns=["country_id", "country_code", "country_name"])
+        conn.register("tmp_countries", df_new)
+        conn.execute("INSERT INTO dim_country SELECT * FROM tmp_countries")
+        conn.unregister("tmp_countries")
+        conn.commit()
+
+    # Mapping final
+    country_map = dict(conn.execute("SELECT country_code, country_id FROM dim_country").fetchall())
+    print(f"   → {len(country_map)} pays")
+    return country_map
+
+
+def insert_dim_artist(conn, df: pd.DataFrame) -> dict:
+    """Insère les artistes et retourne le mapping name -> id."""
+    print("➡️ Insertion dim_artist...")
+
+    # Artistes uniques
+    artists = df["artist_clean"].dropna().unique().tolist()
+
+    # Existants
+    existing = dict(conn.execute("SELECT artist_name, artist_id FROM dim_artist").fetchall())
+
+    # Nouveaux
+    new_artists = [a for a in artists if a not in existing]
+
+    if new_artists:
+        next_id = get_next_id(conn, "dim_artist", "artist_id")
+        rows = [(next_id + i, name, None, None) for i, name in enumerate(new_artists)]
+
+        df_new = pd.DataFrame(rows, columns=["artist_id", "artist_name", "origin_country_code", "origin_country_name"])
+        conn.register("tmp_artists", df_new)
+        conn.execute("INSERT INTO dim_artist SELECT * FROM tmp_artists")
+        conn.unregister("tmp_artists")
+        conn.commit()
+
+    # Mapping final
+    artist_map = dict(conn.execute("SELECT artist_name, artist_id FROM dim_artist").fetchall())
+    print(f"   → {len(artist_map)} artistes")
+    return artist_map
+
+
+def insert_dim_track(conn, df: pd.DataFrame, artist_map: dict) -> dict:
+    """Insère les tracks et retourne le mapping (artist_id, title) -> track_id."""
+    print("➡️ Insertion dim_track...")
+
+    # Tracks uniques
+    df_tracks = (
+        df[["artist_clean", "title_clean", "spotify_id", "popularity", "image_url"]]
+        .drop_duplicates(subset=["artist_clean", "title_clean"])
         .dropna(subset=["artist_clean", "title_clean"])
+        .copy()
     )
+    df_tracks["artist_id"] = df_tracks["artist_clean"].map(artist_map)
+    df_tracks = df_tracks.dropna(subset=["artist_id"])
+    df_tracks["artist_id"] = df_tracks["artist_id"].astype(int)
 
-    cur.execute("SELECT track_id, artist_id, title FROM dim_track;")
-    existing_rows = cur.fetchall()
-    existing = {(aid, title): tid for tid, aid, title in existing_rows}
+    # Existants
+    existing = {
+        (aid, title): tid
+        for aid, title, tid in conn.execute(
+            "SELECT artist_id, title, track_id FROM dim_track"
+        ).fetchall()
+    }
 
-    to_insert = []
+    # Filtrer les nouveaux
+    new_tracks = []
+    for _, row in df_tracks.iterrows():
+        key = (row["artist_id"], row["title_clean"])
+        if key not in existing:
+            new_tracks.append(row)
 
-    for _, row in tracks_unique.iterrows():
-        a_name = row["artist_clean"]
-        title = row["title_clean"]
-        aid = artist_map.get(a_name)
-        if not aid:
-            continue
+    if new_tracks:
+        next_id = get_next_id(conn, "dim_track", "track_id")
+        rows = []
+        for i, row in enumerate(new_tracks):
+            popularity = int(row["popularity"]) if pd.notna(row["popularity"]) else None
+            # Tronquer spotify_id à 22 chars si nécessaire
+            spotify_id = str(row["spotify_id"])[:22] if pd.notna(row["spotify_id"]) else None
+            # Tronquer image_url à 300 chars
+            image_url = str(row["image_url"])[:300] if pd.notna(row["image_url"]) else None
 
-        key = (aid, title)
-        if key in existing:
-            continue
+            rows.append((
+                next_id + i,
+                int(row["artist_id"]),
+                row["title_clean"],
+                spotify_id,
+                popularity,
+                image_url,
+            ))
 
-        spotify_id = clean_value(row.get("spotify_id"))
-        popularity = clean_value(row.get("popularity"))
-        image_url = clean_value(row.get("image_url"))
-        preview_url = clean_value(row.get("preview_url"))
+        df_new = pd.DataFrame(rows, columns=["track_id", "artist_id", "title", "spotify_id", "popularity", "image_url"])
+        conn.register("tmp_tracks", df_new)
+        conn.execute("INSERT INTO dim_track SELECT * FROM tmp_tracks")
+        conn.unregister("tmp_tracks")
+        conn.commit()
 
-        to_insert.append((aid, title, spotify_id, popularity, image_url, preview_url))
-
-    if to_insert:
-        try:
-            cur.executemany(
-                """
-                INSERT
-                OR IGNORE INTO dim_track
-                (artist_id, title, spotify_id, popularity, image_url, preview_url)
-                VALUES (?, ?, ?, ?, ?, ?)
-                """,
-                to_insert,
-            )
-            conn.commit()
-        except Exception as e:
-            print(f"❌ Erreur insertion tracks: {e}")
-            conn.rollback()
-
-    cur.execute("SELECT track_id, artist_id, title FROM dim_track;")
-    mapping = {(aid, title): tid for tid, aid, title in cur.fetchall()}
-
-    cur.close()
-    return mapping
+    # Mapping final
+    track_map = {
+        (aid, title): tid
+        for aid, title, tid in conn.execute(
+            "SELECT artist_id, title, track_id FROM dim_track"
+        ).fetchall()
+    }
+    print(f"   → {len(track_map)} tracks")
+    return track_map
 
 
-def insert_dim_genre_and_track_genre(conn, df, track_map, artist_map):
-    cur = conn.cursor()
+def insert_dim_genre(conn, df: pd.DataFrame) -> dict:
+    """Insère les genres et retourne le mapping name -> id."""
+    print("➡️ Insertion dim_genre...")
 
-    tmp = df[["artist_clean", "title_clean", "genres"]].drop_duplicates()
-
-    cur.execute("SELECT genre_id, name FROM dim_genre;")
-    existing = {name: gid for gid, name in cur.fetchall()}
-
+    # Extraire tous les genres uniques
     all_genres = set()
-    for g in tmp["genres"].dropna():
+    for g in df["genres"].dropna():
         for part in str(g).split(";"):
             name = part.strip()
             if name:
                 all_genres.add(name)
 
-    new_genres = [g for g in all_genres if g not in existing]
-    for g in new_genres:
-        cur.execute("INSERT INTO dim_genre (name) VALUES (?)", (g,))
-    conn.commit()
+    # Existants
+    existing = dict(conn.execute("SELECT name, genre_id FROM dim_genre").fetchall())
 
-    cur.execute("SELECT genre_id, name FROM dim_genre;")
-    genre_map = {name: gid for gid, name in cur.fetchall()}
+    # Nouveaux
+    new_genres = [g for g in all_genres if g not in existing]
+
+    if new_genres:
+        next_id = get_next_id(conn, "dim_genre", "genre_id")
+        rows = [(next_id + i, name) for i, name in enumerate(new_genres)]
+
+        df_new = pd.DataFrame(rows, columns=["genre_id", "name"])
+        conn.register("tmp_genres", df_new)
+        conn.execute("INSERT INTO dim_genre SELECT * FROM tmp_genres")
+        conn.unregister("tmp_genres")
+        conn.commit()
+
+    # Mapping final
+    genre_map = dict(conn.execute("SELECT name, genre_id FROM dim_genre").fetchall())
+    print(f"   → {len(genre_map)} genres")
+    return genre_map
+
+
+def insert_track_genre(conn, df: pd.DataFrame, track_map: dict, artist_map: dict, genre_map: dict):
+    """Insère les associations track-genre."""
+    print("➡️ Insertion track_genre...")
+
+    tmp = df[["artist_clean", "title_clean", "genres"]].drop_duplicates()
 
     pairs = set()
     for _, row in tmp.iterrows():
-        a = row["artist_clean"]
-        t = row["title_clean"]
-        genres = row["genres"]
-
-        aid = artist_map.get(a)
+        aid = artist_map.get(row["artist_clean"])
         if not aid:
             continue
-        tid = track_map.get((aid, t))
+        tid = track_map.get((aid, row["title_clean"]))
         if not tid:
             continue
-
+        genres = row["genres"]
         if pd.isna(genres):
             continue
-
         for g in str(genres).split(";"):
             name = g.strip()
-            if not name:
-                continue
             gid = genre_map.get(name)
-            if not gid:
-                continue
-            pairs.add((tid, gid))
+            if gid:
+                pairs.add((tid, gid))
 
     if pairs:
-        try:
-            cur.executemany(
-                "INSERT OR IGNORE INTO track_genre (track_id, genre_id) VALUES (?, ?)",
-                list(pairs),
-            )
-            conn.commit()
-        except Exception as e:
-            print(f"❌ Erreur insertion track_genre: {e}")
-            conn.rollback()
+        df_tg = pd.DataFrame(list(pairs), columns=["track_id", "genre_id"])
+        conn.register("tmp_track_genre", df_tg)
+        conn.execute("""
+            INSERT OR IGNORE INTO track_genre 
+            SELECT * FROM tmp_track_genre
+        """)
+        conn.unregister("tmp_track_genre")
+        conn.commit()
 
-    cur.close()
+    print(f"   → {len(pairs)} associations track-genre")
 
 
-def insert_fact_chart(conn, df, country_map, artist_map, track_map):
-    cur = conn.cursor()
+def insert_fact_chart(conn, df: pd.DataFrame, country_map: dict, artist_map: dict, track_map: dict):
+    """Insère fact_chart en bulk."""
+    print("➡️ Insertion fact_chart...")
 
-    df2 = df.copy()
-    df2["artist_id"] = df2["artist_clean"].map(artist_map)
-    df2["country_id"] = df2["country_code"].map(country_map)
-    df2["track_id"] = df2.apply(
-        lambda r: track_map.get((r["artist_id"], r["title_clean"])), axis=1
+    # Préparer le DataFrame
+    df_fact = df[["artist_clean", "title_clean", "country_code", "chart_date", "rank", "streams"]].copy()
+
+    # Mapper les IDs
+    df_fact["artist_id"] = df_fact["artist_clean"].map(artist_map)
+    df_fact["country_id"] = df_fact["country_code"].map(country_map)
+
+    # Mapper track_id
+    df_fact["track_id"] = df_fact.apply(
+        lambda r: track_map.get((r["artist_id"], r["title_clean"])) if pd.notna(r["artist_id"]) else None,
+        axis=1,
     )
 
-    df2 = df2.dropna(subset=["track_id", "country_id", "date", "rank"])
+    # Filtrer les lignes valides
+    df_fact = df_fact.dropna(subset=["track_id", "country_id", "chart_date", "rank"])
 
-    rows = []
-    for _, r in df2.iterrows():
-        try:
-            rows.append((
-                int(r["track_id"]),
-                int(r["country_id"]),
-                r["date"].isoformat(),
-                int(r["rank"]),
-                int(r["streams"]),
-            ))
-        except Exception as e:
-            print(f"❌ Erreur conversion ligne fact_chart: {e}")
-            continue
+    # Convertir en types corrects (compacts)
+    df_fact["track_id"] = df_fact["track_id"].astype("uint32")
+    df_fact["country_id"] = df_fact["country_id"].astype("uint16")
+    df_fact["chart_rank"] = df_fact["rank"].astype("uint8")
+    df_fact["streams"] = pd.to_numeric(df_fact["streams"], errors="coerce").fillna(0).astype("uint32")
 
-    if rows:
-        try:
-            cur.executemany(
-                """
-                INSERT OR IGNORE INTO fact_chart
-                    (track_id, country_id, chart_date, chart_rank, streams)
-                VALUES (?, ?, ?, ?, ?)
-                """,
-                rows,
-            )
-            conn.commit()
-        except Exception as e:
-            print(f"❌ Erreur insertion fact_chart: {e}")
-            conn.rollback()
-    cur.close()
+    # Sélectionner et dédupliquer
+    df_insert = df_fact[["track_id", "country_id", "chart_date", "chart_rank", "streams"]]
+    df_insert = df_insert.drop_duplicates(subset=["track_id", "country_id", "chart_date"], keep="last")
+
+    print(f"   → {len(df_insert):,} lignes à insérer (après dédup)")
+
+    # Insertion bulk
+    conn.register("tmp_fact", df_insert)
+    conn.execute("""
+        INSERT OR IGNORE INTO fact_chart (track_id, country_id, chart_date, chart_rank, streams)
+        SELECT track_id, country_id, chart_date, chart_rank, streams
+        FROM tmp_fact
+    """)
+    conn.unregister("tmp_fact")
+    conn.commit()
+
+    count = conn.execute("SELECT COUNT(*) FROM fact_chart").fetchone()[0]
+    print(f"   → fact_chart contient maintenant {count:,} lignes")
 
 
-def refresh_aggregates(conn, date_start: str | None = None, date_end: str | None = None) -> None:
-    """Refresh materialized aggregates used by the UI.
-
-    Uses substr(chart_date,1,10) as the day key (YYYY-MM-DD).
-    If a date range is provided, only that slice is refreshed.
-    """
-    cur = conn.cursor()
-    try:
-        where = ""
-        params: list = []
-        if date_start and date_end:
-            where = "WHERE substr(chart_date,1,10) BETWEEN ? AND ?"
-            params = [date_start, date_end]
-
-            # Delete slice first (idempotent)
-            cur.execute(
-                "DELETE FROM fact_day WHERE chart_day BETWEEN ? AND ?",
-                (date_start, date_end),
-            )
-            cur.execute(
-                "DELETE FROM fact_day_country WHERE chart_day BETWEEN ? AND ?",
-                (date_start, date_end),
-            )
-            cur.execute(
-                "DELETE FROM fact_day_country_track WHERE chart_day BETWEEN ? AND ?",
-                (date_start, date_end),
-            )
-            cur.execute(
-                "DELETE FROM fact_day_country_genre WHERE chart_day BETWEEN ? AND ?",
-                (date_start, date_end),
-            )
-        else:
-            # Full rebuild
-            cur.execute("DELETE FROM fact_day")
-            cur.execute("DELETE FROM fact_day_country")
-            cur.execute("DELETE FROM fact_day_country_track")
-            cur.execute("DELETE FROM fact_day_country_genre")
-
-        cur.execute(
-            f"""
-            INSERT INTO fact_day (chart_day, total_streams)
-            SELECT substr(chart_date,1,10) AS chart_day, SUM(streams) AS total_streams
-            FROM fact_chart
-            {where}
-            GROUP BY substr(chart_date,1,10)
-            """,
-            params,
-        )
-
-        cur.execute(
-            f"""
-            INSERT INTO fact_day_country (chart_day, country_id, total_streams)
-            SELECT substr(chart_date,1,10) AS chart_day, country_id, SUM(streams) AS total_streams
-            FROM fact_chart
-            {where}
-            GROUP BY substr(chart_date,1,10), country_id
-            """,
-            params,
-        )
-
-        cur.execute(
-            f"""
-            INSERT INTO fact_day_country_track (chart_day, country_id, track_id, total_streams)
-            SELECT substr(chart_date,1,10) AS chart_day, country_id, track_id, SUM(streams) AS total_streams
-            FROM fact_chart
-            {where}
-            GROUP BY substr(chart_date,1,10), country_id, track_id
-            """,
-            params,
-        )
-
-        # Genres aggregate: join track_genre once during refresh instead of at query time
-        cur.execute(
-            f"""
-            INSERT INTO fact_day_country_genre (chart_day, country_id, genre_id, total_streams)
-            SELECT substr(fc.chart_date,1,10) AS chart_day,
-                   fc.country_id,
-                   tg.genre_id,
-                   SUM(fc.streams) AS total_streams
-            FROM fact_chart fc
-            JOIN track_genre tg ON tg.track_id = fc.track_id
-            {where.replace('chart_date', 'fc.chart_date')}
-            GROUP BY substr(fc.chart_date,1,10), fc.country_id, tg.genre_id
-            """,
-            params,
-        )
-
-        conn.commit()
-    finally:
-        cur.close()
+def optimize_database(conn):
+    """Optimise et compacte la base."""
+    print("🗜️ Optimisation de la base...")
+    conn.execute("CHECKPOINT")
+    print("   → Base optimisée")
 
 
 def _delete_all_rows(conn) -> None:
-    """Delete all data (keep schema). Order matters because of FK constraints."""
-    cur = conn.cursor()
-    try:
-        cur.execute("DELETE FROM fact_chart")
-        cur.execute("DELETE FROM track_genre")
-        cur.execute("DELETE FROM dim_genre")
-        cur.execute("DELETE FROM dim_track")
-        cur.execute("DELETE FROM dim_artist")
-        cur.execute("DELETE FROM dim_country")
-        conn.commit()
-    finally:
-        cur.close()
+    """Supprime toutes les données."""
+    print("🧹 Suppression des données existantes...")
+    conn.execute("DELETE FROM fact_chart")
+    conn.execute("DELETE FROM track_genre")
+    conn.execute("DELETE FROM dim_genre")
+    conn.execute("DELETE FROM dim_track")
+    conn.execute("DELETE FROM dim_artist")
+    conn.execute("DELETE FROM dim_country")
+    conn.commit()
 
 
 def main(
@@ -406,23 +365,12 @@ def main(
     apple_long_path: str | None = None,
     enriched_path: str | None = None,
 ):
-    """Load processed CSVs into SQLite.
+    """Load processed CSVs into DuckDB.
 
     mode:
       - append: insert new rows, keep existing
       - replace: wipe tables then insert (full reload)
-
-    date_start/date_end: optional ISO dates (YYYY-MM-DD) to restrict fact rows.
     """
-
-    print("📥 Chargement des DataFrames...")
-    df = load_dataframes(apple_long_path=apple_long_path, enriched_path=enriched_path)
-
-    if date_start:
-        df = df[df["date"] >= pd.to_datetime(date_start)]
-    if date_end:
-        df = df[df["date"] <= pd.to_datetime(date_end)]
-
     conn = get_db_connection()
 
     try:
@@ -430,35 +378,43 @@ def main(
             raise ValueError("mode must be 'append' or 'replace'")
 
         if mode == "replace":
-            print("🧹 Mode replace: suppression des données existantes...")
             _delete_all_rows(conn)
 
-        print("➡️ Insertion dim_country...")
+        # Charger et préparer les données
+        df = load_and_prepare_data(
+            apple_long_path=apple_long_path,
+            enriched_path=enriched_path,
+            date_start=date_start,
+            date_end=date_end,
+        )
+
+        # Insérer les dimensions
         country_map = insert_dim_country(conn, df)
-
-        print("➡️ Insertion dim_artist...")
         artist_map = insert_dim_artist(conn, df)
-
-        print("➡️ Insertion dim_track...")
         track_map = insert_dim_track(conn, df, artist_map)
+        genre_map = insert_dim_genre(conn, df)
 
-        print("➡️ Insertion dim_genre & track_genre...")
-        insert_dim_genre_and_track_genre(conn, df, track_map, artist_map)
+        # Insérer bridge
+        insert_track_genre(conn, df, track_map, artist_map, genre_map)
 
-        print("➡️ Insertion fact_chart...")
+        # Insérer facts
         insert_fact_chart(conn, df, country_map, artist_map, track_map)
 
-        print("➡️ Refresh aggregates...")
-        refresh_aggregates(conn, date_start=date_start, date_end=date_end)
+        # Optimiser
+        optimize_database(conn)
 
         print("🎉 Chargement terminé.")
+
     except Exception as e:
         print(f"❌ Erreur durant le chargement: {e}")
-        conn.rollback()
+        try:
+            conn.rollback()
+        except Exception:
+            pass
         raise
     finally:
         conn.close()
 
 
 if __name__ == "__main__":
-    main(mode="append")
+    main(mode="replace")
