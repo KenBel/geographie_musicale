@@ -44,11 +44,11 @@ if df_artists.empty:
 artist_name = st.selectbox("Artiste", df_artists["artist_name"].tolist())
 artist_id = int(df_artists.loc[df_artists["artist_name"] == artist_name, "artist_id"].iloc[0])
 
-col_f1, col_f2 = st.columns([1, 1])
+col_f1, col_f2 = st.columns([1, 1], vertical_alignment="center")
 with col_f1:
     top_n = st.slider("Pays à afficher", 5, 30, 15)
 with col_f2:
-    st.caption("Utilise les filtres globaux à gauche (période/pays) pour cadrer l'analyse.")
+    st.caption("Utilise les filtres globaux à gauche (période/pays) pour cadrer l'analyse.", text_alignment="center")
 
 # appel ML
 with warnings.catch_warnings():
