@@ -2,205 +2,140 @@ import plotly.express as px
 import pycountry
 import streamlit as st
 
-from src.utils.db import run_query
+from src.queries import track as track_queries
+from src.queries.common import format_int
+from src.ui.layout import kpi, render_global_filters, render_sidebar, setup_app
 
 # ---------------------------------------------------------
 # CONFIG PAGE
 # ---------------------------------------------------------
-st.set_page_config(page_title="📈 Viralité & Hits", page_icon="📈", layout="wide")
+setup_app(page_title="Analyse • Titre", page_icon="📈")
+render_sidebar()
+filters = render_global_filters(default_all_countries=True)
 
-# ---------------------------------------------------------
-# SIDEBAR (IDENTIQUE À L'ACCUEIL / PAYS / ARTISTE / GENRES)
-# ---------------------------------------------------------
-st.markdown(
-    """
-    <style>
-      /* Sidebar background */
-      [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, rgba(14,18,30,1) 0%, rgba(10,12,22,1) 100%);
-        border-right: 1px solid rgba(255,255,255,0.06);
-      }
-
-      /* Sidebar content spacing */
-      [data-testid="stSidebarContent"] {
-        padding-top: 10px;
-      }
-
-      /* Compact logo container */
-      .vm-logo-wrap {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 10px 10px 6px 10px;
-      }
-
-      /* Prevent logo from creating sidebar scroll */
-      .vm-logo-wrap img {
-        max-height: 110px;
-        object-fit: contain;
-      }
-
-      /* Brand text */
-      .vm-brand {
-        text-align: center;
-        margin-top: -4px;
-        margin-bottom: 8px;
-      }
-      .vm-brand h1 {
-        font-size: 16px;
-        margin: 0;
-        letter-spacing: 0.6px;
-      }
-      .vm-brand p {
-        font-size: 11px;
-        margin: 2px 0 0 0;
-        opacity: 0.75;
-      }
-
-      /* Multipage menu */
-      [data-testid="stSidebarNav"] li a {
-        border-radius: 12px;
-      }
-
-      footer { visibility: hidden; }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
-with st.sidebar:
-    st.markdown('<div class="vm-logo-wrap">', unsafe_allow_html=True)
-    st.image("assets/logo.png", width='stretch')
-    st.markdown("</div>", unsafe_allow_html=True)
-
-    st.markdown(
-        """
-        <div class="vm-brand">
-          <h1>VIEWMUSIC</h1>
-          <p>Apple Music + Spotify Analytics</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    st.divider()
-    st.caption("📌 Utilisez le menu pour naviguer")
-
-# ---------------------------------------------------------
-# PAGE CONTENT
-# ---------------------------------------------------------
-st.title("📈 Viralité & Hits")
+st.title("📈 Analyse d’un titre")
+st.caption("Mesurer la dynamique d’un hit: streams, rang, couverture pays et diffusion.")
 
 
-# ---------------------------------------------------------
-# 1. Sélection du titre (track)
-# ---------------------------------------------------------
-@st.cache_data(ttl=3600)
-def get_tracks():
-    return run_query("SELECT track_id, title FROM dim_track ORDER BY title ASC")
-
-
-tracks = get_tracks()
-
-if tracks.empty:
-    st.error("Aucun titre disponible dans la base.")
-    st.stop()
-
-track_selected = st.selectbox(
-    "🎵 Sélectionnez un titre :",
-    tracks["title"].tolist()
-)
-
-track_id = int(tracks.loc[tracks["title"] == track_selected, "track_id"].values[0])
-track_name = track_selected
-
-st.write(f"Vous analysez : **{track_name}**")
-
-
-# ---------------------------------------------------------
-# 2. Données principales du titre (toutes dates, tous pays)
-# ---------------------------------------------------------
-@st.cache_data(ttl=3600)
-def get_track_data(track_id):
-    return run_query("""
-                     SELECT fc.country_id,
-                            dc.country_name,
-                            dc.country_code,
-                            fc.chart_date,
-                            fc.streams,
-                            fc.chart_rank
-                     FROM fact_chart fc
-                              INNER JOIN dim_country dc ON dc.country_id = fc.country_id
-                     WHERE fc.track_id = %s
-                     ORDER BY fc.chart_date ASC
-                     """, params=(track_id,))
-
-
-df = get_track_data(track_id)
-
-if df.empty:
-    st.error("Aucune donnée trouvée pour ce titre.")
-    st.stop()
-
-# ---------------------------------------------------------
-# 3. Graphique – Évolution des streams
-# ---------------------------------------------------------
-st.subheader("📊 Évolution des streams dans le temps")
-
-fig_streams = px.line(
-    df,
-    x="chart_date",
-    y="streams",
-    title=f"Évolution des streams — {track_name}",
-    labels={"chart_date": "Date", "streams": "Streams"}
-)
-st.plotly_chart(fig_streams, width='stretch')
-
-# ---------------------------------------------------------
-# 4. Graphique – Classement dans les charts
-# ---------------------------------------------------------
-st.subheader("📉 Classement dans les charts")
-
-fig_rank = px.line(
-    df,
-    x="chart_date",
-    y="chart_rank",
-    title=f"Classement dans les charts — {track_name}",
-)
-fig_rank.update_yaxes(autorange="reversed")  # 1 = meilleur classement
-st.plotly_chart(fig_rank, width='stretch')
-
-# ---------------------------------------------------------
-# 5. Carte : diffusion géographique
-# ---------------------------------------------------------
-st.subheader("🌍 Diffusion géographique du hit")
-
-
-def iso2_to_iso3(code):
+def iso2_to_iso3(code: str):
     try:
-        return pycountry.countries.get(alpha_2=code.upper()).alpha_3
+        return pycountry.countries.get(alpha_2=str(code).upper()).alpha_3
     except Exception:
         return None
 
 
-df["iso_alpha"] = df["country_code"].apply(iso2_to_iso3)
+@st.cache_data(ttl=3600)
+def get_tracks():
+    return track_queries.get_tracks()
 
-missing = df[df["iso_alpha"].isna()]
+
+tracks = get_tracks()
+if tracks.empty:
+    st.error("Aucun titre disponible dans la base.")
+    st.stop()
+
+tracks = tracks.copy()
+tracks["label"] = tracks["title"] + " — " + tracks["artist_name"]
+
+track_label = st.selectbox("Titre", tracks["label"].tolist())
+track_id = int(tracks.loc[tracks["label"] == track_label, "track_id"].iloc[0])
+track_name = track_label
+
+
+@st.cache_data(ttl=3600)
+def get_track_rows(track_id: int, date_range, country_ids: list[int]):
+    return track_queries.get_track_rows(track_id, date_range, country_ids)
+
+
+df = get_track_rows(track_id, filters.date_range, filters.countries)
+if df.empty:
+    st.warning("Aucune donnée trouvée pour ce titre sur cette période / sélection.")
+    st.stop()
+
+# ---------------------------------------------------------
+# KPI
+# ---------------------------------------------------------
+
+kpi_df = track_queries.get_track_kpis(track_id, filters.date_range, filters.countries)
+
+if not kpi_df.empty:
+    r = kpi_df.iloc[0]
+    c1, c2, c3, c4 = st.columns(4)
+    with c1:
+        kpi("Streams estimés", format_int(r['total_streams'] or 0))
+    with c2:
+        kpi("Pays touchés", format_int(r['nb_countries'] or 0))
+    with c3:
+        kpi("Jours chartés", format_int(r['nb_dates'] or 0))
+    with c4:
+        kpi("Meilleur rang", "—" if r["best_rank"] is None else str(int(r["best_rank"])))
+
+st.divider()
+
+# ---------------------------------------------------------
+# 1) Streams dans le temps
+# ---------------------------------------------------------
+st.subheader("📊 Streams dans le temps")
+st.caption("Somme de streams (tous pays confondus) par date.")
+
+df_streams = df.groupby("chart_date", as_index=False)["streams"].sum()
+fig_streams = px.area(df_streams, x="chart_date", y="streams", template="plotly_dark")
+fig_streams.update_layout(margin=dict(l=10, r=10, t=10, b=10), height=340)
+fig_streams.update_xaxes(title="Date")
+fig_streams.update_yaxes(title="Streams estimés")
+st.plotly_chart(fig_streams, width='stretch')
+
+# ---------------------------------------------------------
+# 2) Rang dans le temps
+# ---------------------------------------------------------
+st.subheader("📉 Rang dans le temps")
+st.caption("Meilleur rang (1 = meilleur). L'axe est inversé.")
+
+df_rank = df.groupby("chart_date", as_index=False)["chart_rank"].min()
+fig_rank = px.line(df_rank, x="chart_date", y="chart_rank", template="plotly_dark")
+fig_rank.update_yaxes(autorange="reversed")
+fig_rank.update_layout(margin=dict(l=10, r=10, t=10, b=10), height=340)
+fig_rank.update_xaxes(title="Date")
+fig_rank.update_yaxes(title="Rang")
+st.plotly_chart(fig_rank, width='stretch')
+
+st.divider()
+
+# ---------------------------------------------------------
+# 3) Carte (agrégation par pays)
+# ---------------------------------------------------------
+st.subheader("🗺️ Diffusion géographique")
+st.caption("Streams cumulés par pays sur la période.")
+
+df_map = df.groupby(["country_code", "country_name"], as_index=False)["streams"].sum()
+df_map["iso_alpha"] = df_map["country_code"].apply(iso2_to_iso3)
+missing = df_map[df_map["iso_alpha"].isna()]
+
 if not missing.empty:
-    st.warning("⚠ Certains codes pays sont inconnus et ne seront pas affichés :")
-    st.dataframe(missing[["country_code", "country_name"]], width='stretch')
+    with st.expander("Codes pays non reconnus (non affichés sur la carte)"):
+        st.dataframe(missing[["country_code", "country_name"]], width='stretch')
 
-df_map = df.dropna(subset=["iso_alpha"])
+df_map = df_map.dropna(subset=["iso_alpha"])
 
-if df_map.empty:
-    st.error("❌ Aucun pays valide trouvé pour tracer la carte.")
-else:
-    fig_map = px.choropleth(
-        df_map,
-        locations="iso_alpha",
-        color="streams",
-        hover_name="country_name",
-        color_continuous_scale="Viridis",
-        title=f"Carte des streams par pays — {track_name}",
+col_a, col_b = st.columns([1.3, 1])
+with col_a:
+    if df_map.empty:
+        st.warning("Aucun pays valide pour afficher la carte.")
+    else:
+        fig_map = px.choropleth(
+            df_map,
+            locations="iso_alpha",
+            color="streams",
+            hover_name="country_name",
+            color_continuous_scale="Viridis",
+            template="plotly_dark",
+        )
+        fig_map.update_layout(margin=dict(l=10, r=10, t=10, b=10), height=520)
+        st.plotly_chart(fig_map, width='stretch')
+
+with col_b:
+    st.subheader("Top pays")
+    top_c = (
+        df.groupby(["country_name"], as_index=False)["streams"].sum().sort_values("streams", ascending=False).head(15)
     )
-    st.plotly_chart(fig_map, width='stretch')
+    st.dataframe(top_c, width='stretch', height=520)
