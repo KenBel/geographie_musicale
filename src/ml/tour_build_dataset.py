@@ -1,7 +1,9 @@
+import os
+
 import pandas as pd
 
-from src.utils.config import get_db_connection
 from src.ml.tour_config import TourConfig
+from src.utils.config import get_db_connection
 
 
 def _read_sql(sql: str, params=None) -> pd.DataFrame:
@@ -18,18 +20,17 @@ def build_daily_artist_country() -> pd.DataFrame:
     On agrège tous les titres de l'artiste dans un pays un jour donné.
     """
     df = _read_sql("""
-        SELECT
-            dt.artist_id,
-            fc.country_id,
-            fc.chart_date AS chart_date,
-            SUM(fc.streams) AS streams_day,
-            MIN(fc.chart_rank) AS best_rank_day,
-            COUNT(DISTINCT fc.track_id) AS n_tracks_day
-        FROM fact_chart fc
-        JOIN dim_track dt ON dt.track_id = fc.track_id
-        GROUP BY dt.artist_id, fc.country_id, fc.chart_date
-        ORDER BY dt.artist_id, fc.country_id, fc.chart_date
-    """)
+                   SELECT dt.artist_id,
+                          fc.country_id,
+                          fc.chart_date               AS chart_date,
+                          SUM(fc.streams)             AS streams_day,
+                          MIN(fc.chart_rank)          AS best_rank_day,
+                          COUNT(DISTINCT fc.track_id) AS n_tracks_day
+                   FROM fact_chart fc
+                            JOIN dim_track dt ON dt.track_id = fc.track_id
+                   GROUP BY dt.artist_id, fc.country_id, fc.chart_date
+                   ORDER BY dt.artist_id, fc.country_id, fc.chart_date
+                   """)
     df["chart_date"] = pd.to_datetime(df["chart_date"])
     return df
 
@@ -113,9 +114,6 @@ def build_tour_dataset(cfg: TourConfig = TourConfig()) -> pd.DataFrame:
 def save_tour_dataset(cfg: TourConfig = TourConfig()) -> None:
     df = build_tour_dataset(cfg)
 
-    # dossier processed
-    import os
-    os.makedirs("data/processed", exist_ok=True)
 
     df.to_csv(cfg.DATASET_PATH, index=False)
     print(f"✅ Dataset ML Tour Planner sauvegardé : {cfg.DATASET_PATH}")
@@ -123,4 +121,7 @@ def save_tour_dataset(cfg: TourConfig = TourConfig()) -> None:
 
 
 if __name__ == "__main__":
+    # dossier processed
+    os.makedirs("data/processed", exist_ok=True)
+
     save_tour_dataset()

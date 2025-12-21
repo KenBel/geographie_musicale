@@ -1,16 +1,9 @@
 import joblib
 import pandas as pd
-from src.utils.config import get_db_connection
+
+from src.utils.db import run_query
 
 MODEL_PATH = "models/cold_start_knn.joblib"
-
-
-def read_sql(sql: str, params=None) -> pd.DataFrame:
-    conn = get_db_connection()
-    try:
-        return pd.read_sql(sql, conn, params=params)
-    finally:
-        conn.close()
 
 
 def recommend_countries_for_artists(artist_ids: list[int], top_n: int = 10) -> pd.DataFrame:
@@ -22,7 +15,7 @@ def recommend_countries_for_artists(artist_ids: list[int], top_n: int = 10) -> p
 
     placeholders = ",".join(["?"] * len(artist_ids))
 
-    df = read_sql(f"""
+    df = run_query(f"""
         SELECT
             dc.country_id,
             dc.country_code,
@@ -41,6 +34,29 @@ def recommend_countries_for_artists(artist_ids: list[int], top_n: int = 10) -> p
     return df
 
 
+def _load_or_rebuild_pack():
+    """Charge le pack joblib.
+
+    Si scikit-learn a changé et que l'unpickling casse (ex: `_RemainderColsList`),
+    on ne peut pas toujours reconstruire automatiquement: DuckDB peut être verrouillé
+    (Streamlit/PyCharm) et empêcher la lecture.
+
+    => On lève donc une erreur explicite avec la commande de rebuild.
+    """
+    try:
+        return joblib.load(MODEL_PATH)
+    except AttributeError as e:
+        msg = str(e)
+        if "_RemainderColsList" in msg or "sklearn" in msg:
+            raise RuntimeError(
+                "Modèle cold start incompatible avec votre version de scikit-learn. "
+                "Recréez-le avec la version actuelle en lançant: "
+                "python -m src.ml.cold_start.build_artist_clusters\n"
+                "(si DuckDB est verrouillé, fermez le processus qui l'utilise puis relancez)."
+            ) from e
+        raise
+
+
 def cold_start_predict(
     artist_name: str,
     genres_list: list[str],
@@ -53,7 +69,7 @@ def cold_start_predict(
     2) cherche les K artistes les + proches (KNN)
     3) recommande les pays via leurs streams
     """
-    pack = joblib.load(MODEL_PATH)
+    pack = _load_or_rebuild_pack()
     preprocessor = pack["preprocessor"]
     knn = pack["knn"]
     artists_df = pack["artists_df"].copy()

@@ -12,3 +12,5 @@ plotly==6.5.0
 scrapy==2.13.4
 musicbrainzngs==0.7.1
 duckdb==1.4.3
+joblib==1.5.3
+scikit-learn==1.8.0

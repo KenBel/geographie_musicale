@@ -7,19 +7,10 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 from sklearn.neighbors import NearestNeighbors
-
-from src.utils.config import get_db_connection
+from src.utils.db import run_query
 
 
 MODEL_PATH = "models/cold_start_knn.joblib"
-
-
-def read_sql(sql: str, params=None) -> pd.DataFrame:
-    conn = get_db_connection()
-    try:
-        return pd.read_sql(sql, conn, params=params)
-    finally:
-        conn.close()
 
 
 def build_artist_table() -> pd.DataFrame:
@@ -29,7 +20,7 @@ def build_artist_table() -> pd.DataFrame:
     - avg_popularity
     - total_streams (pour affichage uniquement, pas comme feature principale)
     """
-    df = read_sql("""
+    df = run_query("""
         SELECT
             da.artist_id,
             da.artist_name,
