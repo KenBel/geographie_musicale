@@ -429,4 +429,7 @@ psd
 thumb
 sketch
 
+# Streamlit / misc cache
+.cache
+
 # End of https://www.toptal.com/developers/gitignore/api/pycharm+all,python,jupyternotebooks,node,react
