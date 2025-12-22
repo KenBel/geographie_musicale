@@ -2,99 +2,30 @@ import plotly.express as px
 import pycountry
 import streamlit as st
 
-from src.utils.db import run_query
+import warnings
+
 from src.ml.tour_predict import recommend_countries_for_artist
+from src.ui.layout import hero, kpi, render_global_filters, render_sidebar, setup_app
+from src.utils.db import run_query
+
+try:
+    from sklearn.exceptions import InconsistentVersionWarning
+except Exception:  # sklearn absent ou import impossible
+    InconsistentVersionWarning = None
 
 # ---------------------------------------------------------
 # CONFIG PAGE
 # ---------------------------------------------------------
-st.set_page_config(page_title="🎤 Tour Planner (ML)", page_icon="🎤", layout="wide")
-
-# ---------------------------------------------------------
-# SIDEBAR (même style que l'accueil / autres pages) — intégré ici
-# ---------------------------------------------------------
-st.markdown(
-    """
-    <style>
-      /* Sidebar background */
-      [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, rgba(14,18,30,1) 0%, rgba(10,12,22,1) 100%);
-        border-right: 1px solid rgba(255,255,255,0.06);
-      }
-
-      /* Sidebar content spacing */
-      [data-testid="stSidebarContent"] {
-        padding-top: 10px;
-      }
-
-      /* Compact logo container */
-      .vm-logo-wrap {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 10px 10px 6px 10px;
-      }
-
-      /* Limit logo height to avoid sidebar scroll */
-      .vm-logo-wrap img {
-        max-height: 110px;   /* ajuste ici (90–120) */
-        object-fit: contain;
-      }
-
-      /* Brand text under logo */
-      .vm-brand {
-        text-align: center;
-        margin-top: -4px;
-        margin-bottom: 8px;
-      }
-      .vm-brand h1 {
-        font-size: 16px;
-        margin: 0;
-        letter-spacing: 0.6px;
-      }
-      .vm-brand p {
-        font-size: 11px;
-        margin: 2px 0 0 0;
-        opacity: 0.75;
-      }
-
-      /* Keep Streamlit multipage menu clean */
-      [data-testid="stSidebarNav"] li a {
-        border-radius: 12px;
-      }
-
-      /* Optional: hide Streamlit footer */
-      footer { visibility: hidden; }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
-with st.sidebar:
-    st.markdown('<div class="vm-logo-wrap">', unsafe_allow_html=True)
-    st.image("assets/logo.png", use_container_width=True)
-    st.markdown("</div>", unsafe_allow_html=True)
-
-    st.markdown(
-        """
-        <div class="vm-brand">
-          <h1>VIEWMUSIC</h1>
-          <p>Apple Music + Spotify Analytics</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    st.divider()
-    st.caption("📌 Utilisez le menu pour naviguer")
+setup_app(page_title="Tour Planner • ML", page_icon="🎤")
+render_sidebar()
+filters = render_global_filters(default_all_countries=True)
 
 # ---------------------------------------------------------
 # PAGE CONTENT
 # ---------------------------------------------------------
-st.title("🎤 Tour Planner — Recommandation de pays (ML)")
-st.write(
-    "Cette page recommande les pays où organiser une tournée pour un artiste, "
-    "en se basant sur une **prédiction de demande future (streams)** et une **tendance**."
+hero(
+    "Tour Planner • ML",
+    "Recommandation de pays où organiser une tournée : prédiction de demande future + momentum.",
 )
 
 # ---------------------------------------------------------
@@ -110,25 +41,39 @@ if df_artists.empty:
     st.error("Aucun artiste dans la base.")
     st.stop()
 
-artist_name = st.selectbox("Choisir un artiste :", df_artists["artist_name"].tolist())
+artist_name = st.selectbox("Artiste", df_artists["artist_name"].tolist())
 artist_id = int(df_artists.loc[df_artists["artist_name"] == artist_name, "artist_id"].iloc[0])
 
-top_n = st.slider("Nombre de pays affichés", 5, 30, 15)
+col_f1, col_f2 = st.columns([1, 1], vertical_alignment="center")
+with col_f1:
+    top_n = st.slider("Pays à afficher", 5, 30, 15)
+with col_f2:
+    st.caption("Utilise les filtres globaux à gauche (période/pays) pour cadrer l'analyse.", text_alignment="center")
 
-df_rec = recommend_countries_for_artist(artist_id=artist_id, top_n=top_n)
+# appel ML
+with warnings.catch_warnings():
+    if InconsistentVersionWarning is not None:
+        warnings.filterwarnings("ignore", category=InconsistentVersionWarning)
+    df_rec = recommend_countries_for_artist(artist_id=artist_id, top_n=top_n)
 
 if df_rec.empty:
     st.warning("Pas assez de données pour cet artiste.")
     st.stop()
 
+st.divider()
+
 # ---------------------------------------------------------
 # KPIs
 # ---------------------------------------------------------
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Pays recommandés", f"{len(df_rec)}")
-c2.metric("Score max", f"{df_rec['tour_score'].max():,.0f}")
-c3.metric("Streams futurs max (prédits)", f"{df_rec['pred_future_streams'].max():,.0f}")
-c4.metric("Momentum max", f"{df_rec['momentum_7d'].max():,.0f}")
+with c1:
+    kpi("Pays recommandés", f"{len(df_rec):,}".replace(",", " "))
+with c2:
+    kpi("Score max", f"{float(df_rec['tour_score'].max()):,.0f}".replace(",", " "))
+with c3:
+    kpi("Streams futurs max", f"{float(df_rec['pred_future_streams'].max()):,.0f}".replace(",", " "))
+with c4:
+    kpi("Momentum max", f"{float(df_rec['momentum_7d'].max()):,.0f}".replace(",", " "))
 
 st.divider()
 
@@ -139,7 +84,7 @@ st.subheader(f"🏆 Classement des pays — {artist_name}")
 
 st.dataframe(
     df_rec,
-    use_container_width=True,
+    width="stretch",
     height=460,
     column_config={
         "priority_class": st.column_config.TextColumn("Priorité"),
@@ -167,13 +112,13 @@ with colA:
     df_p = df_rec["priority_class"].value_counts().reset_index()
     df_p.columns = ["priority_class", "count"]
     fig_p = px.pie(df_p, names="priority_class", values="count", title="Répartition des niveaux de priorité")
-    st.plotly_chart(fig_p, use_container_width=True)
+    st.plotly_chart(fig_p, width="stretch")
 
 with colB:
     df_t = df_rec["trend_class"].value_counts().reset_index()
     df_t.columns = ["trend_class", "count"]
     fig_t = px.pie(df_t, names="trend_class", values="count", title="Répartition des tendances (Growth/Stable/Decline)")
-    st.plotly_chart(fig_t, use_container_width=True)
+    st.plotly_chart(fig_t, width="stretch")
 
 st.divider()
 
@@ -201,5 +146,4 @@ fig_map = px.choropleth(
     hover_data=["priority_class", "trend_class", "pred_future_streams", "momentum_7d"],
     title=f"Tour score — {artist_name}",
 )
-st.plotly_chart(fig_map, use_container_width=True)
-
+st.plotly_chart(fig_map, width="stretch")

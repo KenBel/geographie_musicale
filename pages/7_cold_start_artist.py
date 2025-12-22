@@ -4,91 +4,35 @@ import streamlit as st
 import spotipy
 from spotipy.oauth2 import SpotifyClientCredentials
 
+import warnings
+
+from src.ui.layout import hero, render_sidebar, setup_app
 from src.utils.config import get_spotify_credentials
 from src.ml.cold_start.cold_start_recommend import cold_start_predict
 
+try:
+    from sklearn.exceptions import InconsistentVersionWarning
+except Exception:  # sklearn absent ou import impossible
+    InconsistentVersionWarning = None
 
-st.set_page_config(page_title="Cold Start Similarité", page_icon="🧊", layout="wide")
 
-st.markdown(
-    """
-    <style>
-      /* Sidebar background */
-      [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, rgba(14,18,30,1) 0%, rgba(10,12,22,1) 100%);
-        border-right: 1px solid rgba(255,255,255,0.06);
-      }
+# ---------------------------------------------------------
+# CONFIG PAGE
+# ---------------------------------------------------------
+setup_app(page_title="Cold Start • Expansion", page_icon="🧊")
+render_sidebar()
 
-      /* Sidebar content spacing */
-      [data-testid="stSidebarContent"] {
-        padding-top: 10px;
-      }
-
-      /* Compact logo container */
-      .vm-logo-wrap {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 10px 10px 6px 10px;
-      }
-
-      /* Limit logo height to avoid sidebar scroll */
-      .vm-logo-wrap img {
-        max-height: 110px;   /* ajuste ici (90–120) */
-        object-fit: contain;
-      }
-
-      /* Brand text under logo */
-      .vm-brand {
-        text-align: center;
-        margin-top: -4px;
-        margin-bottom: 8px;
-      }
-      .vm-brand h1 {
-        font-size: 16px;
-        margin: 0;
-        letter-spacing: 0.6px;
-      }
-      .vm-brand p {
-        font-size: 11px;
-        margin: 2px 0 0 0;
-        opacity: 0.75;
-      }
-
-      /* Keep Streamlit multipage menu clean */
-      [data-testid="stSidebarNav"] li a {
-        border-radius: 12px;
-      }
-
-      /* Optional: hide Streamlit footer */
-      footer { visibility: hidden; }
-    </style>
-    """,
-    unsafe_allow_html=True,
+# ---------------------------------------------------------
+# PAGE CONTENT
+# ---------------------------------------------------------
+hero(
+    "Cold Start • Expansion géographique",
+    "Donne un nom, des genres et une popularité : on trouve des artistes proches et on estime les pays à prioriser.",
 )
 
-with st.sidebar:
-    st.markdown('<div class="vm-logo-wrap">', unsafe_allow_html=True)
-    st.image("assets/logo.png", use_container_width=True)
-    st.markdown("</div>", unsafe_allow_html=True)
+st.caption("Astuce : utilise la recherche Spotify pour pré-remplir les champs.")
 
-    st.markdown(
-        """
-        <div class="vm-brand">
-          <h1>VIEWMUSIC</h1>
-          <p>Apple Music + Spotify Analytics</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    st.divider()
-    st.caption("📌 Utilisez le menu pour naviguer")
-
-
-
-st.title("Expansion géographique d’un artiste")
-
+# (hero remplace le titre principal)
 st.divider()
 
 
@@ -129,12 +73,13 @@ def search_artist_spotify(sp: spotipy.Spotify, name: str) -> dict | None:
 # ---------------------------------------------------------
 # UI - Recherche Spotify
 # ---------------------------------------------------------
-col1, col2 = st.columns([2, 1])
+col1, col2 = st.columns([2, 1], vertical_alignment="center")
 
 with col1:
     artist_input = st.text_input("Nom de l'artiste :", value="")
 
 with col2:
+    col2.space()
     fetch = st.button("🔎 Rechercher sur Spotify", use_container_width=True)
 
 # Stockage état (session_state)
@@ -195,7 +140,7 @@ with col5:
 
 top_n = st.slider("Nombre de pays recommandés", 5, 25, 10)
 
-run = st.button("🎯 Estimer les pays (Cold Start)", use_container_width=True)
+run = st.button("🎯 Estimer les pays (Cold Start)", width="stretch")
 
 
 # ---------------------------------------------------------
@@ -223,12 +168,15 @@ if run:
             st.error("⚠️ Mets au moins 1 genre (ou utilise le bouton Spotify).")
             st.stop()
 
-        out = cold_start_predict(
-            artist_name=new_artist_name.strip(),
-            genres_list=genres_list,
-            popularity=float(popularity),
-            top_n=int(top_n),
-        )
+        with warnings.catch_warnings():
+            if InconsistentVersionWarning is not None:
+                warnings.filterwarnings("ignore", category=InconsistentVersionWarning)
+            out = cold_start_predict(
+                artist_name=new_artist_name.strip(),
+                genres_list=genres_list,
+                popularity=float(popularity),
+                top_n=int(top_n),
+            )
 
         # -----------------------------
         # 1) Artistes similaires
@@ -240,7 +188,7 @@ if run:
             st.warning("Aucun artiste similaire trouvé (pas assez de données).")
             st.stop()
 
-        st.dataframe(df_sim, use_container_width=True, height=320)
+        st.dataframe(df_sim, width="stretch", height=320)
 
         # -----------------------------
         # 2) Pays recommandés
@@ -256,7 +204,7 @@ if run:
 
         st.dataframe(
             df_c,
-            use_container_width=True,
+            width="stretch",
             height=360,
             column_config={
                 "country_code": st.column_config.TextColumn("Code"),
@@ -294,8 +242,17 @@ if run:
                 hover_data=["priority_class", "artists_used"],
                 title="Potentiel concert (proxy) — basé sur similarité artistes",
             )
-            st.plotly_chart(fig_map, use_container_width=True)
+            st.plotly_chart(fig_map, width="stretch")
 
+    except RuntimeError as e:
+        # Modèle incompatible sklearn (pack joblib ancien)
+        st.error(str(e))
+        st.info(
+            "Pour corriger : recrée le modèle puis relance l'app.\n\n"
+            "```powershell\n"
+            "python -m src.ml.cold_start.build_artist_clusters\n"
+            "```"
+        )
     except FileNotFoundError:
         st.error(
             "❌ Modèle cold start introuvable. Lance d’abord : "

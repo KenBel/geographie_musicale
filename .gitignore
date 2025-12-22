@@ -1,6 +1,13 @@
 # Created by https://www.toptal.com/developers/gitignore/api/pycharm+all,python,jupyternotebooks,node,react
 # Edit at https://www.toptal.com/developers/gitignore?templates=pycharm+all,python,jupyternotebooks,node,react
 
+### DATA ###
+# Ignore data files
+data/processed/apple_music_long.csv
+data/raw/apple_music_data.csv
+data/geographie_musicale.sqlite
+data/geographie_musicale.duckdb
+
 ### JupyterNotebooks ###
 # gitignore template for Jupyter Notebooks
 # website: http://jupyter.org/
@@ -422,23 +429,7 @@ psd
 thumb
 sketch
 
-### Project specific (geographie_musicale) ###
-# Generated datasets / cache
-data/processed/
-data/interim/
-data/raw/*.csv
-
-# Database file
-data/*.sqlite
-data/*.db
-*.sqlite
-*.db
-
-# Trained ML models
-models/*.joblib
-
 # Streamlit / misc cache
-.cache/
-
+.cache
 
 # End of https://www.toptal.com/developers/gitignore/api/pycharm+all,python,jupyternotebooks,node,react

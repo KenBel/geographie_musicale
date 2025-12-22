@@ -142,21 +142,29 @@ def save_outputs(
         output_dir: str,
         unique_tracks_path: str,
         save_per_country: bool = True,
+        *,
+        long_output_path: str | None = None,
 ) -> None:
-    """
-    Sauvegarde :
+    """Sauvegarde :
     - un CSV long global (toutes les lignes)
     - optionnellement un CSV par pays
     - un CSV des titres uniques pour le script Spotify
+
+    `output_dir` est utilisé pour les CSV par pays.
+    `long_output_path` contrôle l'emplacement du CSV long global.
     """
     os.makedirs(output_dir, exist_ok=True)
 
     # 1) CSV global long
-    long_path = os.path.join(output_dir, "apple_music_long.csv")
-    df_long_sorted = df_long.sort_values(["date", "country_code", "rank"])
-    df_long_sorted.to_csv(long_path, index=False)
+    if long_output_path is None:
+        long_output_path = os.path.join(output_dir, "apple_music_long.csv")
 
-    # 2) CSV par pays (comme ton script original)
+    os.makedirs(os.path.dirname(long_output_path), exist_ok=True)
+
+    df_long_sorted = df_long.sort_values(["date", "country_code", "rank"])
+    df_long_sorted.to_csv(long_output_path, index=False)
+
+    # 2) CSV par pays
     if save_per_country:
         for country in df_long["country_code"].unique():
             df_country = df_long_sorted[df_long_sorted["country_code"] == country]
@@ -169,13 +177,14 @@ def save_outputs(
 
 
 def run_cleaning_pipeline(
-        input_file: str = "data/raw/apple_music_datal.csv",
+        input_file: str = "data/raw/apple_music_data.csv",
         output_dir: str = "data/processed/pays_csv",
         unique_tracks_file: str = "data/processed/unique_tracks_to_enrich.csv",
         country_codes: Iterable[str] = DEFAULT_COUNTRY_CODES,
+        *,
+        long_output_path: str | None = None,
 ) -> None:
-    """
-    Pipeline complet :
+    """Pipeline complet :
     1. Chargement du CSV brut
     2. Nettoyage basique des colonnes
     3. Ajout d'un genre simple
@@ -196,6 +205,12 @@ def run_cleaning_pipeline(
     print(f"✅ Données transformées : {len(df_long)} lignes.")
 
     print("💾 Sauvegarde des fichiers...")
-    save_outputs(df_long, unique_tracks, output_dir, unique_tracks_file)
+    save_outputs(
+        df_long,
+        unique_tracks,
+        output_dir,
+        unique_tracks_file,
+        long_output_path=long_output_path,
+    )
 
     print("🎉 Pipeline de nettoyage terminé.")
